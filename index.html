@@ -831,6 +831,16 @@ html[data-stile="nuovo"] #ft-root .note{ background:rgba(205,180,135,.08) !impor
 html[data-stile="nuovo"] #ft-root .disp{ font-weight:300 !important; }
 html[data-stile="nuovo"] #ft-root [style*="font-weight:600"], html[data-stile="nuovo"] #ft-root [style*="font-weight: 600"]{ font-weight:400 !important; }
 html[data-stile="nuovo"] #ft-root [style*="font-family"]:not(.ns-puntini){ font-family:'Outfit',system-ui,sans-serif !important; }
+/* controllo di usabilità (29/11/2026): tocchi di almeno 40 px, scritte di almeno 12-13 px */
+html[data-stile="nuovo"] #ft-root label{ font-size:13px; font-weight:400; color:var(--ns-2); margin-bottom:6px; }
+html[data-stile="nuovo"] #ft-root .del-row{ display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 14px; border-radius:999px; font-size:13.5px; color:var(--ns-2);
+  background:rgba(127,127,127,.1); box-shadow:inset 0 0 0 1px rgba(127,127,127,.18); }
+html[data-stile="nuovo"] #ft-root .del-row.conferma, html[data-stile="nuovo"] #ft-root .btn.conferma{ color:#FFFFFF !important; background:linear-gradient(180deg, #CF9A90, #9A524B) !important; box-shadow:inset 0 1px 1px rgba(255,255,255,.5) !important; }
+html[data-stile="nuovo"] #ft-root .btn, html[data-stile="nuovo"] #ft-root .ns-chip{ min-height:40px; }
+html[data-stile="nuovo"] #ft-root input:not([type="checkbox"]):not([type="radio"]), html[data-stile="nuovo"] #ft-root select{ min-height:42px; }
+html[data-stile="nuovo"] #ft-root input[type="checkbox"]{ width:22px !important; height:22px !important; flex:none; }
+html[data-stile="nuovo"] #ft-root .ns-anni .v{ font-size:11.5px; }
+html[data-stile="nuovo"] #ft-root [style*="font-size:11px"], html[data-stile="nuovo"] #ft-root [style*="font-size: 11px"], html[data-stile="nuovo"] #ft-root [style*="font-size:10px"]{ font-size:12.5px !important; }
 /* ---------- Transazioni, Conti, Patrimonio: disegni speciali (29/11/2026) ---------- */
 #ft-root [hidden]{ display:none !important; }
 #ft-root .ns-tx-griglia{ display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"a" "b" "c"; }
@@ -1987,6 +1997,20 @@ function nsEtichette(el){
     f.setAttribute('aria-label', nome.trim());
   });
 }
+/* eliminare chiede sempre un secondo tocco (entro 4 secondi): niente cancellazioni per sbaglio */
+(function(){
+  var armato = null, timer = null;
+  function disarma(){ if(armato){ armato.classList.remove('conferma'); if(armato.dataset.testo) armato.textContent = armato.dataset.testo; } armato = null; clearTimeout(timer); }
+  document.addEventListener('click', function(e){
+    var el = e.target.closest && e.target.closest('#ft-root .del-row, #ft-root .ns-riga .az .btn, #ft-root [data-conferma]');
+    if(!el || !/Elimina|Rimuovi/i.test(el.dataset.testo || el.textContent)) return;
+    if(armato === el){ disarma(); return; }
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    disarma();
+    armato = el; el.dataset.testo = el.textContent; el.textContent = 'Tocca ancora per eliminare'; el.classList.add('conferma');
+    timer = setTimeout(disarma, 4000);
+  }, true);
+})();
 function safeRender(panelId, fn){
   try{
     fn();
@@ -2210,7 +2234,7 @@ function nsParti(v){ var t = numIt(v, 2), i = t.lastIndexOf(','); return { int: 
 function nsSoldi(v, px, col){
   var p = nsParti(v);
   return '<span style="display:inline-flex; align-items:baseline; font-size:' + px + 'px; font-weight:300; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; color:' + (col || 'var(--ns-ink)') + '">'
-    + escapeHtml(p.int) + '<span style="font-size:.6em; color:var(--ns-3)">' + p.dec + '\u00a0\u20ac</span></span>';
+    + escapeHtml(p.int) + '<span style="font-size:max(.6em, 11px); color:var(--ns-3)">' + p.dec + '\u00a0\u20ac</span></span>';
 }
 function nsGoccia(c){ var G = { salvia:['#D3EBDF','#7FBFA3','#2F7F62'], corallo:['#F3D9D3','#CF9A90','#9A524B'], lilla:['#E2DEF0','#9F98C2','#575083'], pesca:['#F1E6D2','#CDB487','#8C6E3C'], azzurro:['#DCE7EF','#93AFC4','#456A85'], grigio:['#E9EDEC','#8E9A97','#56635F'] }[c];
   return '<span aria-hidden="true" style="flex:none; width:10px; height:26px; border-radius:5px; background:radial-gradient(80% 60% at 35% 22%, ' + G[0] + ' 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg, ' + G[1] + ' 0%, ' + G[2] + ' 100%); box-shadow:inset 0 1px 1px rgba(255,255,255,.6), inset 0 -4px 6px rgba(0,0,0,.22)"></span>'; }
@@ -2301,7 +2325,7 @@ function renderDashboardNuovo(c, entrateMese, usciteMese, nettoMese, curMonth){
     if(i < passati.length) pres += p; else fut += p;
     if(x.oggi) xo = cx;
     var nome = x.m ? NS_MESI[+x.m.split('-')[1] - 1].slice(0, 3) : String(x.etichetta || '').slice(0, 3).toLowerCase();
-    etich += '<span style="position:absolute; left:calc(' + (cx / 350 * 100).toFixed(2) + '% - 12px); width:24px; text-align:center; color:' + (x.oggi ? 'var(--ns-ink); font-weight:500' : (i < passati.length ? 'var(--ns-3)' : 'var(--ns-4)')) + '">' + escapeHtml(nome) + '</span>';
+    etich += '<span style="position:absolute; left:calc(' + (cx / 350 * 100).toFixed(2) + '% - 14px); width:28px; text-align:center; color:' + (x.oggi ? 'var(--ns-ink); font-weight:500' : (i < passati.length ? 'var(--ns-3)' : 'var(--ns-4)')) + '">' + escapeHtml(nome) + '</span>';
   });
   var descr = passati.map(function(x){ return NS_MESI[+x.m.split('-')[1] - 1] + ' ' + numIt(x.v, 2) + ' euro'; }).join(', ') + (futuri.length ? '; previsione fino a ' + escapeHtml(futuri[futuri.length - 1].etichetta) + ' ' + numIt(futuri[futuri.length - 1].v, 2) + ' euro' : '');
   h += '<div class="entra" style="margin-top:10px; animation-delay:.16s">'
@@ -2315,7 +2339,7 @@ function renderDashboardNuovo(c, entrateMese, usciteMese, nettoMese, curMonth){
     + '<g class="fusi" style="fill:var(--ns-futuro-f); stroke:var(--ns-futuro)" stroke-width=".8">' + fut + '</g>'
     + '<line x1="' + xo.toFixed(1) + '" y1="0" x2="' + xo.toFixed(1) + '" y2="88" style="stroke:var(--ns-oggi)" stroke-width="1"></line></svg>'
     + '<div aria-hidden="true" class="ns-vetro" style="position:absolute; left:calc(' + (xo / 350 * 100).toFixed(2) + '% - 12px); top:32px; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--ns-pomello)"><span class="pulsa" style="position:absolute; inset:0; border-radius:50%; box-shadow:0 0 0 1px var(--ns-oggi)"></span><span style="width:6px; height:6px; border-radius:50%; background:var(--ns-punto)"></span></div></div>'
-    + '<div style="position:relative; height:16px; font-size:11px; margin-top:2px">' + etich + '</div></div>';
+    + '<div style="position:relative; height:18px; font-size:12px; margin-top:2px">' + etich + '</div></div>';
 
   /* ---- questo mese: entrate e uscite in gel ---- */
   var entrateTx = TX.filter(function(x){ return x.type === 'Entrata' && monthKey(x.date) === curMonth; }).sort(function(a, b){ return (Number(b.amount)||0) - (Number(a.amount)||0); });
@@ -2412,7 +2436,7 @@ function nsSoldiSegno(v, px, segno){
   var p = nsParti(Math.abs(v)), s = segno > 0 ? '+ ' : segno < 0 ? '− ' : '';
   var col = segno > 0 ? 'var(--ns-pos)' : segno < 0 ? 'var(--ns-ink)' : 'var(--ns-3)';
   return '<span style="display:inline-flex; align-items:baseline; font-size:' + px + 'px; font-weight:300; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; color:' + col + '">'
-    + s + escapeHtml(p.int) + '<span style="font-size:.6em; color:var(--ns-3)">' + p.dec + ' €</span></span>';
+    + s + escapeHtml(p.int) + '<span style="font-size:max(.6em, 11px); color:var(--ns-3)">' + p.dec + ' €</span></span>';
 }
 var NS_ICONE = {
   carrello:'M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6.2M9 19.5h.01M17 19.5h.01',
