@@ -1062,6 +1062,21 @@ html[data-stile="nuovo"] #ft-root .hero-val, html[data-stile="nuovo"] #ft-root .
 /* meno cose che si vedono: niente ombre sotto le scritte, righe più leggere */
 html[data-stile="nuovo"] #ft-root table td, html[data-stile="nuovo"] #ft-root table th{ border-color:rgba(255,255,255,.07) !important; }
 html[data-stile="nuovo"] #ft-root .rail{ background:rgba(255,255,255,.08); }
+/* ---------- 29/11/2026 notte (Luigi): niente numeri sfumati, sfondo più nero, finestre più trasparenti ---------- */
+#ft-root .ns-num .s1, #ft-root .ns-num .s2, #ft-root .ns-num .s3{ display:none !important; }
+#ft-root .ns-num .s0{ -webkit-mask-image:none !important; mask-image:none !important; }
+#ft-root .ns-num>span{ padding-bottom:0; margin-bottom:0; }
+#ft-root .ns-num{ font-weight:200; letter-spacing:-.04em; }
+html[data-stile="nuovo"] #ft-root .hero-val, html[data-stile="nuovo"] #ft-root .disp{ -webkit-mask-image:none !important; mask-image:none !important; }
+html[data-stile="nuovo"]{ --ns-fondo-vetro:linear-gradient(158deg, rgba(255,255,255,.065) 0%, rgba(255,255,255,.018) 46%, rgba(255,255,255,.035) 100%);
+  --ns-vetro:var(--ns-fondo-vetro); --ns-vetro-forte:linear-gradient(158deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.025) 46%, rgba(255,255,255,.045) 100%); }
+html[data-stile="nuovo"]{ background:radial-gradient(80% 32% at 50% -6%, rgba(110,150,145,.16), transparent 70%), linear-gradient(180deg, #1A2225 0%, #0C1113 26%, #07090A 55%, #040506 100%) fixed #040506 !important; }
+html[data-stile="nuovo"] body::after{ background:#1A2225; }
+html[data-stile="nuovo"] #ft-root .barra-basso .ns-pill, html[data-stile="nuovo"] #ft-root .barra-basso button.principale{ background:linear-gradient(158deg, rgba(40,50,54,.5), rgba(14,18,20,.6)) !important; }
+html[data-stile="nuovo"][data-tema="chiaro"] #ft-root .barra-basso .ns-pill, html[data-stile="nuovo"][data-tema="chiaro"] #ft-root .barra-basso button.principale{ background:linear-gradient(158deg, rgba(255,255,255,.8), rgba(255,255,255,.62)) !important; }
+html[data-stile="nuovo"][data-tema="chiaro"]{ --ns-fondo-vetro:linear-gradient(158deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.36) 46%, rgba(255,255,255,.5) 100%); --ns-vetro:var(--ns-fondo-vetro); --ns-vetro-forte:var(--ns-fondo-vetro);
+  background:radial-gradient(90% 40% at 50% -6%, rgba(255,255,255,.9), transparent 70%), linear-gradient(180deg, #F2F5F4 0%, #E5ECEA 40%, #D9E2DF 100%) fixed #DDE5E2 !important; }
+html[data-stile="nuovo"][data-tema="chiaro"] body::after{ background:#F2F5F4; }
 </style>
 
 <div id="ft-root" class="hidden">
