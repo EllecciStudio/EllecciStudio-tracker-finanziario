@@ -15,7 +15,7 @@ da **venderla**. Luigi non è uno sviluppatore: spiega le modifiche in italiano 
 - Nessun passaggio di build: tutto è in `index.html` (HTML, CSS e JS insieme). Librerie incluse in `lib/`
   (Supabase JS 2.117.2, Chart.js 4.4.1), per non dipendere da CDN.
 - Quando cambi i file del "guscio" (index.html, icone, lib), **aumenta `VERSIONE` in `sw.js`**
-  (oggi `tracker-v24`), altrimenti il telefono può continuare a mostrare la versione vecchia.
+  (oggi `tracker-v25`), altrimenti il telefono può continuare a mostrare la versione vecchia.
 - Prima di un push controlla l'app a larghezza telefono (circa 390 px) e il funzionamento offline.
 - Aggiornamenti (16/11/2026): il service worker chiede sempre la pagina alla rete con `cache: 'no-cache'` (GitHub Pages la terrebbe in cache 10 minuti)
   e controlla nuove versioni all'apertura, al ritorno sulla scheda e ogni 30 minuti; quando una nuova versione prende il controllo compare l'avviso
@@ -34,6 +34,11 @@ da **venderla**. Luigi non è uno sviluppatore: spiega le modifiche in italiano 
   e la copia va ogni domenica sul ramo privato `backup-dati` di quel repository. Se cambi nome o colonne di `tracker_data`, controlla anche la copia.
 - Backup/esportazione in JSON dalla scheda "Backup" (`versione: 1`): se cambi la struttura dei dati,
   gestisci la migrazione dei backup e delle righe esistenti.
+
+- **Valori di partenza generici** (29/11/2026): `defaultCfg()` contiene solo esempi (niente transazioni, obiettivi, fotografie o importi personali; `birthYear` 0 = età non mostrata).
+  La rata della carta in Previsione è `rataCartaMensile()`: quella scritta nel campo «Rata della carta al mese», altrimenti l'ultima rata della carta nelle transazioni.
+  La nota sulla strategia degli investimenti è un campo libero (`CFG.crypto.nota`). Le chiavi mancanti nei dati salvati prendono i valori di `defaultCfg()`: prima di cambiarli
+  controlla su Supabase (solo i nomi delle chiavi) che i dati di Luigi le abbiano già.
 
 ## Schede
 dashboard · log · conti · debiti · crediti · fondo · investimenti · patrimonio · previsione · etf · backup

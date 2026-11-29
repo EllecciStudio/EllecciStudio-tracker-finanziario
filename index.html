@@ -1164,49 +1164,19 @@ var TYPE_META = {
   'Trasferimento':    {color:'neutral',bg:'var(--neutral-bg)',fg:'var(--neutral)'}
 };
 var TYPES = Object.keys(TYPE_META);
-var CAT_SUGGEST = ['Tirocinio','Stipendio','Extra Settimanale','Regalo Papa','Palestra','Ricarica Cellulare','Barbiere','Uscite / Svago','Acquisti Vari','Acquisti Online','Benzina / Trasporti','Regali','Fondo Emergenza','Crypto','BingX','Altro'];
+var CAT_SUGGEST = ['Stipendio','Entrate extra','Regali ricevuti','Spesa','Casa','Bollette','Palestra','Ricarica telefono','Barbiere','Uscite / Svago','Acquisti vari','Acquisti online','Benzina / Trasporti','Regali','Fondo Emergenza','Crypto','Altro'];
 var CONTI_NOMI = ['Contanti','Conto Corrente','Fondo Emergenza'];
 
 function uid(){ return 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
-
-function defaultTx(){
-  return [
-    {id:uid(), date:'2026-05-01', type:'Entrata', category:'Extra Settimanale', amount:100, account:'Contanti', note:'Pagamento settimanale datore lavoro assicurazione'},
-    {id:uid(), date:'2026-05-06', type:'Uscita Variabile', category:'Acquisti Online', amount:26, account:'Conto Corrente', note:'Ultima rata Temu'},
-    {id:uid(), date:'2026-05-08', type:'Entrata', category:'Extra Settimanale', amount:100, account:'Contanti', note:'Pagamento settimanale'},
-    {id:uid(), date:'2026-05-10', type:'Uscita Fissa', category:'Ricarica Cellulare', amount:10, account:'Conto Corrente', note:''},
-    {id:uid(), date:'2026-05-15', type:'Entrata', category:'Extra Settimanale', amount:100, account:'Contanti', note:'Pagamento settimanale'},
-    {id:uid(), date:'2026-05-20', type:'Uscita Fissa', category:'Barbiere', amount:15, account:'Contanti', note:''},
-    {id:uid(), date:'2026-05-22', type:'Entrata', category:'Extra Settimanale', amount:100, account:'Contanti', note:'Pagamento settimanale'},
-    {id:uid(), date:'2026-05-28', type:'Uscita Fissa', category:'Palestra', amount:40, account:'Conto Corrente', note:'Rinnovo mensile'},
-    {id:uid(), date:'2026-05-28', type:'Rimborso Debito', category:'Carta di Credito', amount:75, account:'Conto Corrente', note:'Rata automatica'},
-    {id:uid(), date:'2026-05-29', type:'Entrata', category:'Extra Settimanale', amount:100, account:'Contanti', note:'Pagamento settimanale'},
-    {id:uid(), date:'2026-06-05', type:'Entrata', category:'Extra Settimanale', amount:100, account:'Contanti', note:'Pagamento settimanale'},
-    {id:uid(), date:'2026-06-10', type:'Uscita Fissa', category:'Ricarica Cellulare', amount:10, account:'Conto Corrente', note:''},
-    {id:uid(), date:'2026-06-12', type:'Entrata', category:'Extra Settimanale', amount:100, account:'Contanti', note:'Pagamento settimanale'},
-    {id:uid(), date:'2026-06-19', type:'Entrata', category:'Extra Settimanale', amount:100, account:'Contanti', note:'Pagamento settimanale'},
-    {id:uid(), date:'2026-06-20', type:'Uscita Fissa', category:'Barbiere', amount:15, account:'Contanti', note:''},
-    {id:uid(), date:'2026-06-26', type:'Entrata', category:'Extra Settimanale', amount:100, account:'Contanti', note:'Pagamento settimanale'},
-    {id:uid(), date:'2026-06-28', type:'Uscita Fissa', category:'Palestra', amount:40, account:'Conto Corrente', note:'Rinnovo mensile'},
-    {id:uid(), date:'2026-06-28', type:'Rimborso Debito', category:'Carta di Credito', amount:75, account:'Conto Corrente', note:'Rata automatica'},
-    {id:uid(), date:'2026-07-03', type:'Entrata', category:'Extra Settimanale', amount:150, account:'Contanti', note:'Pagamento settimanale (aumentato a 150)'},
-    {id:uid(), date:'2026-07-10', type:'Uscita Fissa', category:'Ricarica Cellulare', amount:10, account:'Conto Corrente', note:''},
-    {id:uid(), date:'2026-07-10', type:'Entrata', category:'Extra Settimanale', amount:150, account:'Contanti', note:'Pagamento settimanale'},
-    {id:uid(), date:'2026-07-10', type:'Risparmio', category:'Fondo Emergenza', amount:500, account:'Conto Corrente', note:'Risparmiato dai pagamenti extra maggio-luglio'},
-    {id:uid(), date:'2026-07-10', type:'Prestito Dato', category:'Madre', amount:250, account:'Contanti', note:'Prestito dai risparmi extra maggio-luglio'},
-    {id:uid(), date:'2026-07-10', type:'Prestito Dato', category:'Fratello', amount:50, account:'Contanti', note:'Prestito dai risparmi extra maggio-luglio'},
-    {id:uid(), date:'2026-07-17', type:'Uscita Fissa', category:'Palestra', amount:35, account:'Conto Corrente', note:'Nuovo abbonamento estivo pagato da solo, 2 ingressi a settimana'},
-    {id:uid(), date:'2026-08-14', type:'Uscita Fissa', category:'Palestra', amount:35, account:'Conto Corrente', note:'Abbonamento estivo, 2 ingressi a settimana'}
-  ];
-}
 
 function nomeSocio(){ return (CFG.crypto && CFG.crypto.nomeSocio) || 'Socio 1'; }
 function nomeSocio2(){ return (CFG.crypto && CFG.crypto.nomeSocio2) || 'Socio 2'; }
 
 function defaultCfg(){
+  var anno = new Date().getFullYear(), oggi = todayStr();
   return {
-    saldoIniziale: 100,
-    birthYear: 1999,
+    saldoIniziale: 0,
+    birthYear: 0,          /* anno di nascita: serve solo per l'età nella fotografia di ogni anno (0 = non mostrarla) */
     debts: [
       {id:'carta', name:'Carta di Credito', iniziale:0}
     ],
@@ -1217,36 +1187,33 @@ function defaultCfg(){
       nomeSocio2: 'Socio 2',
       quotaSocioEUR: 0,
       quotaSocio2EUR: 0,
-      bingxIniziale: 300,
-      bingxAttuale: 300
+      bingxIniziale: 0,
+      bingxAttuale: 0,
+      nota: ''             /* note libere sulla strategia degli investimenti */
     },
-    fondo: { iniziale:0, obiettivoFase1:500, obiettivoFinale:3000 },
+    fondo: { iniziale:0, obiettivoFase1:1000, obiettivoFinale:5000 },
     previsione: {
-      redditoMensile: 650,
-      speseFisseMensili: 65,
-      speseVariabiliMensili: 60,
+      redditoMensile: 1500,
+      speseFisseMensili: 500,
+      speseVariabiliMensili: 300,
       contributoFondoMensile: 0,
       rimborsoSocioMensile: 0,
       includiRataCarta: true,
-      dataObiettivo: '2027-03-31'
+      rataCartaMensile: 0,  /* 0 = uguale all'ultima rata della carta registrata nelle transazioni */
+      dataObiettivo: (anno + 1) + '-12-31'
     },
     etfPrevisione: {
       capitaleIniziale: 0,
-      versamentoMensile: 500,
+      versamentoMensile: 200,
       rendimentoAnnuo: 7,
-      dataObiettivo: '2036-07-18'
+      dataObiettivo: (anno + 10) + '-12-31'
     },
     conti: {
-      contanti: { iniziale:80, dal:'2026-07-12' },
-      corrente: { iniziale:17, dal:'2026-07-12' }
+      contanti: { iniziale:0, dal:oggi },
+      corrente: { iniziale:0, dal:oggi }
     },
-    goals: [
-      {id:uid(), name:'Lavoro stabile post-tirocinio', target:0, current:0, note:'Contratto stabile in agenzia assicurativa', autoLink:null},
-      {id:uid(), name:'Tesla Model Y', target:45000, current:0, note:'Auto desiderata, valore da confermare', autoLink:null},
-      {id:uid(), name:'Comprare casa', target:250000, current:0, note:'Con mutuo bancario', autoLink:null},
-      {id:uid(), name:'Liberta finanziaria', target:500000, current:0, note:'Conto + investimenti complessivi', autoLink:'patrimonio'}
-    ],
-    patrimonio: [ {year:2026, saldo:100, investimenti:2500, fondo:0, crediti:0, debiti:3576} ],
+    goals: [],
+    patrimonio: [],
     traguardi: []   /* traguardi del patrimonio con una data: {id, nome, data:'AAAA-MM-GG', importo} (dal 20/11/2026) */
   };
 }
@@ -1483,7 +1450,14 @@ function fondoAlMese(uptoMonth){
 /* ============================================================
    PREVISIONE (proiezione risparmio futuro)
    ============================================================ */
-var RATA_CARTA_MENSILE = 75;
+/* rata mensile della carta: quella scritta in Previsione, altrimenti l'ultima rata della carta registrata nelle transazioni */
+function rataCartaMensile(){
+  var r = Number(CFG.previsione && CFG.previsione.rataCartaMensile) || 0;
+  if(r > 0) return r;
+  var ultime = TX.filter(function(t){ return t.type === 'Rimborso Debito' && t.category === 'Carta di Credito' && Number(t.amount) > 0; })
+    .sort(function(a, b){ return b.date.localeCompare(a.date); });
+  return ultime.length ? Number(ultime[0].amount) : 0;
+}
 
 function computePrevisione(){
   var c = computeAll();
@@ -1505,7 +1479,7 @@ function computePrevisione(){
     guard++;
     var rata = 0;
     if(p.includiRataCarta && cartaRes > 0){
-      rata = Math.min(RATA_CARTA_MENSILE, cartaRes);
+      rata = Math.min(rataCartaMensile(), cartaRes);
       cartaRes -= rata;
       if(cartaRes === 0 && !cartaEstintaLabel){
         cartaEstintaLabel = monthLabel(cursor.getFullYear() + '-' + String(cursor.getMonth()+1).padStart(2,'0'));
@@ -2853,7 +2827,7 @@ function updateCatField(keepAccount){
     wrap.innerHTML = '<label>Verso (destinazione)</label><select id="tx-cat">' + CONTI_NOMI.map(function(n){ return '<option value="' + n + '"' + (n==='Conto Corrente'?' selected':'') + '>' + n + '</option>'; }).join('') + '</select>';
     accWrap.innerHTML = '<label>Da (origine)</label><select id="tx-account">' + CONTI_NOMI.map(function(n){ return '<option value="' + n + '"' + (n==='Contanti'?' selected':'') + '>' + n + '</option>'; }).join('') + '</select>';
   } else {
-    wrap.innerHTML = '<label>Categoria</label><input type="text" id="tx-cat" list="ft-cat-list" placeholder="es. Tirocinio">';
+    wrap.innerHTML = '<label>Categoria</label><input type="text" id="tx-cat" list="ft-cat-list" placeholder="es. Spesa">';
     accWrap.innerHTML = accountFieldHtml(curAccount);
   }
 }
@@ -3147,7 +3121,7 @@ function renderInvestimenti(){
   }
   html += '</div>';
 
-  html += '<div class="note">Strategia: aspettare la ripresa o l\'altcoin season, poi vendere senza aspettare grandi profitti. Non vendere in perdita. Priorità: rimborsare prima ' + escapeHtml(nomeSocio2()) + ' e poi ' + escapeHtml(nomeSocio()) + '.</div>';
+  html += '<div class="card"><div class="card-title">Note sulla strategia</div><textarea id="crypto-nota" rows="3" placeholder="Scrivi qui come vuoi gestire questi investimenti (per esempio quando vendere e chi rimborsare prima)." style="width:100%; resize:vertical; padding:12px 14px; line-height:1.5">' + escapeHtml(CFG.crypto.nota || '') + '</textarea></div>';
 
   html += '<div class="card">';
   html += '<div class="card-title">Di chi sono questi soldi</div>';
@@ -3223,6 +3197,9 @@ function renderInvestimenti(){
 
   document.getElementById('panel-investimenti').innerHTML = html;
 
+  document.getElementById('crypto-nota').addEventListener('change', function(){
+    CFG.crypto.nota = this.value; saveCfg();
+  });
   document.getElementById('quota-socio').addEventListener('change', function(){
     CFG.crypto.quotaSocioEUR = parseFloat(this.value) || 0; saveCfg(); renderAll();
   });
@@ -3520,7 +3497,7 @@ function renderPatrimonio(){
     var age = p.year - CFG.birthYear;
     html += '<tr>';
     html += '<td class="num p-anno">' + p.year + '</td>';
-    html += '<td class="num p-eta">' + age + ' anni</td>';
+    html += '<td class="num p-eta">' + (CFG.birthYear ? age + ' anni' : '') + '</td>';
     html += '<td data-l="Saldo"><input type="number" step="any" class="num-in" value="' + p.saldo + '" style="height:30px; width:95px;" onchange="updatePatrimonio(' + p.year + ',\'saldo\',this.value)"></td>';
     html += '<td data-l="Investimenti"><input type="number" step="any" class="num-in" value="' + p.investimenti + '" style="height:30px; width:105px;" onchange="updatePatrimonio(' + p.year + ',\'investimenti\',this.value)"></td>';
     html += '<td data-l="Fondo"><input type="number" step="any" class="num-in" value="' + p.fondo + '" style="height:30px; width:95px;" onchange="updatePatrimonio(' + p.year + ',\'fondo\',this.value)"></td>';
@@ -3610,7 +3587,8 @@ function renderPrevisione(){
   html += '<div><label>Rimborso a ' + escapeHtml(nomeSocio()) + ' al mese (\u20ac)</label><input type="number" step="any" class="num-in" id="prev-socio" value="' + p.rimborsoSocioMensile + '"></div>';
   html += '<div><label>Fino a</label><input type="date" id="prev-target" value="' + p.dataObiettivo + '"></div>';
   html += '</div>';
-  html += '<div style="margin-top:10px; display:flex; align-items:center; gap:8px;"><input type="checkbox" id="prev-carta" style="width:auto; height:auto;" ' + (p.includiRataCarta ? 'checked' : '') + '><label style="margin:0;" for="prev-carta">Continua a pagare la rata carta di credito (\u20ac75/mese) finche non e estinta</label></div>';
+  html += '<div><label>Rata della carta al mese (\u20ac)</label><input type="number" step="any" class="num-in" id="prev-rata" value="' + (Number(p.rataCartaMensile) || '') + '" placeholder="come l\'ultima: ' + numIt(rataCartaMensile(), 2) + '"></div>';
+  html += '<div style="margin-top:10px; display:flex; align-items:center; gap:8px;"><input type="checkbox" id="prev-carta" style="width:auto; height:auto;" ' + (p.includiRataCarta ? 'checked' : '') + '><label style="margin:0;" for="prev-carta">Continua a pagare la rata della carta di credito (' + escapeHtml(fmt(rataCartaMensile())) + ' al mese) finch\u00e9 non \u00e8 estinta</label></div>';
   html += '<div style="margin-top:14px;"><button class="btn primary" onclick="updatePrevisioneAssumptions()">Aggiorna proiezione</button></div>';
   html += '</div>';
 
@@ -3664,6 +3642,7 @@ function updatePrevisioneAssumptions(){
   CFG.previsione.contributoFondoMensile = parseFloat(document.getElementById('prev-fondo').value) || 0;
   CFG.previsione.rimborsoSocioMensile = parseFloat(document.getElementById('prev-socio').value) || 0;
   CFG.previsione.includiRataCarta = document.getElementById('prev-carta').checked;
+  var rataEl = document.getElementById('prev-rata'); if(rataEl) CFG.previsione.rataCartaMensile = parseFloat(rataEl.value) || 0;
   var targetVal = document.getElementById('prev-target').value;
   if(targetVal) CFG.previsione.dataObiettivo = targetVal;
   saveCfg();
@@ -4030,7 +4009,7 @@ function scaricaCSV(){
 window.scaricaCSV = scaricaCSV;
 
 function addPatrimonioYear(){
-  var maxYear = CFG.patrimonio.reduce(function(m,p){ return Math.max(m,p.year); }, CFG.birthYear);
+  var maxYear = CFG.patrimonio.reduce(function(m,p){ return Math.max(m,p.year); }, new Date().getFullYear() - 1);
   var last = CFG.patrimonio.find(function(p){ return p.year === maxYear; });
   CFG.patrimonio.push({ year: maxYear+1, saldo: last?last.saldo:0, investimenti: last?last.investimenti:0, fondo: last?last.fondo:0, crediti: last?(last.crediti||0):0, debiti: last?last.debiti:0 });
   saveCfg(); renderAll();
