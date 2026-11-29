@@ -8,6 +8,7 @@
 <meta name="author" content="Ellecci Studio">
 <meta name="theme-color" content="#000000">
 <script>/* tema (20/11/2026, scelta di Luigi): due soli temi, "vetro" scuro (predefinito) e "chiaro" = vetro chiaro; il vecchio scuro non c'è più */try{var vwT=localStorage.getItem("vw_tema")==="chiaro"?"chiaro":"vetro";document.documentElement.dataset.tema=vwT;document.querySelector('meta[name="theme-color"]').content=vwT==="chiaro"?"#F3F4F6":"#000000";}catch(e){document.documentElement.dataset.tema="vetro";}</script>
+<script>/* nuovo stile in prova (29/11/2026): si accende dalla Dashboard */try{if(localStorage.getItem("vw_stile")==="nuovo")document.documentElement.dataset.stile="nuovo";}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,7 +19,7 @@
 <title>VaultWatch · Ellecci Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@200;300;400;500&family=Doto:wght@800&display=swap" rel="stylesheet">
 <style>
   :root{
     box-sizing:border-box;
@@ -667,6 +668,78 @@ html[data-tema="chiaro"] #accesso .acc-vetro{ background:rgba(255,255,255,.5); b
 /* cambio sezione: il cerchio parte dal centro della C ed è lento */
 ::view-transition-new(root){ animation:vw-cerchio 1.1s cubic-bezier(0.45, 0, 0.25, 1) both; }
 </style>
+
+<style id="vw-nuovo">
+/* ============================================================
+   Nuovo stile (in prova dal 29/11/2026, scelta di Luigi): vetro satinato, capsula del traguardo, fusi dell'andamento,
+   tessere di gel. Si accende con «Prova il nuovo stile» nella Dashboard (localStorage vw_stile = "nuovo", html[data-stile="nuovo"]).
+   Per ora cambia solo la Dashboard; le altre sezioni restano come prima. Disegno nella tela «VaultWatch vetro satinato».
+   ============================================================ */
+html[data-stile="nuovo"]{
+  --ns-ink:#EEF3F1; --ns-2:rgba(238,243,241,.74); --ns-3:rgba(238,243,241,.62); --ns-4:rgba(238,243,241,.56);
+  --ns-pos:#A9E8CB; --ns-scuro:rgba(10,16,15,.55); --ns-riga:rgba(238,243,241,.42);
+  --ns-vetro:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 60%,rgba(255,255,255,.04));
+  --ns-filo:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 38%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.22));
+  --ns-caps-a:rgba(233,244,240,.34); --ns-caps-b:rgba(201,216,211,.18); --ns-bordo-a:rgba(255,255,255,.75); --ns-bordo-b:rgba(255,255,255,.16); --ns-bordo-c:rgba(255,255,255,.38);
+  --ns-futuro:rgba(255,255,255,.22); --ns-futuro-f:rgba(255,255,255,.05); --ns-oggi:rgba(255,255,255,.5); --ns-pomello:rgba(20,32,30,.55); --ns-punto:#FFFFFF;
+  --ns-retino:rgba(214,245,232,.34);
+}
+html[data-stile="nuovo"][data-tema="chiaro"]{
+  --ns-ink:#10201B; --ns-2:rgba(16,32,27,.84); --ns-3:rgba(16,32,27,.78); --ns-4:rgba(16,32,27,.72);
+  --ns-pos:#1F8A62; --ns-scuro:rgba(255,255,255,.62); --ns-riga:rgba(16,32,27,.4);
+  --ns-vetro:linear-gradient(165deg,rgba(255,255,255,.78),rgba(255,255,255,.46) 60%,rgba(255,255,255,.6));
+  --ns-filo:linear-gradient(160deg,#FFFFFF,rgba(16,32,27,.08) 38%,rgba(16,32,27,.1) 62%,rgba(16,32,27,.16));
+  --ns-caps-a:rgba(255,255,255,.9); --ns-caps-b:rgba(242,247,245,.62); --ns-bordo-a:#FFFFFF; --ns-bordo-b:rgba(16,32,27,.14); --ns-bordo-c:rgba(16,32,27,.22);
+  --ns-futuro:rgba(16,32,27,.24); --ns-futuro-f:rgba(16,32,27,.04); --ns-oggi:rgba(16,32,27,.35); --ns-pomello:rgba(255,255,255,.8); --ns-punto:#10201B;
+  --ns-retino:rgba(16,60,45,.16);
+}
+html[data-stile="nuovo"], html[data-stile="nuovo"] body{ background:radial-gradient(130% 62% at 50% -12%, #2C4440 0%, #16262A 34%, #0B1413 60%, #060908 100%) fixed #060908; }
+html[data-stile="nuovo"][data-tema="chiaro"], html[data-stile="nuovo"][data-tema="chiaro"] body{ background:radial-gradient(130% 62% at 50% -12%, #FFFFFF 0%, #EEF4F1 40%, #E4EDE9 75%, #DCE7E2 100%) fixed #E4EDE9; }
+html[data-stile="nuovo"] .vw-banda{ display:none; }
+#ft-root .ns{ --ns-font:'Outfit',system-ui,sans-serif; font-family:var(--ns-font); font-weight:300; color:var(--ns-ink); max-width:560px; margin:0 auto; position:relative; }
+#ft-root .ns *{ box-sizing:border-box; }
+#ft-root .ns-titolo{ font-size:28px; line-height:1.1; letter-spacing:-.01em; margin:4px 2px 12px; font-family:var(--ns-font); font-weight:300; }
+#ft-root .ns-titolo span{ color:var(--ns-4); }
+#ft-root .ns-sez{ font-size:15px; color:var(--ns-2); }
+#ft-root .ns-vetro{ position:relative; isolation:isolate; background:var(--ns-vetro); -webkit-backdrop-filter:blur(22px) saturate(150%); backdrop-filter:blur(22px) saturate(150%); }
+#ft-root .ns-vetro::before{ content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; background:var(--ns-filo); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
+#ft-root .ns-btn{ background:none; border:0; padding:0; cursor:pointer; color:inherit; font:inherit; }
+#ft-root .ns-chip{ height:36px; padding:0 14px; border-radius:999px; font-size:13px; color:var(--ns-3); }
+#ft-root .ns-chip[aria-pressed="true"]{ color:var(--ns-ink); background:rgba(127,127,127,.16); }
+/* numeri sottili che si sfocano verso il basso */
+#ft-root .ns-num{ position:relative; display:inline-block; font-weight:200; line-height:1; letter-spacing:-.045em; font-variant-numeric:tabular-nums; }
+#ft-root .ns-num>span{ display:block; padding-bottom:.25em; margin-bottom:-.25em; white-space:nowrap; }
+#ft-root .ns-num .s0{ -webkit-mask-image:linear-gradient(180deg,#000 .54em,transparent .57em); mask-image:linear-gradient(180deg,#000 .54em,transparent .57em); }
+#ft-root .ns-num .s1,#ft-root .ns-num .s2,#ft-root .ns-num .s3{ position:absolute; left:0; top:0; pointer-events:none; }
+#ft-root .ns-num .s1{ filter:blur(.012em); -webkit-mask-image:linear-gradient(180deg,transparent .44em,#000 .54em,#000 .68em,transparent .71em); mask-image:linear-gradient(180deg,transparent .44em,#000 .54em,#000 .68em,transparent .71em); }
+#ft-root .ns-num .s2{ filter:blur(.028em); -webkit-mask-image:linear-gradient(180deg,transparent .6em,#000 .68em,#000 .79em,transparent .82em); mask-image:linear-gradient(180deg,transparent .6em,#000 .68em,#000 .79em,transparent .82em); }
+#ft-root .ns-num .s3{ filter:blur(.055em); opacity:.95; -webkit-mask-image:linear-gradient(180deg,transparent .72em,#000 .8em,#000 1.25em); mask-image:linear-gradient(180deg,transparent .72em,#000 .8em,#000 1.25em); }
+#ft-root .ns-puntini{ font-family:'Doto',monospace; font-weight:800; letter-spacing:-.01em; }
+#ft-root .ns-puntini i{ font-family:var(--ns-font); font-style:normal; font-weight:300; letter-spacing:0; }
+/* tessere di gel */
+#ft-root .ns-gel{ position:relative; overflow:hidden; isolation:isolate; border-radius:38px; padding:14px 16px 13px; min-height:128px; display:flex; flex-direction:column; justify-content:space-between; color:#FFFFFF; text-shadow:0 1px 8px rgba(0,0,0,.22); }
+#ft-root .ns-gel .lava{ position:absolute; left:-20%; top:-20%; width:140%; height:140%; filter:blur(10px); z-index:-1; }
+#ft-root .ns-gel .velo{ position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 42%); pointer-events:none; }
+/* movimento: solo quando si apre la sezione */
+@keyframes ns-sale{ from{transform:translateY(150px)} to{transform:none} }
+@keyframes ns-onda{ to{transform:translateX(32px)} }
+@keyframes ns-fuoco{ from{opacity:0;filter:blur(12px);transform:translateY(-6px)} to{opacity:1;filter:blur(0);transform:none} }
+@keyframes ns-cresce{ from{transform:scaleY(0);opacity:0} to{transform:none;opacity:1} }
+@keyframes ns-entra{ from{opacity:0;transform:translateY(14px);filter:blur(5px)} to{opacity:1;transform:none;filter:blur(0)} }
+@keyframes ns-pulsa{ 0%{transform:scale(.7);opacity:.55} 100%{transform:scale(2);opacity:0} }
+@keyframes ns-lava{ 0%,100%{transform:translate(-20%,14%) scale(1)} 50%{transform:translate(16%,-12%) scale(1.18)} }
+@keyframes ns-gira{ to{transform:rotate(360deg)} }
+#ft-root .ns .onda{ animation:ns-onda 2.8s linear infinite; }
+#ft-root .ns .iride{ animation:ns-gira 24s linear infinite; transform-origin:48px 44px; }
+#ft-root .ns .pulsa{ animation:ns-pulsa 2.6s cubic-bezier(.22,1,.36,1) infinite; }
+#ft-root .ns .lava{ animation:ns-lava 16s ease-in-out infinite; }
+#ft-root .ns.anima .gel-sale{ animation:ns-sale 1.9s cubic-bezier(.22,1,.36,1) .35s both; }
+#ft-root .ns.anima .fuoco{ animation:ns-fuoco 1.1s cubic-bezier(.22,1,.36,1) both; }
+#ft-root .ns.anima .fusi path{ transform-box:fill-box; transform-origin:center; animation:ns-cresce .8s cubic-bezier(.22,1,.36,1) both; }
+#ft-root .ns.anima .entra{ animation:ns-entra .8s cubic-bezier(.22,1,.36,1) both; }
+@media (prefers-reduced-motion:reduce){ #ft-root .ns *, #ft-root .ns{ animation:none !important; } }
+</style>
+
 <div id="ft-root" class="hidden">
   <h2 class="sr-only">Tracker finanziario personale con log transazioni, debiti, investimenti, fondo emergenza, obiettivi e patrimonio netto</h2>
 
@@ -1716,6 +1789,7 @@ async function avvia(){
   });
 }
 
+window.apriScheda = function(n){ apriScheda(n); };
 function apriScheda(nome){
   var btn = document.querySelector('#ft-tabs .tab-btn[data-tab="' + nome + '"]');
   if(btn) btn.click();
@@ -1743,6 +1817,7 @@ document.getElementById('ft-tabs').addEventListener('click', function(e){
     document.querySelectorAll('#ft-root .tab-panel').forEach(function(p){ p.classList.remove('active'); });
     btn.classList.add('active');
     document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    if(document.documentElement.dataset.stile === 'nuovo' && btn.dataset.tab === 'dashboard'){ window.nsVisto = false; safeRender('dashboard', renderDashboard); }
     var t = document.getElementById('vw-titolo'); if(t) t.textContent = btn.textContent;
     if(window.vwBarra) window.vwBarra(btn.dataset.tab);
     if(window.scrollY > 0) window.scrollTo(0, 0);
@@ -1839,6 +1914,7 @@ function renderDashboard(){
   var mesePrima = (function(){ var p = curMonth.split('-'); var y = +p[0], mm = +p[1] - 1; if(mm < 1){ mm = 12; y--; } return y + '-' + (mm < 10 ? '0' : '') + mm; })();
   var varSaldo = cent(saldoContoAlMese(curMonth) - saldoContoAlMese(mesePrima));
   var nettoMese = cent(entrateMese - usciteMese);
+  if(document.documentElement.dataset.stile === 'nuovo') return renderDashboardNuovo(c, entrateMese, usciteMese, nettoMese, curMonth);
   function vwDelta(v, et){ return '<div class="delta ' + (v >= 0 ? 'pos' : 'neg') + '"><b>' + (v >= 0 ? '\u25B2 +' : '\u25BC ') + fmt(v) + '</b><small>' + et + '</small></div>'; }
   var pn = fmt(c.patrimonioNetto), pnVirg = pn.lastIndexOf(',');
   var pnHtml = pnVirg > 0 ? escapeHtml(pn.slice(0, pnVirg)) + '<span class="dec">' + escapeHtml(pn.slice(pnVirg)) + '</span>' : escapeHtml(pn);
@@ -1849,6 +1925,7 @@ function renderDashboard(){
     + '<div class="hero-righe">' + vwDelta(varSaldo, 'Conto vs mese scorso') + vwDelta(nettoMese, 'Entrate \u2212 uscite del mese') + '</div>'
     + (prossimoTraguardo() ? bloccoTraguardo(prossimoTraguardo(), c.patrimonioNetto, true) : '')
     + '</div>';
+  html += '<div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap"><span style="font-size:13px; color:var(--ink-soft)">C\u2019\u00e8 un nuovo stile in prova per la Dashboard.</span><button type="button" class="btn" onclick="nsCambiaStile(true)">Prova il nuovo stile</button></div>';
   html += '<div class="kpi-grid">';
   html += kpiCard('Contanti', fmt(c.saldoContanti), '');
   html += kpiCard('Conto corrente', fmt(c.saldoCorrente), '');
@@ -1911,6 +1988,159 @@ function renderDashboard(){
     data: { labels: months.map(monthLabel), datasets:[{label:'Saldo conto', data:dataSaldo, borderColor:COLORS.teal, backgroundColor:COLORS.tealBg, fill:true, tension:0.3, pointRadius:3, pointBackgroundColor:COLORS.teal}] },
     options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ y:{ ticks:{ callback:function(v){ return fmtAsse(v); } } } } }
   });
+}
+
+/* ============================================================
+   NUOVO STILE (in prova dal 29/11/2026): Dashboard con capsula del traguardo, fusi dell'andamento e tessere di gel.
+   Si accende/spegne con nsCambiaStile(); le altre sezioni per ora restano come prima.
+   ============================================================ */
+var NS_MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+function nsCambiaStile(acceso){
+  try{ localStorage.setItem('vw_stile', acceso ? 'nuovo' : ''); }catch(e){}
+  if(acceso) document.documentElement.dataset.stile = 'nuovo'; else delete document.documentElement.dataset.stile;
+  window.nsVisto = false;
+  renderAll();
+  if(window.scrollY > 0) window.scrollTo(0, 0);
+}
+window.nsCambiaStile = nsCambiaStile;
+function nsIntero(v){ return numIt(Math.round(Number(v) || 0), 0); }
+function nsNum(testo, px, extra){
+  var t = escapeHtml(testo);
+  return '<span class="ns-num fuoco" style="font-size:' + px + 'px;' + (extra || '') + '"><span class="s0">' + t + '</span><span class="s1" aria-hidden="true">' + t
+    + '</span><span class="s2" aria-hidden="true">' + t + '</span><span class="s3" aria-hidden="true">' + t + '</span></span>';
+}
+/* numero a puntini con il punto delle migliaia nel carattere sottile (nel carattere a puntini sembra un +) */
+function nsPuntini(testo){ return escapeHtml(testo).replace(/\./g, '<i>.</i>'); }
+function nsUsciteMese(m){
+  return sumByTypeLiquid('Uscita Fissa', null, m) + sumByTypeLiquid('Uscita Variabile', null, m) + sumByTypeLiquid('Rimborso Debito', null, m);
+}
+function nsMesePrima(m, n){ var p = m.split('-'), y = +p[0], mm = +p[1] - n; while(mm < 1){ mm += 12; y--; } return y + '-' + (mm < 10 ? '0' : '') + mm; }
+/* patrimonio a fine mese, ricostruito: conto + fondo + crediti - debiti di quel mese; gli investimenti valgono quanto oggi
+   (non c'è uno storico dei prezzi). Il mese in corso usa il valore vero di oggi. */
+function nsPatrimonioAlMese(m, c){
+  return saldoContoAlMese(m) + fondoAlMese(m) + creditiResiduoAlMese(m) - debitiResiduoAlMese(m) + c.investimentiTotali;
+}
+function renderDashboardNuovo(c, entrateMese, usciteMese, nettoMese, curMonth){
+  var pan = document.getElementById('panel-dashboard');
+  var anima = !window.nsVisto; window.nsVisto = true;
+  var oggi = new Date(), meseNome = NS_MESI[oggi.getMonth()];
+  var pn = c.patrimonioNetto;
+  var h = '<div class="ns' + (anima ? ' anima' : '') + '">';
+  h += '<h2 class="ns-titolo entra">' + meseNome.charAt(0).toUpperCase() + meseNome.slice(1) + ' <span>in sintesi</span></h2>';
+
+  /* ---- patrimonio e capsula del traguardo ---- */
+  var t = prossimoTraguardo(), st = t ? statoTraguardo(t, pn) : null;
+  var pct = st ? st.pct : 0;
+  var L = 276 - (pct / 100) * 176;                       // livello del gel nella pillola (coordinate della capsula)
+  var FUSO = 'M48,4 A40,40 0 0 1 70,77 C62,86 60,95 62,103 C65,113 84,117 84,136 L84,244 A36,36 0 0 1 12,244 L12,136 C12,117 31,113 34,103 C36,95 34,86 26,77 A40,40 0 0 1 48,4 Z';
+  var onda = 'M-64,' + L.toFixed(1) + ' '; for(var k = 0; k < 7; k++) onda += 'q8,-2.2 16,0 q8,2.2 16,0 '; onda += 'L160,300 L-64,300 Z';
+  var lv = 30 + L * .8;                                   // livello in pixel nella scheda (capsula scalata a 0,8 e spostata di 30 px)
+  var segno = nettoMese >= 0 ? '+' : '−';
+  h += '<div class="entra" style="position:relative; height:258px; animation-delay:.08s">';
+  h += '<div style="position:absolute; left:0; top:0; right:96px; display:flex; flex-direction:column; gap:2px">'
+    + '<span class="ns-sez" style="color:var(--ns-2)">Patrimonio</span>'
+    + '<span style="display:flex; align-items:flex-start; gap:4px; margin-top:2px">' + nsNum(nsIntero(pn), 60, 'animation-delay:.3s') + '<span style="font-size:20px; font-weight:200; margin-top:7px; color:var(--ns-2)">€</span></span>'
+    + '<span style="display:flex; align-items:center; gap:8px; margin-top:4px"><span style="display:flex; align-items:baseline; gap:3px"><span class="ns-puntini" style="font-size:18px; color:' + (nettoMese >= 0 ? 'var(--ns-pos)' : '#E8A79C') + '">' + segno + nsPuntini(nsIntero(Math.abs(nettoMese))) + '</span><span style="font-size:14px; color:' + (nettoMese >= 0 ? 'var(--ns-pos)' : '#E8A79C') + '">€</span></span><span style="font-size:13px; color:var(--ns-3)">questo mese</span></span>'
+    + '</div>';
+  /* il testo del traguardo sta sempre sotto il patrimonio; la linea tratteggiata parte dal testo e arriva al livello del gel */
+  h += '<svg aria-hidden="true" style="position:absolute; right:46px; top:0; width:70px; height:258px; overflow:visible"><path d="M0 132 C 30 132, 40 ' + lv.toFixed(0) + ', 70 ' + lv.toFixed(0) + '" fill="none" stroke-dasharray="4 4" style="stroke:var(--ns-riga)"></path></svg>';
+  h += '<div style="position:absolute; left:0; right:120px; top:118px; display:flex; flex-direction:column; gap:4px">';
+  if(st){
+    var dt = new Date(t.data + 'T00:00:00'), entro = NS_MESI[dt.getMonth()] + (dt.getFullYear() !== oggi.getFullYear() ? ' ' + dt.getFullYear() : '');
+    h += '<span style="display:flex; align-items:baseline; gap:2px"><span style="font-size:13px; color:var(--ns-3); margin-right:6px">' + escapeHtml(t.nome || 'Traguardo') + '</span><span class="ns-puntini" style="font-size:24px">' + Math.floor(pct) + '</span><span style="font-size:18px; font-weight:200; color:var(--ns-2)">%</span></span>'
+      + '<span style="font-size:13px; line-height:1.3; color:var(--ns-3)">di ' + escapeHtml(fmt(st.importo, 0)) + ' entro ' + entro + '</span>'
+      + '<span style="font-size:13px; line-height:1.3; color:var(--ns-3)">' + (st.raggiunto ? 'Raggiunto!' : 'Mancano <span style="color:var(--ns-ink)">' + escapeHtml(fmt(st.manca, 0)) + '</span>, circa ' + escapeHtml(fmt(st.alMese, 0)) + ' al mese') + '</span>';
+  } else {
+    h += '<span style="font-size:13px; line-height:1.3; color:var(--ns-3)">Nessun traguardo per il patrimonio.</span>'
+      + '<button type="button" class="ns-btn" style="text-align:left; font-size:13px; color:var(--ns-pos); text-decoration:underline; text-underline-offset:3px" onclick="apriScheda(\'patrimonio\')">Aggiungine uno</button>';
+  }
+  h += '</div>';
+  h += '<div role="img" aria-label="' + (st ? 'Traguardo raggiunto al ' + Math.floor(pct) + ' per cento' : 'Nessun traguardo') + '" style="position:absolute; right:8px; top:30px; width:96px; height:280px; transform:scale(.8); transform-origin:100% 0">'
+    + '<div style="position:absolute; inset:0; -webkit-clip-path:path(\'' + FUSO + '\'); clip-path:path(\'' + FUSO + '\'); -webkit-backdrop-filter:blur(8px) saturate(140%); backdrop-filter:blur(8px) saturate(140%)"></div>'
+    + '<svg width="96" height="280" viewBox="0 0 96 280" aria-hidden="true" style="position:absolute; left:0; top:0; overflow:visible"><defs>'
+    + '<clipPath id="nsPill"><path d="M84,136 L84,244 A36,36 0 0 1 12,244 L12,136 C12,117 31,113 34,103 C36,95 34,86 30,80 L66,80 C62,86 60,95 62,103 C65,113 84,117 84,136 Z"></path></clipPath>'
+    + '<filter id="nsMorbM" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.3"></feGaussianBlur></filter>'
+    + '<mask id="nsLivello"><g filter="url(#nsMorbM)"><path class="onda" d="' + onda + '" fill="#FFFFFF"></path></g></mask>'
+    + '<linearGradient id="nsFusoF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ns-caps-a)"></stop><stop offset=".45" style="stop-color:var(--ns-caps-b)"></stop><stop offset="1" style="stop-color:var(--ns-caps-a)"></stop></linearGradient>'
+    + '<linearGradient id="nsFusoB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ns-bordo-a)"></stop><stop offset=".4" style="stop-color:var(--ns-bordo-b)"></stop><stop offset="1" style="stop-color:var(--ns-bordo-c)"></stop></linearGradient>'
+    + '<linearGradient id="nsRifl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".42"></stop><stop offset=".16" stop-color="#FFFFFF" stop-opacity=".1"></stop><stop offset=".34" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset=".72" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset=".9" stop-color="#FFFFFF" stop-opacity=".14"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity=".3"></stop></linearGradient>'
+    + '<radialGradient id="nsLente" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#1C2A27"></stop><stop offset="1" stop-color="#050807"></stop></radialGradient>'
+    + '<filter id="nsMorb" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="11"></feGaussianBlur></filter>'
+    + '<filter id="nsMorb2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter></defs>'
+    + '<path d="' + FUSO + '" fill="url(#nsFusoF)"></path>'
+    + '<g clip-path="url(#nsPill)"><g class="gel-sale"><g mask="url(#nsLivello)"><g filter="url(#nsMorb)" opacity=".92">'
+    + '<rect x="0" y="' + (L - 6).toFixed(1) + '" width="96" height="190" fill="#86CDAE"></rect><ellipse cx="50" cy="212" rx="28" ry="46" fill="#14935F"></ellipse>'
+    + '<ellipse cx="48" cy="216" rx="12" ry="22" fill="#D8C35E" opacity=".5"></ellipse><ellipse cx="28" cy="158" rx="18" ry="20" fill="#D4F4E4" opacity=".7"></ellipse><ellipse cx="70" cy="262" rx="20" ry="16" fill="#A9E8CB" opacity=".6"></ellipse>'
+    + '</g></g></g><rect x="0" y="80" width="96" height="200" fill="#FFFFFF" opacity=".08"></rect>'
+    + (st ? '<line x1="0" y1="' + (L + .5).toFixed(1) + '" x2="96" y2="' + (L + .5).toFixed(1) + '" stroke="#FFFFFF" stroke-opacity=".75" stroke-dasharray="5 5"></line>' : '') + '</g>'
+    + '<path d="' + FUSO + '" fill="url(#nsRifl)"></path><path d="' + FUSO + '" fill="none" stroke="url(#nsFusoB)" stroke-width="1"></path>'
+    + '<circle cx="48" cy="44" r="27" fill="url(#nsLente)"></circle>'
+    + '<g filter="url(#nsMorb2)"><circle class="iride" cx="48" cy="44" r="23" fill="none" stroke="#6FE3B0" stroke-width="2.4" stroke-dasharray="9 22 12 17" style="animation-duration:31s"></circle><circle class="iride" cx="48" cy="44" r="23.5" fill="none" stroke="#7EC8FF" stroke-width="3.4" stroke-dasharray="20 9 14 11 18 12 16 8"></circle><circle class="iride" cx="48" cy="44" r="22" fill="none" stroke="#FFB27A" stroke-width="2" stroke-dasharray="11 16 19 9 13 18" style="animation-direction:reverse"></circle><circle cx="48" cy="44" r="25" fill="none" stroke="#C59BFF" stroke-width="1.6" stroke-dasharray="7 21 15 14"></circle></g>'
+    + '<circle cx="48" cy="44" r="27" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"></circle><path d="M33 33 A20 20 0 0 1 52 25" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"></path>'
+    + '<g transform="translate(38 34) scale(.72)"><path d="M21 6.5A10 10 0 1 0 21 21.5" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"></path><path d="M18 10A5.6 5.6 0 1 0 18 18" fill="none" stroke="#A9E8CB" stroke-width="1.5" stroke-linecap="round"></path></g>'
+    + '</svg></div>';
+  h += '</div>';
+
+  /* ---- andamento: fusi dei mesi passati (gel) e previsti (trasparenti) ---- */
+  var passati = [], m;
+  for(var i = 5; i >= 1; i--){ m = nsMesePrima(curMonth, i); passati.push({ m:m, v:nsPatrimonioAlMese(m, c) }); }
+  passati.push({ m:curMonth, v:pn, oggi:true });
+  var futuri = [];
+  try{ var prev = computePrevisione(); (prev.rows || []).slice(1, 7).forEach(function(r){ futuri.push({ etichetta:r.label, v:r.patrimonio }); }); }catch(e){}
+  var tutti = passati.concat(futuri), vals = tutti.map(function(x){ return x.v; });
+  var vmin = Math.min.apply(null, vals), vmax = Math.max.apply(null, vals), span = (vmax - vmin) || 1;
+  var n = tutti.length, passo = 324 / Math.max(1, n - 1), cy = 44, hw = 6.2, pres = '', fut = '', etich = '', xo = 13;
+  tutti.forEach(function(x, i){
+    var cx = 13 + i * passo, hh = (16 + (x.v - vmin) / span * 64) / 2;
+    var d = 'M' + cx.toFixed(1) + ',' + (cy - hh).toFixed(1) + ' C' + (cx + hw*1.35).toFixed(1) + ',' + (cy - hh*.45).toFixed(1) + ' ' + (cx + hw*1.35).toFixed(1) + ',' + (cy + hh*.45).toFixed(1) + ' ' + cx.toFixed(1) + ',' + (cy + hh).toFixed(1)
+      + ' C' + (cx - hw*1.35).toFixed(1) + ',' + (cy + hh*.45).toFixed(1) + ' ' + (cx - hw*1.35).toFixed(1) + ',' + (cy - hh*.45).toFixed(1) + ' ' + cx.toFixed(1) + ',' + (cy - hh).toFixed(1) + 'Z';
+    var p = '<path d="' + d + '" style="animation-delay:' + (0.5 + i * 0.08).toFixed(2) + 's"></path>';
+    if(i < passati.length) pres += p; else fut += p;
+    if(x.oggi) xo = cx;
+    var nome = x.m ? NS_MESI[+x.m.split('-')[1] - 1].slice(0, 3) : String(x.etichetta || '').slice(0, 3).toLowerCase();
+    etich += '<span style="position:absolute; left:calc(' + (cx / 350 * 100).toFixed(2) + '% - 12px); width:24px; text-align:center; color:' + (x.oggi ? 'var(--ns-ink); font-weight:500' : (i < passati.length ? 'var(--ns-3)' : 'var(--ns-4)')) + '">' + escapeHtml(nome) + '</span>';
+  });
+  var descr = passati.map(function(x){ return NS_MESI[+x.m.split('-')[1] - 1] + ' ' + nsIntero(x.v) + ' euro'; }).join(', ') + (futuri.length ? '; previsione fino a ' + escapeHtml(futuri[futuri.length - 1].etichetta) + ' ' + nsIntero(futuri[futuri.length - 1].v) + ' euro' : '');
+  h += '<div class="entra" style="margin-top:10px; animation-delay:.16s">'
+    + '<div style="display:flex; align-items:center; justify-content:space-between"><span class="ns-sez">Andamento <span style="color:var(--ns-4)">e previsione</span></span>'
+    + '<button type="button" class="ns-btn ns-chip ns-vetro" aria-pressed="false" onclick="apriScheda(\'patrimonio\')">Dettagli</button></div>'
+    + '<div role="img" aria-label="Patrimonio mese per mese: ' + descr + '" style="position:relative; height:88px; margin-top:4px">'
+    + '<svg width="100%" height="88" viewBox="0 0 350 88" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; left:0; top:0; overflow:visible"><defs>'
+    + '<linearGradient id="nsOnda" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3F8F74"></stop><stop offset=".55" stop-color="#8FD9B6"></stop><stop offset="1" stop-color="#D7F7E7"></stop></linearGradient>'
+    + '<filter id="nsOndaM" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="1.1"></feGaussianBlur></filter><filter id="nsOndaA" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter></defs>'
+    + '<g class="fusi" fill="url(#nsOnda)" filter="url(#nsOndaA)" opacity=".55">' + pres + '</g><g class="fusi" fill="url(#nsOnda)" filter="url(#nsOndaM)">' + pres + '</g>'
+    + '<g class="fusi" style="fill:var(--ns-futuro-f); stroke:var(--ns-futuro)" stroke-width=".8">' + fut + '</g>'
+    + '<line x1="' + xo.toFixed(1) + '" y1="0" x2="' + xo.toFixed(1) + '" y2="88" style="stroke:var(--ns-oggi)" stroke-width="1"></line></svg>'
+    + '<div aria-hidden="true" class="ns-vetro" style="position:absolute; left:calc(' + (xo / 350 * 100).toFixed(2) + '% - 12px); top:32px; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--ns-pomello)"><span class="pulsa" style="position:absolute; inset:0; border-radius:50%; box-shadow:0 0 0 1px var(--ns-oggi)"></span><span style="width:6px; height:6px; border-radius:50%; background:var(--ns-punto)"></span></div></div>'
+    + '<div style="position:relative; height:16px; font-size:11px; margin-top:2px">' + etich + '</div></div>';
+
+  /* ---- questo mese: entrate e uscite in gel ---- */
+  var entrateTx = TX.filter(function(x){ return x.type === 'Entrata' && monthKey(x.date) === curMonth; }).sort(function(a, b){ return (Number(b.amount)||0) - (Number(a.amount)||0); });
+  var fraseE = entrateTx.length ? '<b style="font-weight:500">' + escapeHtml(entrateTx[0].category || 'Entrata') + '</b>' + (entrateTx.length > 1 ? ' e altre ' + (entrateTx.length - 1) : '') : 'Nessuna entrata ancora';
+  var media = 0, nm = 0;
+  for(var j = 1; j <= 3; j++){ var u = nsUsciteMese(nsMesePrima(curMonth, j)); if(u > 0){ media += u; nm++; } }
+  media = nm ? media / nm : 0;
+  var diff = usciteMese - media;
+  var fraseU = nm ? '<b style="font-weight:500">' + escapeHtml(fmt(Math.abs(diff), 0)) + (diff <= 0 ? ' sotto' : ' sopra') + '</b> il solito' : 'Spese di questo mese';
+  function tessera(nome, freccia, val, tri, frase, fondo, ombra, lava, rit){
+    return '<div class="ns-gel" style="flex:1; background:' + fondo + '; box-shadow:inset 0 1px 1.5px rgba(255,255,255,.7), inset 0 -18px 28px ' + ombra + ', 0 18px 34px -18px rgba(0,0,0,.85)">'
+      + '<div class="lava" aria-hidden="true" style="background:radial-gradient(38% 34% at 50% 55%, ' + lava + ' 0%, rgba(0,0,0,0) 100%); animation-delay:' + rit + '"></div><div class="velo" aria-hidden="true"></div>'
+      + '<div style="position:relative; display:flex; align-items:center; gap:7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="' + freccia + '"></path></svg><span style="font-size:14px; font-weight:400">' + nome + '</span></div>'
+      + '<span style="position:relative; display:flex; align-items:baseline; gap:5px"><span class="ns-puntini fuoco" style="font-size:31px; line-height:1; animation-delay:.55s">' + nsPuntini(nsIntero(val)) + '</span><span style="font-size:13px; opacity:.85">€</span>' + tri + '</span>'
+      + '<p style="position:relative; margin:0; font-size:13px; line-height:1.3; opacity:.9">' + frase + '</p></div>';
+  }
+  h += '<div class="ns-sez entra" style="margin-top:14px; animation-delay:.2s">Questo mese</div>';
+  h += '<div class="entra" style="display:flex; gap:12px; margin-top:8px; animation-delay:.24s">'
+    + tessera('Entrate', 'M17 7L7 17M15 17H7V9', entrateMese, '<svg width="9" height="8" viewBox="0 0 10 9" aria-hidden="true"><path d="M5 0L10 9H0z" fill="#EAF58A"></path></svg>', fraseE,
+        'radial-gradient(55% 55% at 78% 14%, rgba(232,252,242,.85) 0%, rgba(232,252,242,0) 70%), radial-gradient(75% 75% at 62% 92%, #127C55 0%, rgba(18,124,85,0) 72%), radial-gradient(55% 60% at 12% 96%, rgba(196,190,120,.45) 0%, rgba(196,190,120,0) 70%), linear-gradient(165deg, #86CDAE 0%, #4B9E80 100%)',
+        'rgba(8,40,28,.3)', 'rgba(24,150,104,.75)', '0s')
+    + tessera('Uscite', 'M7 17L17 7M9 7h8v8', usciteMese, '<svg width="9" height="8" viewBox="0 0 10 9" aria-hidden="true"><path d="M5 9L10 0H0z" fill="#FFFFFF"></path></svg>', fraseU,
+        'radial-gradient(55% 55% at 78% 14%, rgba(255,238,228,.85) 0%, rgba(255,238,228,0) 70%), radial-gradient(75% 75% at 60% 92%, #A24E4C 0%, rgba(162,78,76,0) 72%), radial-gradient(55% 60% at 12% 94%, rgba(150,96,124,.5) 0%, rgba(150,96,124,0) 70%), linear-gradient(165deg, #D9A398 0%, #B0646A 100%)',
+        'rgba(60,14,20,.3)', 'rgba(176,90,88,.6)', '-7s')
+    + '</div>';
+  h += '<div class="entra" style="display:flex; justify-content:center; margin:22px 0 24px; animation-delay:.3s"><button type="button" class="ns-btn" style="font-size:13px; color:var(--ns-3); text-decoration:underline; text-underline-offset:3px" onclick="nsCambiaStile(false)">Torna allo stile di prima</button></div>';
+  h += '</div>';
+  pan.innerHTML = h;
 }
 
 function kpiCard(label, val, cls){
