@@ -831,6 +831,78 @@ html[data-stile="nuovo"] #ft-root .note{ background:rgba(205,180,135,.08) !impor
 html[data-stile="nuovo"] #ft-root .disp{ font-weight:300 !important; }
 html[data-stile="nuovo"] #ft-root [style*="font-weight:600"], html[data-stile="nuovo"] #ft-root [style*="font-weight: 600"]{ font-weight:400 !important; }
 html[data-stile="nuovo"] #ft-root [style*="font-family"]:not(.ns-puntini){ font-family:'Outfit',system-ui,sans-serif !important; }
+/* ---------- Transazioni, Conti, Patrimonio: disegni speciali (29/11/2026) ---------- */
+#ft-root [hidden]{ display:none !important; }
+#ft-root .ns-tx-griglia{ display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"a" "b" "c"; }
+@media (min-width:960px){ #ft-root .ns-tx-griglia{ grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); grid-template-areas:"a b" "c b"; grid-template-rows:auto 1fr; column-gap:40px; align-items:start; }
+  #ft-root .ns-tx-griglia > [style*="grid-area:b"] > .ns-filtri{ margin-top:0 !important; } }
+
+#ft-root{ --ns-lente-a:#1C2A27; --ns-lente-b:#050807; --ns-filo-anello:rgba(255,255,255,.14); --ns-binario:rgba(255,255,255,.05); --ns-tubo:rgba(5,9,8,.55); }
+html[data-tema="chiaro"] #ft-root{ --ns-lente-a:#FFFFFF; --ns-lente-b:#DCE7E2; --ns-filo-anello:rgba(16,32,27,.14); --ns-binario:rgba(16,32,27,.06); --ns-tubo:rgba(255,255,255,.55); }
+html[data-stile="nuovo"] #ft-root:has(.tab-panel.active .ns-titolo) #vw-titolo{ visibility:hidden; }
+#ft-root .ns-aiuto{ font-size:13px; line-height:1.4; color:var(--ns-3); margin:8px 2px 0; }
+#ft-root .ns-vuoto{ padding:28px 8px; text-align:center; font-size:14px; color:var(--ns-3); }
+/* transazioni */
+#ft-root .ns-filtri{ display:flex; flex-direction:column; gap:10px; }
+#ft-root .ns-cerca{ display:flex; align-items:center; gap:10px; height:50px; padding:0 18px; border-radius:999px; color:var(--ns-3); }
+#ft-root .ns-cerca input{ flex:1; min-width:0; height:100%; border:0 !important; background:none !important; box-shadow:none !important; padding:0; font-size:15px; color:var(--ns-ink); outline:none; }
+#ft-root .ns-cerca:focus-within{ box-shadow:0 0 0 3px rgba(127,191,163,.25); }
+#ft-root .ns-chips{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+#ft-root .ns-chips .ns-chip{ height:40px; padding:0 18px; font-size:14px; }
+#ft-root .ns-chips .ns-mese{ width:auto; height:40px; border-radius:999px; padding:0 14px; font-size:14px; margin-left:auto; }
+#ft-root .ns-scomparti{ display:flex; gap:4px; height:38px; padding:4px; margin-top:10px; border-radius:999px; }
+#ft-root .ns-scomparti span{ min-width:14px; border-radius:999px; box-shadow:inset 0 1px 1px rgba(255,255,255,.55), inset 0 -5px 8px rgba(0,0,0,.18); transform-origin:left center; }
+#ft-root .ns-legenda{ display:grid; grid-template-columns:repeat(auto-fill, minmax(165px, 1fr)); gap:10px 20px; margin-top:14px; }
+#ft-root .ns-legenda > div, #ft-root .ns-strati > div{ display:flex; align-items:center; gap:9px; min-width:0; font-size:15px; }
+#ft-root .ns-legenda .n, #ft-root .ns-strati .n{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#ft-root .ns-legenda .p{ font-size:13px; color:var(--ns-3); font-variant-numeric:tabular-nums; }
+#ft-root .ns-giorno{ display:flex; justify-content:space-between; gap:10px; margin:18px 2px 6px; font-size:13px; color:var(--ns-3); font-variant-numeric:tabular-nums; }
+#ft-root .ns-riga{ border-radius:22px; transition:background .2s; }
+#ft-root .ns-riga.aperta{ background:rgba(127,127,127,.08); }
+#ft-root .ns-riga-su{ display:flex; align-items:center; gap:14px; width:100%; min-height:64px; padding:8px 6px; text-align:left; border-radius:22px; }
+#ft-root .ns-riga .ico{ flex:none; width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--ns-2); }
+#ft-root .ns-riga .ico.pos{ color:var(--ns-pos); box-shadow:0 0 0 1px rgba(127,191,163,.45); }
+#ft-root .ns-riga .testo, #ft-root .ns-conto .testo{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+#ft-root .ns-riga .t1, #ft-root .ns-conto .t1{ font-size:16px; font-weight:400; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#ft-root .ns-riga .t2, #ft-root .ns-conto .t2{ font-size:13px; color:var(--ns-3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#ft-root .ns-riga .az{ display:flex; gap:8px; justify-content:flex-end; padding:0 8px 10px; }
+#ft-root .ns-riga .az .btn{ min-height:38px; padding:0 16px; }
+@media (hover:hover){ #ft-root .ns-riga-su:hover{ background:rgba(127,127,127,.06); } }
+/* conti */
+#ft-root .ns-conti-testa{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+#ft-root .ns-anello{ position:relative; flex:none; width:clamp(140px, 42vw, 200px); aspect-ratio:1; max-width:100%; }
+#ft-root .ns-anello svg{ width:100%; height:100%; overflow:visible; }
+#ft-root .ns-anello .centro{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; }
+#ft-root .ns-conti-lista{ display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+#ft-root .ns-conto{ display:flex; align-items:center; gap:14px; width:100%; min-height:76px; padding:12px 18px; border-radius:28px; text-align:left; }
+#ft-root .ns-conto .cifra{ display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
+#ft-root .ns-azioni{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+#ft-root .ns-azione{ display:flex; align-items:center; justify-content:center; gap:10px; min-height:52px; border-radius:999px; font-size:15px; }
+#ft-root .ns-azione[aria-expanded="true"]{ box-shadow:0 0 0 1px rgba(127,191,163,.6); }
+/* patrimonio */
+#ft-root .ns-anni{ position:relative; display:flex; justify-content:space-between; align-items:flex-end; gap:4px; margin-top:12px; }
+#ft-root .ns-anni .anno{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:4px; font-variant-numeric:tabular-nums; }
+#ft-root .ns-anni .fuso{ height:96px; display:flex; align-items:center; }
+#ft-root .ns-anni .e{ font-size:13px; color:var(--ns-3); }
+#ft-root .ns-anni .v{ font-size:10.5px; color:var(--ns-3); white-space:nowrap; }
+#ft-root .ns-anni .oggi .e{ color:var(--ns-ink); font-weight:500; }
+#ft-root .ns-anni .oggi .v{ color:var(--ns-2); }
+#ft-root .ns-provetta-riga{ display:flex; align-items:center; gap:22px; margin-top:12px; }
+#ft-root .ns-provetta{ flex:none; filter:drop-shadow(0 18px 24px rgba(0,0,0,.35)); }
+#ft-root .ns-strati{ flex:1; min-width:0; display:flex; flex-direction:column; gap:16px; }
+#ft-root .ns-barra-trg{ height:30px; padding:4px; margin-top:10px; border-radius:999px; }
+#ft-root .ns-barra-trg span{ display:block; height:100%; border-radius:999px; background:radial-gradient(60% 90% at 25% 20%, #DDF6EA 0%, rgba(221,246,234,0) 70%), linear-gradient(180deg, #7FBFA3, #2F7F62);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.6), inset 0 -5px 8px rgba(0,0,0,.18); transform-origin:left center; }
+/* movimento all'apertura */
+@keyframes ns-allunga{ from{ transform:scaleX(0); opacity:0; } to{ transform:none; opacity:1; } }
+@keyframes ns-arco{ from{ stroke-dasharray:0 600; } }
+#ft-root .ns.anima .ns-scomparti span, #ft-root .ns.anima .ns-barra-trg span{ animation:ns-allunga 1s cubic-bezier(.22,1,.36,1) both; }
+#ft-root .ns.anima .ns-barra-trg span{ animation-delay:.5s; }
+#ft-root .ns.anima .arco{ animation:ns-arco 1.3s cubic-bezier(.22,1,.36,1) both; }
+@media (min-width:960px){
+  #ft-root .ns-anello{ width:230px; }
+  #ft-root .ns-conti-testa{ justify-content:flex-start; gap:48px; }
+}
 </style>
 
 <div id="ft-root" class="hidden">
@@ -1890,9 +1962,35 @@ function apriScheda(nome){
   if(btn) btn.click();
 }
 
+/* etichette collegate ai campi (lettori di schermo e tocco sull'etichetta) */
+function nsEtichette(el){
+  if(!el) return;
+  el.querySelectorAll('label').forEach(function(l){
+    if(l.htmlFor || l.querySelector('input, select, textarea')) return;
+    var box = l.parentElement, campi = box ? box.querySelectorAll('input, select, textarea') : [];
+    if(campi.length !== 1) return;
+    var f = campi[0], nome = l.textContent.trim();
+    if(f.id) l.htmlFor = f.id; else if(!f.getAttribute('aria-label')) f.setAttribute('aria-label', nome);
+  });
+  /* campi senza etichetta (tabelle e righe modificabili): nome dalla colonna, dal segnaposto o dalla scheda */
+  el.querySelectorAll('input:not([type="hidden"]), select, textarea').forEach(function(f){
+    if(f.getAttribute('aria-label') || f.closest('label') || (f.id && el.querySelector('label[for="' + f.id + '"]'))) return;
+    var nome = '', td = f.closest('td');
+    if(td){
+      nome = td.dataset.l || '';
+      var tab = td.closest('table'), th = tab && tab.querySelectorAll('thead th')[td.cellIndex];
+      if(!nome && th) nome = th.textContent.trim();
+      var prima = td.parentElement.cells[0]; if(prima && prima !== td && prima.textContent.trim()) nome += ' ' + prima.textContent.trim();
+    }
+    if(!nome) nome = f.placeholder || '';
+    if(!nome){ var c = f.closest('.card'), t = c && c.querySelector('.card-title'); nome = t ? t.textContent.trim() : 'Campo'; }
+    f.setAttribute('aria-label', nome.trim());
+  });
+}
 function safeRender(panelId, fn){
   try{
     fn();
+    nsEtichette(document.getElementById('panel-' + panelId));
   }catch(e){
     console.error('Errore nel rendering di ' + panelId, e);
     var el = document.getElementById('panel-' + panelId);
@@ -1913,6 +2011,8 @@ document.getElementById('ft-tabs').addEventListener('click', function(e){
     btn.classList.add('active');
     document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
     if(document.documentElement.dataset.stile === 'nuovo' && btn.dataset.tab === 'dashboard'){ window.nsVisto = false; safeRender('dashboard', renderDashboard); }
+    var NS_REND = { log:renderLog, conti:renderConti, patrimonio:renderPatrimonio };
+    if(NS_REND[btn.dataset.tab]){ NS_APRI[btn.dataset.tab] = true; safeRender(btn.dataset.tab, NS_REND[btn.dataset.tab]); }
     var t = document.getElementById('vw-titolo'); if(t) t.textContent = btn.textContent;
     if(window.vwBarra) window.vwBarra(btn.dataset.tab);
     if(window.scrollY > 0) window.scrollTo(0, 0);
@@ -2292,6 +2392,361 @@ function renderDashboardNuovo(c, entrateMese, usciteMese, nettoMese, curMonth){
 
 
 
+/* ============================================================
+   SEZIONI CON IL DISEGNO SPECIALE (29/11/2026): Transazioni, Conti, Patrimonio
+   ============================================================ */
+var NS_APRI = {};
+function nsAnima(tab){ var a = !!NS_APRI[tab]; NS_APRI[tab] = false; return a; }
+var NS_G = { salvia:['#D3EBDF','#7FBFA3','#2F7F62'], corallo:['#F3D9D3','#CF9A90','#9A524B'], lilla:['#E2DEF0','#9F98C2','#575083'], pesca:['#F1E6D2','#CDB487','#8C6E3C'], azzurro:['#DCE7EF','#93AFC4','#456A85'], grigio:['#E9EDEC','#8E9A97','#56635F'] };
+function nsGelOriz(c){ var G = NS_G[c]; return 'radial-gradient(70% 90% at 28% 18%, ' + G[0] + ' 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg, ' + G[1] + ' 0%, ' + G[2] + ' 100%)'; }
+function nsPallino(c){ var G = NS_G[c]; return '<span aria-hidden="true" style="flex:none; width:9px; height:9px; border-radius:50%; background:radial-gradient(circle at 35% 30%, ' + G[0] + ', ' + G[1] + ' 55%, ' + G[2] + ')"></span>'; }
+function nsNomeMese(m){ var p = m.split('-'), y = +p[0]; return NS_MESI[+p[1] - 1] + (y !== new Date().getFullYear() ? ' ' + y : ''); }
+function nsMeseTitolo(dIso){ var d = new Date(dIso + 'T00:00:00'); return NS_MESI[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : ''); }
+/* importo con il segno: + verde, − normale, spostamenti senza segno */
+function nsSegnoTx(t){
+  if(t.type === 'Entrata' || t.type === 'Rimborso Credito') return 1;
+  if(t.type === 'Uscita Fissa' || t.type === 'Uscita Variabile' || t.type === 'Rimborso Debito' || t.type === 'Prestito Dato') return -1;
+  return 0;
+}
+function nsSoldiSegno(v, px, segno){
+  var p = nsParti(Math.abs(v)), s = segno > 0 ? '+ ' : segno < 0 ? '− ' : '';
+  var col = segno > 0 ? 'var(--ns-pos)' : segno < 0 ? 'var(--ns-ink)' : 'var(--ns-3)';
+  return '<span style="display:inline-flex; align-items:baseline; font-size:' + px + 'px; font-weight:300; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; color:' + col + '">'
+    + s + escapeHtml(p.int) + '<span style="font-size:.6em; color:var(--ns-3)">' + p.dec + ' €</span></span>';
+}
+var NS_ICONE = {
+  carrello:'M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6.2M9 19.5h.01M17 19.5h.01',
+  benzina:'M4 20V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15M3 20h12M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M7 8h4',
+  casa:'M4 11l8-6 8 6M6 10v9h12v-9M10 19v-5h4v5',
+  cibo:'M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11',
+  fulmine:'M13 3L5 14h6l-1 7 8-11h-6l1-7z',
+  entrata:'M4 9h16v10H4zM4 9l3-4h10l3 4M12 11.5v5M9.5 14L12 16.5 14.5 14',
+  sposta:'M5 8h13l-3-3M19 16H6l3 3',
+  cresce:'M4 17l5-5 4 3 7-8M15 7h5v5',
+  debito:'M4 12h16M14 6l6 6-6 6',
+  salute:'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+  generico:'M15.5 8.5a4.5 4.5 0 1 0 0 7M7 11h6M7 13.5h6'
+};
+function nsIconaTx(t){
+  var s = ((t.category || '') + ' ' + (t.note || '')).toLowerCase(), k = 'generico';
+  if(t.type === 'Trasferimento') k = 'sposta';
+  else if(t.type === 'Investimento' || t.type === 'Risparmio') k = 'cresce';
+  else if(t.type === 'Rimborso Debito' || t.type === 'Prestito Dato' || t.type === 'Rimborso Credito') k = 'debito';
+  else if(/spes|super|aliment|market|discount/.test(s)) k = 'carrello';
+  else if(/auto|benzin|carbur|gasol|bollo|meccanic|moto/.test(s)) k = 'benzina';
+  else if(/casa|affitt|mutuo|condomin/.test(s)) k = 'casa';
+  else if(/pizz|ristor|\bbar\b|cena|pranz|svago|cibo|aperitiv|caff/.test(s)) k = 'cibo';
+  else if(/bollet|luce|\bgas\b|acqua|internet|telefon|ricaric/.test(s)) k = 'fulmine';
+  else if(/salut|medic|farmac|palestr|sport/.test(s)) k = 'salute';
+  else if(t.type === 'Entrata') k = 'entrata';
+  return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + NS_ICONE[k] + '"></path></svg>';
+}
+
+/* ---------------- TRANSAZIONI ---------------- */
+var NS_TX = { q:'', tipo:'tutte', mese:null, aperta:null };
+function renderLog(){
+  var anima = nsAnima('log');
+  if(NS_TX.mese === null) NS_TX.mese = monthKey(todayStr());
+  var mesi = getAllMonthsForFilter(), corrente = monthKey(todayStr());
+  if(mesi.indexOf(corrente) < 0) mesi.unshift(corrente);
+  var html = '<div class="ns' + (anima ? ' anima' : '') + '">';
+  html += '<h2 class="ns-titolo entra" id="ns-tx-titolo"></h2>';
+  html += '<div class="ns-tx-griglia">';
+  html += '<div id="ns-capsula" class="entra" style="grid-area:a; animation-delay:.08s"></div>';
+  html += '<div class="card entra" id="ns-tx-form" style="grid-area:c; margin-top:18px; animation-delay:.16s">';
+  html += '<div class="card-title" id="tx-form-title">Aggiungi transazione</div>';
+  html += '<div class="form-grid">';
+  html += '<div><label>Data</label><input type="date" id="tx-date" value="' + todayStr() + '"></div>';
+  html += '<div><label>Tipo</label><select id="tx-type" class="type-select">' + TYPES.map(function(t){ return '<option value="' + t + '">' + t + '</option>'; }).join('') + '</select></div>';
+  html += '<div id="tx-cat-wrap"><label>Categoria</label><input type="text" id="tx-cat" list="ft-cat-list" placeholder="es. Spesa"></div>';
+  html += '<datalist id="ft-cat-list">' + CAT_SUGGEST.map(function(c){ return '<option value="' + c + '">'; }).join('') + '</datalist>';
+  html += '<div><label>Importo (€)</label><input type="number" step="0.01" min="0" id="tx-amount" class="num-in" inputmode="decimal" placeholder="0,00"></div>';
+  html += '<div id="tx-account-wrap">' + accountFieldHtml() + '</div>';
+  html += '<div><label>Note</label><input type="text" id="tx-note" placeholder="facoltative"></div>';
+  html += '<div class="row-flex"><button class="btn primary" id="tx-add-btn" style="width:100%;">Aggiungi</button><button class="btn" id="tx-cancel-btn" style="display:none;" onclick="cancelEditTx()">Annulla</button></div>';
+  html += '</div></div>';
+  html += '<div style="grid-area:b; min-width:0">';
+  html += '<div class="entra ns-filtri" style="margin-top:18px; animation-delay:.12s">'
+    + '<label class="ns-cerca ns-vetro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg>'
+    + '<input type="search" id="ns-tx-cerca" placeholder="Cerca una spesa o una categoria" aria-label="Cerca tra le transazioni" value="' + escapeHtml(NS_TX.q) + '"></label>'
+    + '<div class="ns-chips" role="group" aria-label="Quali transazioni vedere">'
+    + [['tutte','Tutte'],['entrate','Entrate'],['uscite','Uscite']].map(function(x){ return '<button type="button" class="ns-btn ns-chip ns-vetro" data-tipo="' + x[0] + '" aria-pressed="' + (NS_TX.tipo === x[0]) + '">' + x[1] + '</button>'; }).join('')
+    + '<select id="tx-filter-month" class="ns-mese" aria-label="Mese"><option value="">Tutti i mesi</option>' + mesi.map(function(m){ return '<option value="' + m + '"' + (m === NS_TX.mese ? ' selected' : '') + '>' + monthLabel(m) + '</option>'; }).join('') + '</select>'
+    + '</div></div>';
+  html += '<p class="ns-aiuto entra" style="animation-delay:.18s">Tocca una transazione per modificarla o eliminarla.</p>';
+  html += '<div id="tx-list-wrap" class="entra" style="animation-delay:.2s"></div>';
+  html += '</div></div><div style="height:24px"></div></div>';
+
+  var pan = document.getElementById('panel-log');
+  pan.innerHTML = html;
+  updateCatField();
+  document.getElementById('tx-type').addEventListener('change', updateCatField);
+  document.getElementById('tx-add-btn').addEventListener('click', handleAddTx);
+  document.getElementById('tx-filter-month').addEventListener('change', function(){ NS_TX.mese = this.value; nsTxAggiorna(); });
+  document.getElementById('ns-tx-cerca').addEventListener('input', function(){ NS_TX.q = this.value; renderTxList(); });
+  pan.querySelectorAll('.ns-chips [data-tipo]').forEach(function(b){
+    b.addEventListener('click', function(){
+      NS_TX.tipo = b.dataset.tipo;
+      pan.querySelectorAll('.ns-chips [data-tipo]').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      renderTxList();
+    });
+  });
+  nsTxAggiorna();
+}
+function nsTxAggiorna(){
+  var t = document.getElementById('ns-tx-titolo');
+  if(t) t.innerHTML = 'Transazioni <span>' + (NS_TX.mese ? 'di ' + escapeHtml(nsNomeMese(NS_TX.mese)) : 'di tutti i mesi') + '</span>';
+  nsCapsula();
+  renderTxList();
+}
+/* capsula a scomparti: dove sono andate le uscite del periodo, per categoria */
+function nsCapsula(){
+  var box = document.getElementById('ns-capsula'); if(!box) return;
+  var per = {}, tot = 0;
+  TX.forEach(function(t){
+    if(t.type !== 'Uscita Fissa' && t.type !== 'Uscita Variabile') return;
+    if(NS_TX.mese && monthKey(t.date) !== NS_TX.mese) return;
+    var k = (t.category || 'Altro').trim() || 'Altro', v = Number(t.amount) || 0;
+    per[k] = (per[k] || 0) + v; tot += v;
+  });
+  var voci = Object.keys(per).map(function(k){ return { nome:k, v:per[k] }; }).sort(function(a, b){ return b.v - a.v; });
+  if(voci.length > 5){ var resto = voci.slice(4).reduce(function(s, x){ return s + x.v; }, 0); voci = voci.slice(0, 4).concat([{ nome:'Altro', v:resto }]); }
+  var COL = ['pesca','lilla','azzurro','corallo','grigio'];
+  if(!tot){ box.innerHTML = '<div class="ns-sez">Dove sono andati i soldi</div><p class="ns-aiuto" style="margin-top:8px">Nessuna uscita in questo periodo.</p>'; return; }
+  var h = '<div class="ns-sez">Dove sono andati <span style="color:var(--ns-ink)">' + escapeHtml(fmt(tot)) + '</span></div>';
+  h += '<div class="ns-scomparti ns-vetro" role="img" aria-label="Uscite per categoria: ' + voci.map(function(x){ return escapeHtml(x.nome) + ' ' + numIt(x.v, 2) + ' euro'; }).join(', ') + '">';
+  voci.forEach(function(x, i){ h += '<span style="flex:' + x.v.toFixed(2) + ' 1 0; background:' + nsGelOriz(COL[i]) + '; animation-delay:' + (0.15 + i * 0.09).toFixed(2) + 's"></span>'; });
+  h += '</div><div class="ns-legenda">';
+  voci.forEach(function(x, i){
+    var pc = x.v / tot * 100;
+    h += '<div>' + nsPallino(COL[i]) + '<span class="n">' + escapeHtml(x.nome) + '</span><span class="p">' + numIt(pc, 1) + '%</span>' + nsSoldi(x.v, 15) + '</div>';
+  });
+  box.innerHTML = h + '</div>';
+}
+function renderTxList(filterMonth){
+  if(typeof filterMonth === 'string'){ NS_TX.mese = filterMonth; }
+  var wrap = document.getElementById('tx-list-wrap'); if(!wrap) return;
+  var q = (NS_TX.q || '').trim().toLowerCase();
+  var list = TX.slice().sort(function(a, b){ return b.date.localeCompare(a.date); }).filter(function(t){
+    if(NS_TX.mese && monthKey(t.date) !== NS_TX.mese) return false;
+    var s = nsSegnoTx(t);
+    if(NS_TX.tipo === 'entrate' && s <= 0) return false;
+    if(NS_TX.tipo === 'uscite' && s >= 0) return false;
+    if(q){ var testo = [t.category, t.note, t.account, t.type, numIt(t.amount, 2), String(t.amount)].join(' ').toLowerCase(); if(testo.indexOf(q) < 0) return false; }
+    return true;
+  });
+  if(!list.length){
+    wrap.innerHTML = '<div class="ns-vuoto">' + (TX.length ? 'Nessuna transazione con questi filtri.' : 'Nessuna transazione. Aggiungine una con il modulo qui accanto.') + '</div>';
+    return;
+  }
+  var oggi = todayStr(), ieri = new Date(); ieri.setDate(ieri.getDate() - 1);
+  var ieriIso = ieri.getFullYear() + '-' + String(ieri.getMonth() + 1).padStart(2, '0') + '-' + String(ieri.getDate()).padStart(2, '0');
+  var gruppi = [], per = {};
+  list.forEach(function(t){ if(!per[t.date]){ per[t.date] = []; gruppi.push(t.date); } per[t.date].push(t); });
+  var h = '';
+  gruppi.forEach(function(d){
+    var somma = per[d].reduce(function(s, t){ return s + nsSegnoTx(t) * (Number(t.amount) || 0); }, 0);
+    var dt = new Date(d + 'T00:00:00');
+    var nome = d === oggi ? 'Oggi' : d === ieriIso ? 'Ieri' : dt.getDate() + ' ' + nsMeseTitolo(d);
+    h += '<div class="ns-giorno"><span>' + nome + '</span><span>' + (somma ? (somma > 0 ? '+ ' : '− ') + escapeHtml(fmt(Math.abs(somma))) : '') + '</span></div>';
+    per[d].forEach(function(t){
+      var s = nsSegnoTx(t), aperta = NS_TX.aperta === String(t.id);
+      var titolo = t.type === 'Trasferimento' ? 'Spostamento' : (t.note || t.category || t.type);
+      var sotto = t.type === 'Trasferimento' ? (t.account || '') + ' → ' + (t.category || '') : (t.note ? (t.category || t.type) + ', ' : (s > 0 ? t.type + ', ' : '')) + (t.account || '');
+      h += '<div class="ns-riga' + (aperta ? ' aperta' : '') + '" data-tx="' + escapeHtml(String(t.id)) + '" data-tipo="' + escapeHtml(t.type) + '">'
+        + '<button type="button" class="ns-btn ns-riga-su" aria-expanded="' + aperta + '" onclick="nsApriRiga(\'' + t.id + '\')">'
+        + '<span class="ico ns-vetro' + (s > 0 ? ' pos' : '') + '">' + nsIconaTx(t) + '</span>'
+        + '<span class="testo"><span class="t1">' + escapeHtml(titolo) + '</span><span class="t2">' + escapeHtml(sotto) + '</span></span>'
+        + nsSoldiSegno(Number(t.amount) || 0, 21, s) + '</button>'
+        + '<div class="az"' + (aperta ? '' : ' hidden') + '><button type="button" class="btn" onclick="editTx(\'' + t.id + '\')">Modifica</button><button type="button" class="btn" onclick="deleteTx(\'' + t.id + '\')">Elimina</button></div>'
+        + '</div>';
+    });
+  });
+  wrap.innerHTML = h;
+}
+function nsApriRiga(id){
+  id = String(id);
+  NS_TX.aperta = NS_TX.aperta === id ? null : id;
+  document.querySelectorAll('#tx-list-wrap .ns-riga').forEach(function(r){
+    var on = r.dataset.tx === NS_TX.aperta;
+    r.classList.toggle('aperta', on);
+    r.querySelector('.ns-riga-su').setAttribute('aria-expanded', on ? 'true' : 'false');
+    r.querySelector('.az').hidden = !on;
+  });
+}
+window.nsApriRiga = nsApriRiga;
+
+/* ---------------- CONTI ---------------- */
+var NS_CONTI = { aperto:null };
+function nsContiPannello(quale, campo){
+  NS_CONTI.aperto = NS_CONTI.aperto === quale && !campo ? null : quale;
+  ['sposta','correggi'].forEach(function(p){
+    var el = document.getElementById('ns-conti-' + p), b = document.querySelector('[data-pannello="' + p + '"]');
+    if(el) el.hidden = NS_CONTI.aperto !== p;
+    if(b) b.setAttribute('aria-expanded', NS_CONTI.aperto === p ? 'true' : 'false');
+  });
+  var el = NS_CONTI.aperto && document.getElementById('ns-conti-' + NS_CONTI.aperto);
+  if(el){ el.scrollIntoView({ behavior:'smooth', block:'nearest' }); var f = campo ? document.getElementById(campo) : el.querySelector('input'); if(f) setTimeout(function(){ f.focus(); }, 250); }
+}
+window.nsContiPannello = nsContiPannello;
+function renderConti(){
+  var c = computeAll(), anima = nsAnima('conti');
+  if(chartConti){ chartConti.destroy(); chartConti = null; }
+  var conti = [
+    { nome:'Conto corrente', sotto:'In banca, disponibile subito', v:c.saldoCorrente, col:'salvia', vai:"nsContiPannello('correggi','conti-fix-corrente')" },
+    { nome:'Contanti', sotto:'Nel portafoglio', v:c.saldoContanti, col:'pesca', vai:"nsContiPannello('correggi','conti-fix-contanti')" },
+    { nome:'Fondo emergenza', sotto:'Da non toccare', v:c.fondoAccumulato, col:'azzurro', vai:"apriScheda('fondo')" },
+    { nome:'Investimenti', sotto:'Valore di oggi', v:c.investimentiTotali, col:'lilla', vai:"apriScheda('investimenti')" }
+  ];
+  var tot = conti.reduce(function(s, x){ return s + x.v; }, 0);
+  var positivi = conti.reduce(function(s, x){ return s + Math.max(0, x.v); }, 0) || 1;
+  var da = new Date(); da.setDate(da.getDate() - 7);
+  var daIso = da.getFullYear() + '-' + String(da.getMonth() + 1).padStart(2, '0') + '-' + String(da.getDate()).padStart(2, '0');
+  var sett = TX.reduce(function(s, t){ return t.date > daIso && t.date <= todayStr() ? s + nsSegnoTx(t) * (Number(t.amount) || 0) : s; }, 0);
+  var h = '<div class="ns' + (anima ? ' anima' : '') + '">';
+  h += '<h2 class="ns-titolo entra">Conti <span>dove sono i tuoi soldi</span></h2>';
+  h += '<div class="ns-griglia"><div>';
+  /* totale e anello a lente */
+  var R = 78, C = 2 * Math.PI * R, pos = 0, archi = '', bagliori = '';
+  conti.forEach(function(x, i){
+    if(x.v <= 0) return;
+    var L = x.v / positivi * C, gap = Math.min(5, L * .3), len = Math.max(.5, L - gap);
+    var st = 'stroke-dasharray:' + len.toFixed(1) + ' ' + C.toFixed(1) + '; stroke-dashoffset:' + (-pos).toFixed(1) + '; animation-delay:' + (0.25 + i * 0.12).toFixed(2) + 's';
+    archi += '<circle class="arco" cx="100" cy="100" r="' + R + '" fill="none" stroke="' + NS_G[x.col][1] + '" stroke-width="16" stroke-linecap="round" style="' + st + '"></circle>';
+    bagliori += '<circle class="arco" cx="100" cy="100" r="' + R + '" fill="none" stroke="' + NS_G[x.col][0] + '" stroke-width="3" stroke-linecap="round" opacity=".7" style="' + st + '"></circle>';
+    pos += L;
+  });
+  var quanti = conti.filter(function(x){ return x.v !== 0; }).length;
+  h += '<div class="ns-conti-testa entra" style="animation-delay:.08s"><div style="display:flex; flex-direction:column; gap:4px; min-width:0">'
+    + '<span class="ns-sez">In tutto</span>'
+    + '<span style="display:flex; align-items:flex-start; gap:2px">' + nsNum(nsParti(tot).int, 52, 'animation-delay:.3s') + '<span style="margin-top:6px; font-size:16px; font-weight:200; color:var(--ns-2); white-space:nowrap">' + nsParti(tot).dec + ' €</span></span>'
+    + '<span style="display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 8px; margin-top:4px"><span class="ns-puntini" style="font-size:16px; color:' + (sett >= 0 ? 'var(--ns-pos)' : '#E8A79C') + '">' + (sett >= 0 ? '+' : '−') + nsPuntini(numIt(Math.abs(sett), 2)) + '</span><span style="font-size:13px; color:var(--ns-3)">€ negli ultimi 7 giorni</span></span>'
+    + '</div>'
+    + '<div class="ns-anello" role="img" aria-label="Divisione tra i conti: ' + conti.map(function(x){ return x.nome + ' ' + numIt(x.v, 2) + ' euro'; }).join(', ') + '">'
+    + '<svg viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="nsAnelloM" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>'
+    + '<radialGradient id="nsAnelloL" cx=".38" cy=".32" r=".75"><stop offset="0" style="stop-color:var(--ns-lente-a)"></stop><stop offset="1" style="stop-color:var(--ns-lente-b)"></stop></radialGradient></defs>'
+    + '<circle cx="100" cy="100" r="97" fill="none" style="stroke:var(--ns-filo-anello)" stroke-width="1"></circle>'
+    + '<circle cx="100" cy="100" r="' + R + '" fill="none" style="stroke:var(--ns-binario)" stroke-width="20"></circle>'
+    + '<g filter="url(#nsAnelloM)" opacity=".55" transform="rotate(-90 100 100)">' + archi + '</g>'
+    + '<g transform="rotate(-90 100 100)">' + archi + bagliori + '</g>'
+    + '<circle cx="100" cy="100" r="56" fill="url(#nsAnelloL)"></circle><circle cx="100" cy="100" r="56" fill="none" stroke="#FFFFFF" stroke-opacity=".22"></circle>'
+    + '<path d="M70 82 A36 36 0 0 1 104 62" fill="none" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="1.4" stroke-linecap="round"></path></svg>'
+    + '<span class="centro"><span class="ns-puntini" style="font-size:30px; line-height:1">' + quanti + '</span><span style="font-size:13px; color:var(--ns-3)">' + (quanti === 1 ? 'conto' : 'conti') + '</span></span></div>'
+    + '</div>';
+  h += '</div><div>';
+  /* le schede dei conti */
+  h += '<div class="ns-sez entra" style="margin-top:6px; animation-delay:.16s">I tuoi conti</div><div class="ns-conti-lista">';
+  conti.forEach(function(x, i){
+    var pc = tot > 0 && x.v > 0 ? x.v / positivi * 100 : 0;
+    h += '<button type="button" class="ns-btn ns-conto ns-vetro entra" style="animation-delay:' + (0.2 + i * 0.06).toFixed(2) + 's" onclick="' + x.vai + '">'
+      + nsGoccia(x.col)
+      + '<span class="testo"><span class="t1">' + x.nome + '</span><span class="t2">' + x.sotto + '</span></span>'
+      + '<span class="cifra">' + nsSoldi(x.v, 22, x.v < 0 ? '#D59286' : '') + '<span class="t2">' + (x.v > 0 ? numIt(pc, 1) + '%' : '') + '</span></span></button>';
+  });
+  h += '</div>';
+  h += '<div class="ns-azioni entra" style="animation-delay:.44s">'
+    + '<button type="button" class="ns-btn ns-azione ns-vetro" data-pannello="sposta" aria-expanded="false" onclick="nsContiPannello(\'sposta\')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="' + NS_ICONE.sposta + '"></path></svg>Sposta soldi</button>'
+    + '<button type="button" class="ns-btn ns-azione ns-vetro" data-pannello="correggi" aria-expanded="false" onclick="nsContiPannello(\'correggi\')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"></path></svg>Correggi un saldo</button></div>';
+  h += '<div class="card" id="ns-conti-sposta" hidden style="margin-top:12px"><div class="card-title">Sposta soldi tra contanti e conto</div><div class="form-grid">'
+    + '<div><label>Direzione</label><select id="conti-trasf-dir"><option value="contanti-corrente">Contanti → Conto corrente</option><option value="corrente-contanti">Conto corrente → Contanti</option></select></div>'
+    + '<div><label>Importo (€)</label><input type="number" step="0.01" min="0" class="num-in" inputmode="decimal" id="conti-trasf-amount" placeholder="0,00"></div>'
+    + '<div><label>Data</label><input type="date" id="conti-trasf-date" value="' + todayStr() + '"></div>'
+    + '<div><button class="btn primary" style="width:100%;" onclick="addTrasferimento()">Sposta</button></div></div>'
+    + '<p class="ns-aiuto" style="margin-top:10px">Contanti e conto si aggiornano insieme, in automatico.</p></div>';
+  h += '<div class="card" id="ns-conti-correggi" hidden style="margin-top:12px"><div class="card-title">Correggi un saldo</div>'
+    + '<p class="ns-aiuto" style="margin:0 0 10px">Scrivi quanto c\'è davvero: la differenza viene sistemata da sola. Fondo e investimenti si correggono nelle loro sezioni.</p><div class="form-grid">'
+    + '<div><label>Conto corrente, oggi (€)</label><input type="number" step="0.01" class="num-in" inputmode="decimal" id="conti-fix-corrente" placeholder="' + c.saldoCorrente.toFixed(2) + '"></div>'
+    + '<div><button class="btn" style="width:100%;" onclick="ricalibraConto(\'corrente\')">Correggi il conto</button></div>'
+    + '<div><label>Contanti, oggi (€)</label><input type="number" step="0.01" class="num-in" inputmode="decimal" id="conti-fix-contanti" placeholder="' + c.saldoContanti.toFixed(2) + '"></div>'
+    + '<div><button class="btn" style="width:100%;" onclick="ricalibraConto(\'contanti\')">Correggi i contanti</button></div></div>'
+    + '<p class="ns-aiuto" style="margin-top:10px">Ultima correzione: conto dal ' + fmtDate(CFG.conti.corrente.dal) + ', contanti dal ' + fmtDate(CFG.conti.contanti.dal) + '.</p></div>';
+  h += '</div></div><div style="height:24px"></div></div>';
+  document.getElementById('panel-conti').innerHTML = h;
+  if(NS_CONTI.aperto){ var a = NS_CONTI.aperto; NS_CONTI.aperto = null; ['sposta','correggi'].forEach(function(p){ if(p === a){ document.getElementById('ns-conti-' + p).hidden = false; document.querySelector('[data-pannello="' + p + '"]').setAttribute('aria-expanded', 'true'); } }); NS_CONTI.aperto = a; }
+}
+
+/* ---------------- PATRIMONIO: parte in alto ---------------- */
+function nsNettoAnno(p){ return (Number(p.saldo)||0) + (Number(p.investimenti)||0) + (Number(p.fondo)||0) + (Number(p.crediti)||0) - (Number(p.debiti)||0); }
+function nsPatrimonioTesta(c, anima){
+  var pn = c.patrimonioNetto, anno = new Date().getFullYear();
+  var foto = CFG.patrimonio.slice().filter(function(p){ return p.year < anno; }).sort(function(a, b){ return a.year - b.year; });
+  var prec = foto[foto.length - 1];
+  var t = prossimoTraguardo(), st = t ? statoTraguardo(t, pn) : null;
+  var h = '<div class="ns' + (anima ? ' anima' : '') + '" style="margin-bottom:20px">';
+  h += '<h2 class="ns-titolo entra">Patrimonio <span>nel tempo</span></h2>';
+  h += '<div class="ns-griglia"><div>';
+  h += '<div class="entra" style="display:flex; flex-direction:column; gap:4px; animation-delay:.08s"><span class="ns-sez">Oggi hai</span>'
+    + '<span style="display:flex; align-items:flex-start; gap:2px">' + nsNum(nsParti(pn).int, 60, 'animation-delay:.3s') + '<span style="margin-top:8px; font-size:18px; font-weight:200; color:var(--ns-2); white-space:nowrap">' + nsParti(pn).dec + ' €</span></span>';
+  if(prec){
+    var dif = pn - nsNettoAnno(prec);
+    h += '<span style="display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 8px; margin-top:4px"><span class="ns-puntini" style="font-size:17px; color:' + (dif >= 0 ? 'var(--ns-pos)' : '#E8A79C') + '">' + (dif >= 0 ? '+' : '−') + nsPuntini(numIt(Math.abs(dif), 2)) + '</span><span style="font-size:13px; color:var(--ns-3)">€ rispetto alla fotografia del ' + prec.year + '</span></span>';
+  }
+  h += '</div>';
+  /* fusi anno per anno */
+  var anni = foto.slice(-5).map(function(p){ return { etich:String(p.year), v:nsNettoAnno(p) }; });
+  anni.push({ etich:String(anno), v:pn, oggi:true });
+  if(st && !st.raggiunto) anni.push({ etich:'obiettivo', v:st.importo, obiettivo:true });
+  var vmax = Math.max.apply(null, anni.map(function(x){ return Math.max(0, x.v); })) || 1;
+  h += '<div class="ns-sez entra" style="margin-top:20px; animation-delay:.16s">Crescita anno per anno</div>';
+  h += '<div class="ns-anni entra" style="animation-delay:.2s" role="img" aria-label="Patrimonio anno per anno: ' + anni.map(function(x){ return x.etich + ' ' + numIt(x.v, 2) + ' euro'; }).join(', ') + '">';
+  anni.forEach(function(x, i){
+    var alt = 18 + Math.max(0, x.v) / vmax * 70, larg = 16 + Math.max(0, x.v) / vmax * 10;
+    var d = 'M' + (larg / 2) + ',0 C' + (larg * 1.18) + ',' + (alt * .3) + ' ' + (larg * 1.18) + ',' + (alt * .7) + ' ' + (larg / 2) + ',' + alt + ' C' + (-larg * .18) + ',' + (alt * .7) + ' ' + (-larg * .18) + ',' + (alt * .3) + ' ' + (larg / 2) + ',0Z';
+    h += '<div class="anno' + (x.oggi ? ' oggi' : '') + '"><span class="fuso"><svg class="fusi" width="' + larg.toFixed(1) + '" height="' + alt.toFixed(1) + '" viewBox="0 0 ' + larg.toFixed(1) + ' ' + alt.toFixed(1) + '" style="overflow:visible" aria-hidden="true">'
+      + (x.obiettivo ? '<path d="' + d + '" style="fill:var(--ns-futuro-f); stroke:var(--ns-futuro); animation-delay:' + (0.4 + i * 0.08).toFixed(2) + 's" stroke-width="1" stroke-dasharray="3 3"></path>'
+        : '<path d="' + d + '" fill="url(#nsAnnoG)" style="filter:blur(5px); opacity:.5; animation-delay:' + (0.4 + i * 0.08).toFixed(2) + 's"></path><path d="' + d + '" fill="url(#nsAnnoG)" style="animation-delay:' + (0.4 + i * 0.08).toFixed(2) + 's"></path>')
+      + '</svg></span><span class="e">' + x.etich + '</span><span class="v">' + numIt(x.v, 2) + '</span></div>';
+  });
+  h += '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="nsAnnoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D7F7E7"></stop><stop offset=".5" stop-color="#8FD9B6"></stop><stop offset="1" stop-color="#3F8F74"></stop></linearGradient></defs></svg>';
+  h += '</div>';
+  if(!foto.length) h += '<p class="ns-aiuto">Gli anni passati compaiono qui quando salvi una fotografia di fine anno (più sotto).</p>';
+  h += '</div><div>';
+  /* provetta a strati: di cosa è fatto; è piena quando arrivi al traguardo */
+  var strati = [
+    { nome:'Crediti', v:c.creditiTotali, col:'pesca' },
+    { nome:'Fondo emergenza', v:c.fondoAccumulato, col:'azzurro' },
+    { nome:'Conto e contanti', v:c.saldoConto, col:'salvia' },
+    { nome:'Investimenti', v:c.investimentiTotali, col:'lilla' }
+  ];
+  var somma = strati.reduce(function(s, x){ return s + Math.max(0, x.v); }, 0);
+  var capienza = Math.max(somma, st ? st.importo : 0) || 1;
+  var H = 196, y = H, rette = '';
+  for(var i = strati.length - 1; i >= 0; i--){
+    var x = strati[i]; if(x.v <= 0) continue;
+    var hh = Math.max(6, x.v / capienza * (H - 8)); y -= hh;
+    rette += '<rect x="0" y="' + y.toFixed(1) + '" width="70" height="' + (hh + 1).toFixed(1) + '" fill="' + NS_G[x.col][1] + '"></rect>'
+      + '<ellipse cx="34" cy="' + (y + hh / 2).toFixed(1) + '" rx="22" ry="' + Math.max(3, hh * .32).toFixed(1) + '" fill="' + NS_G[x.col][2] + '" opacity=".45"></ellipse>'
+      + '<rect x="0" y="' + y.toFixed(1) + '" width="70" height="3" fill="' + NS_G[x.col][0] + '" opacity=".8"></rect>';
+  }
+  h += '<div class="ns-sez entra" style="margin-top:6px; animation-delay:.24s">Di cosa è fatto</div>';
+  h += '<div class="ns-provetta-riga entra" style="animation-delay:.28s">'
+    + '<div class="ns-provetta" role="img" aria-label="' + (st ? 'La provetta si riempie fino al traguardo: oggi è al ' + numIt(st.pct, 1) + ' per cento' : 'Composizione del patrimonio') + '"><svg width="70" height="' + H + '" viewBox="0 0 70 ' + H + '" aria-hidden="true">'
+    + '<defs><clipPath id="nsTubo"><rect x="0" y="0" width="70" height="' + H + '" rx="35"></rect></clipPath><filter id="nsStrati" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="2.2"></feGaussianBlur></filter>'
+    + '<linearGradient id="nsTuboR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"></stop><stop offset=".2" stop-color="#FFFFFF" stop-opacity=".06"></stop><stop offset=".75" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity=".18"></stop></linearGradient></defs>'
+    + '<rect x="0" y="0" width="70" height="' + H + '" rx="35" style="fill:var(--ns-tubo)"></rect>'
+    + '<g clip-path="url(#nsTubo)"><g class="gel-sale" filter="url(#nsStrati)">' + rette + '</g></g>'
+    + '<rect x=".5" y=".5" width="69" height="' + (H - 1) + '" rx="34.5" fill="url(#nsTuboR)" style="stroke:var(--ns-filo-anello)"></rect></svg></div>'
+    + '<div class="ns-strati">';
+  strati.forEach(function(x){ h += '<div>' + nsPallino(x.col) + '<span class="n">' + x.nome + '</span>' + nsSoldi(x.v, 17, x.v < 0 ? '#D59286' : '') + '</div>'; });
+  h += '<div>' + nsPallino('corallo') + '<span class="n">Debiti (da togliere)</span>' + nsSoldiSegno(c.debitiTotali, 17, c.debitiTotali ? -1 : 0).replace('color:var(--ns-ink)', 'color:#D59286') + '</div>';
+  h += '</div></div>';
+  if(st) h += '<p class="ns-aiuto" style="margin-top:6px">La provetta è piena quando raggiungi il traguardo.</p>';
+  /* barra del traguardo */
+  h += '<div class="ns-sez entra" style="margin-top:18px; animation-delay:.32s">Traguardi</div>';
+  if(st){
+    var dt = new Date(t.data + 'T00:00:00');
+    h += '<div class="entra" style="animation-delay:.36s; margin-top:8px"><div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px"><span style="font-size:15px">' + escapeHtml(fmt(st.importo)) + ' entro ' + NS_MESI[dt.getMonth()] + ' ' + dt.getFullYear() + '</span>'
+      + '<span style="white-space:nowrap"><span class="ns-puntini" style="font-size:22px">' + nsPuntini(numIt(st.pct, 1)) + '</span><span style="font-size:16px; color:var(--ns-2)">%</span></span></div>'
+      + '<div class="ns-barra-trg ns-vetro"><span style="width:' + Math.max(4, st.pct).toFixed(1) + '%"></span></div>'
+      + '<p class="ns-aiuto">' + (st.raggiunto ? 'Raggiunto!' : 'Mancano ' + escapeHtml(fmt(st.manca)) + ', circa ' + escapeHtml(fmt(st.alMese)) + ' al mese') + '</p></div>';
+  } else {
+    h += '<p class="ns-aiuto entra" style="animation-delay:.36s">Nessun traguardo per il patrimonio. <button type="button" class="ns-btn" style="color:var(--ns-pos); text-decoration:underline; text-underline-offset:3px" onclick="addTraguardo()">Aggiungine uno</button></p>';
+  }
+  h += '</div></div></div>';
+  return h;
+}
+
+
 function kpiCard(label, val, cls){
   return '<div class="kpi"><div class="kpi-label">' + label + '</div><div class="kpi-val ' + (cls||'') + '">' + val + '</div></div>';
 }
@@ -2306,64 +2761,6 @@ function railBlock(current, target, color){
 /* ============================================================
    CONTI (Contanti + Conto Corrente)
    ============================================================ */
-function renderConti(){
-  var c = computeAll();
-  var html = '';
-
-  html += '<div class="note">Qui tieni traccia di dove si trovano fisicamente i tuoi soldi liquidi: contanti in tasca e saldo del conto corrente (non il fondo emergenza, quello ha la sua scheda). Sono collegati: se sposti contanti sul conto (o viceversa) usa il modulo qui sotto e si aggiornano entrambi insieme in automatico.</div>';
-
-  html += '<div class="grid-2">';
-  html += '<div class="card"><div class="card-title">Contanti</div>';
-  html += '<div style="font-size:28px; font-weight:600;" class="disp">' + fmt(c.saldoContanti) + '</div>';
-  html += '<div style="font-size:11px; color:var(--ink-soft); margin-bottom:12px;">checkpoint dal ' + fmtDate(CFG.conti.contanti.dal) + '</div>';
-  html += '<div class="form-grid">';
-  html += '<div><label>Correggi a (\u20ac)</label><input type="number" step="0.01" class="num-in" id="conti-fix-contanti" placeholder="' + c.saldoContanti.toFixed(2) + '"></div>';
-  html += '<div><button class="btn" style="width:100%;" onclick="ricalibraConto(\'contanti\')">Correggi saldo</button></div>';
-  html += '</div></div>';
-
-  html += '<div class="card"><div class="card-title">Conto corrente</div>';
-  html += '<div style="font-size:28px; font-weight:600;" class="disp">' + fmt(c.saldoCorrente) + '</div>';
-  html += '<div style="font-size:11px; color:var(--ink-soft); margin-bottom:12px;">checkpoint dal ' + fmtDate(CFG.conti.corrente.dal) + '</div>';
-  html += '<div class="form-grid">';
-  html += '<div><label>Correggi a (\u20ac)</label><input type="number" step="0.01" class="num-in" id="conti-fix-corrente" placeholder="' + c.saldoCorrente.toFixed(2) + '"></div>';
-  html += '<div><button class="btn" style="width:100%;" onclick="ricalibraConto(\'corrente\')">Correggi saldo</button></div>';
-  html += '</div></div>';
-  html += '</div>';
-
-  html += '<div class="card">';
-  html += '<div class="card-title">Sposta soldi tra contanti e conto</div>';
-  html += '<div class="form-grid">';
-  html += '<div><label>Direzione</label><select id="conti-trasf-dir"><option value="contanti-corrente">Contanti \u2192 Conto Corrente</option><option value="corrente-contanti">Conto Corrente \u2192 Contanti</option></select></div>';
-  html += '<div><label>Importo (\u20ac)</label><input type="number" step="0.01" min="0" class="num-in" id="conti-trasf-amount" placeholder="0.00"></div>';
-  html += '<div><label>Data</label><input type="date" id="conti-trasf-date" value="' + todayStr() + '"></div>';
-  html += '<div><button class="btn primary" style="width:100%;" onclick="addTrasferimento()">Sposta</button></div>';
-  html += '</div></div>';
-
-  html += '<div class="card"><div class="card-title">Dove sono i tuoi soldi</div>';
-  html += '<div style="position:relative; height:240px;"><canvas id="ft-chart-conti" role="img" aria-label="Grafico di dove si trovano i tuoi soldi tra contanti, conto, fondo e investimenti"></canvas></div>';
-  html += '</div>';
-
-  document.getElementById('panel-conti').innerHTML = html;
-
-  var labels = [];
-  var data = [];
-  var colors = [];
-  if(c.saldoContanti > 0){ labels.push('Contanti'); data.push(cent(c.saldoContanti)); colors.push(COLORS.gold); }
-  if(c.saldoCorrente > 0){ labels.push('Conto Corrente'); data.push(cent(c.saldoCorrente)); colors.push(COLORS.teal); }
-  if(c.fondoAccumulato > 0){ labels.push('Fondo Emergenza'); data.push(cent(c.fondoAccumulato)); colors.push(COLORS.blue); }
-  if(c.investimentiTotali > 0){ labels.push('Investimenti'); data.push(cent(c.investimentiTotali)); colors.push(COLORS.purple); }
-
-  var ctx = document.getElementById('ft-chart-conti');
-  if(chartConti){ chartConti.destroy(); }
-  if(data.length > 0){
-    chartConti = safeChart(ctx, {
-      type: 'doughnut',
-      data: { labels: labels, datasets:[{ data:data, backgroundColor:colors, borderWidth:0, spacing:2, cutout:'72%' }] },
-      options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'right', labels:{ boxWidth:10, font:{size:11} } } } }
-    });
-  }
-}
-
 function ricalibraConto(chiave){
   var input = document.getElementById('conti-fix-' + chiave);
   var trueVal = parseFloat(input.value);
@@ -2401,34 +2798,6 @@ function accountFieldHtml(current){
   var opts = ['Conto Corrente','Contanti','Fondo Emergenza'];
   current = current || 'Conto Corrente';
   return '<label>Conto</label><select id="tx-account">' + opts.map(function(o){ return '<option value="' + o + '"' + (o===current?' selected':'') + '>' + o + '</option>'; }).join('') + '</select>';
-}
-
-function renderLog(){
-  var html = '';
-  html += '<div class="card">';
-  html += '<div class="card-title" id="tx-form-title">Aggiungi transazione</div>';
-  html += '<div class="form-grid">';
-  html += '<div><label>Data</label><input type="date" id="tx-date" value="' + todayStr() + '"></div>';
-  html += '<div><label>Tipo</label><select id="tx-type" class="type-select">' + TYPES.map(function(t){ return '<option value="' + t + '">' + t + '</option>'; }).join('') + '</select></div>';
-  html += '<div id="tx-cat-wrap"><label>Categoria</label><input type="text" id="tx-cat" list="ft-cat-list" placeholder="es. Tirocinio"></div>';
-  html += '<datalist id="ft-cat-list">' + CAT_SUGGEST.map(function(c){ return '<option value="' + c + '">'; }).join('') + '</datalist>';
-  html += '<div><label>Importo (\u20ac)</label><input type="number" step="0.01" min="0" id="tx-amount" class="num-in" placeholder="0.00"></div>';
-  html += '<div id="tx-account-wrap">' + accountFieldHtml() + '</div>';
-  html += '<div><label>Note</label><input type="text" id="tx-note" placeholder="opzionale"></div>';
-  html += '<div class="row-flex"><button class="btn primary" id="tx-add-btn" style="width:100%;">Aggiungi</button><button class="btn" id="tx-cancel-btn" style="display:none;" onclick="cancelEditTx()">Annulla</button></div>';
-  html += '</div></div>';
-
-  html += '<div class="card">';
-  html += '<div class="card-title">Storico transazioni<span style="font-weight:400; text-transform:none; letter-spacing:0;"><select id="tx-filter-month" style="width:auto; height:30px; padding:4px 8px; font-size:12px;"><option value="">Tutti i mesi</option>' + getAllMonthsForFilter().map(function(m){ return '<option value="' + m + '">' + monthLabel(m) + '</option>'; }).join('') + '</select></span></div>';
-  html += '<div id="tx-list-wrap"></div>';
-  html += '</div>';
-
-  document.getElementById('panel-log').innerHTML = html;
-  updateCatField();
-  document.getElementById('tx-type').addEventListener('change', updateCatField);
-  document.getElementById('tx-add-btn').addEventListener('click', handleAddTx);
-  document.getElementById('tx-filter-month').addEventListener('change', function(){ renderTxList(this.value); });
-  renderTxList('');
 }
 
 function getAllMonthsForFilter(){
@@ -2487,10 +2856,9 @@ function handleAddTx(){
   } else {
     TX.push({id:uid(), date:date, type:type, category:cat, amount:amount, account:account, note:note});
   }
+  if(NS_TX.mese) NS_TX.mese = monthKey(date);
   saveTx();
   renderAll();
-  var monthSel = document.getElementById('tx-filter-month');
-  if(monthSel) monthSel.value = '';
 }
 
 function editTx(id){
@@ -2508,7 +2876,7 @@ function editTx(id){
   document.getElementById('tx-form-title').textContent = 'Modifica transazione';
   document.getElementById('tx-add-btn').textContent = 'Salva modifiche';
   document.getElementById('tx-cancel-btn').style.display = '';
-  document.getElementById('panel-log').scrollIntoView({behavior:'smooth', block:'start'});
+  var fo = document.getElementById('ns-tx-form') || document.getElementById('panel-log'); fo.scrollIntoView({behavior:'smooth', block:'start'});
 }
 window.editTx = editTx;
 
@@ -2535,31 +2903,6 @@ function deleteTx(id){
   renderAll();
 }
 window.deleteTx = deleteTx;
-
-function renderTxList(filterMonth){
-  var wrap = document.getElementById('tx-list-wrap');
-  var list = TX.slice().sort(function(a,b){ return b.date.localeCompare(a.date); });
-  if(filterMonth){ list = list.filter(function(t){ return monthKey(t.date) === filterMonth; }); }
-  if(list.length === 0){
-    wrap.innerHTML = '<div class="empty">Nessuna transazione. Aggiungine una qui sopra.</div>';
-    return;
-  }
-  var html = '<table><thead><tr><th>Data</th><th>Tipo</th><th>Categoria</th><th>Importo</th><th>Conto</th><th>Note</th><th></th></tr></thead><tbody>';
-  list.forEach(function(t){
-    var meta = TYPE_META[t.type] || {};
-    html += '<tr data-tx="' + escapeHtml(String(t.id)) + '" data-tipo="' + escapeHtml(t.type) + '">';
-    html += '<td class="num c-data">' + fmtDate(t.date) + '</td>';
-    html += '<td class="c-tipo"><span class="badge-type" style="background:' + meta.bg + '; color:' + meta.fg + ';">' + t.type + '</span></td>';
-    html += '<td class="c-cat">' + escapeHtml(t.category) + '</td>';
-    html += '<td class="num c-imp">' + fmt(t.amount) + '</td>';
-    html += '<td class="c-conto">' + escapeHtml(t.account||'') + '</td>';
-    html += '<td class="c-note" style="color:var(--ink-soft); font-size:12px;">' + escapeHtml(t.note||'') + '</td>';
-    html += '<td class="c-az"><span class="del-row" style="margin-right:8px;" onclick="editTx(\'' + t.id + '\')">Modifica</span><span class="del-row" onclick="deleteTx(\'' + t.id + '\')">Elimina</span></td>';
-    html += '</tr>';
-  });
-  html += '</tbody></table>';
-  wrap.innerHTML = html;
-}
 
 function escapeHtml(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -3093,10 +3436,10 @@ function statoTraguardo(t, pn){
 }
 function bloccoTraguardo(t, pn, compatto){
   var st = statoTraguardo(t, pn);
-  var titolo = escapeHtml(t.nome || 'Traguardo') + ' \u00b7 ' + dataIt(t.data);
-  var dett = st.raggiunto ? 'Raggiunto!' : 'Mancano ' + fmt(st.manca) + ' \u00b7 ' + Math.round(st.mesi) + ' mesi \u00b7 circa ' + fmt(st.alMese) + ' al mese';
+  var titolo = escapeHtml(t.nome || 'Traguardo') + ', entro il ' + dataIt(t.data);
+  var dett = st.raggiunto ? 'Raggiunto!' : 'Mancano ' + fmt(st.manca) + ' in ' + numIt(st.mesi, 1) + ' mesi, circa ' + fmt(st.alMese) + ' al mese';
   return '<div class="traguardo' + (compatto ? ' compatto' : '') + '">'
-    + '<div class="rail-row"><span>' + titolo + '</span><span>' + numIt(st.pct, st.pct < 10 ? 1 : 0) + '% di ' + fmt(st.importo) + '</span></div>'
+    + '<div class="rail-row"><span>' + titolo + '</span><span>' + numIt(st.pct, 1) + '% di ' + fmt(st.importo) + '</span></div>'
     + railBlock(Math.max(0, pn), st.importo, 'gold')
     + '<div class="traguardo-dett">' + dett + '</div></div>';
 }
@@ -3126,10 +3469,10 @@ function renderPatrimonio(){
   var c = computeAll();
   var html = '';
 
-  html += '<div class="note">Qui tieni traccia del tuo patrimonio netto una volta all\'anno (o quando vuoi tu), per vedere la crescita nel corso di anni e decenni. Patrimonio netto = Saldo conto + Investimenti + Fondo emergenza + Crediti (soldi che ti devono) - Debiti. Premi il pulsante qui sotto e l\'anno corrente si compila da solo con i valori gia calcolati nelle altre schede: non serve ricopiare nulla a mano.</div>';
+  html += nsPatrimonioTesta(c, nsAnima('patrimonio'));
 
   var trg = traguardiOrdinati();
-  html += '<div class="card"><div class="card-title">Traguardi<button class="btn" onclick="addTraguardo()">+ Aggiungi traguardo</button></div>';
+  html += '<div class="card"><div class="card-title">Modifica i traguardi<button class="btn" onclick="addTraguardo()">+ Aggiungi traguardo</button></div>';
   if(!trg.length) html += '<div style="font-size:12.5px; color:var(--ink-soft);">Un traguardo \u00e8 un patrimonio da raggiungere entro una data (per esempio un compleanno). Compare qui, sul grafico qui sotto e in Dashboard.</div>';
   trg.forEach(function(t){
     html += '<div style="padding:12px 0; border-bottom:1px solid var(--line);">' + bloccoTraguardo(t, c.patrimonioNetto, false);
@@ -3144,7 +3487,8 @@ function renderPatrimonio(){
   html += '</div>';
 
   html += '<div class="card">';
-  html += '<div class="card-title">Snapshot annuale<span><button class="btn primary" onclick="updatePatrimonioWithCurrent()">Aggiorna anno corrente con dati di oggi</button> <button class="btn" onclick="addPatrimonioYear()">+ Aggiungi anno</button></span></div>';
+  html += '<div class="card-title">Fotografia di ogni anno<span><button class="btn primary" onclick="updatePatrimonioWithCurrent()">Salva l\'anno in corso con i valori di oggi</button> <button class="btn" onclick="addPatrimonioYear()">+ Aggiungi anno</button></span></div>';
+  html += '<p class="ns-aiuto" style="margin:0 0 10px">Una volta all\'anno salva come stai: i valori arrivano da soli dalle altre sezioni. Patrimonio = conto + investimenti + fondo + crediti \u2212 debiti.</p>';
   html += '<table class="tab-patr"><thead><tr><th>Anno</th><th>Eta</th><th>Saldo</th><th>Investimenti</th><th>Fondo</th><th>Crediti</th><th>Debiti</th><th>Patrimonio netto</th><th></th></tr></thead><tbody>';
   var sorted = CFG.patrimonio.slice().sort(function(a,b){ return a.year - b.year; });
   sorted.forEach(function(p){
@@ -3195,7 +3539,7 @@ function renderPatrimonio(){
     type: 'line',
     data: { labels: labels, datasets: dsP },
     options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display: !!obiettivo, labels:{ boxWidth:12 }},
-      tooltip:{ callbacks:{ label:function(it){ return ' ' + it.dataset.label + ': ' + fmt(it.raw); }, title:function(it){ var a = +it[0].label; var t = trg.filter(function(x){ return +x.data.slice(0,4) === a; })[0]; return a + (t ? ' \u00b7 ' + (t.nome || 'traguardo') + ' (' + dataIt(t.data) + ')' : ''); } } } },
+      tooltip:{ callbacks:{ label:function(it){ return ' ' + it.dataset.label + ': ' + fmt(it.raw); }, title:function(it){ var a = +it[0].label; var t = trg.filter(function(x){ return +x.data.slice(0,4) === a; })[0]; return a + (t ? ', ' + (t.nome || 'traguardo') + ' (' + dataIt(t.data) + ')' : ''); } } } },
       scales:{ y:{ ticks:{ callback:function(v){ return fmtAsse(v); } } } } }
   });
 }
@@ -3826,7 +4170,7 @@ function vwFoto(){
   document.querySelectorAll('#ft-root .hero-val, #ft-root .kpi-val, #ft-root .disp').forEach(function(el){
     var n = vwLeggiNumero(el.dataset.vwFinale || el.textContent); if(n) f.num[vwChiave(el)] = n.v;
   });
-  var righe = document.querySelectorAll('#panel-log tr[data-tx]');
+  var righe = document.querySelectorAll('#panel-log [data-tx]');
   if(righe.length){ f.tx = {}; righe.forEach(function(r){ f.tx[r.dataset.tx] = 1; }); }
   return f;
 }
@@ -3868,7 +4212,7 @@ function vwDalVivo(prima){
   });
   if(prima.tx){
     var nuove = [];
-    document.querySelectorAll('#panel-log tr[data-tx]').forEach(function(r){ if(!prima.tx[r.dataset.tx]) nuove.push(r); });
+    document.querySelectorAll('#panel-log [data-tx]').forEach(function(r){ if(!prima.tx[r.dataset.tx]) nuove.push(r); });
     if(nuove.length && nuove.length <= 3){
       nuove.forEach(function(r){ r.classList.add('vw-riga-nuova'); });
       var tipo = nuove[0].dataset.tipo || '', entra = /Entrata|Rimborso Credito/.test(tipo);

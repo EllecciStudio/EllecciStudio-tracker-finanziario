@@ -15,7 +15,7 @@ da **venderla**. Luigi non è uno sviluppatore: spiega le modifiche in italiano 
 - Nessun passaggio di build: tutto è in `index.html` (HTML, CSS e JS insieme). Librerie incluse in `lib/`
   (Supabase JS 2.117.2, Chart.js 4.4.1), per non dipendere da CDN.
 - Quando cambi i file del "guscio" (index.html, icone, lib), **aumenta `VERSIONE` in `sw.js`**
-  (oggi `tracker-v22`), altrimenti il telefono può continuare a mostrare la versione vecchia.
+  (oggi `tracker-v23`), altrimenti il telefono può continuare a mostrare la versione vecchia.
 - Prima di un push controlla l'app a larghezza telefono (circa 390 px) e il funzionamento offline.
 - Aggiornamenti (16/11/2026): il service worker chiede sempre la pagina alla rete con `cache: 'no-cache'` (GitHub Pages la terrebbe in cache 10 minuti)
   e controlla nuove versioni all'apertura, al ritorno sulla scheda e ogni 30 minuti; quando una nuova versione prende il controllo compare l'avviso
@@ -114,5 +114,12 @@ Prima di toccare l'interfaccia leggi `DESIGN.md` (sistema di design comune di El
   Entrate e Uscite in tessere di gel («sotto/sopra il solito» = media dei 3 mesi prima); «I tuoi soldi» (6 pulsanti che aprono la loro sezione: conto, contanti, fondo,
   investimenti, crediti, debiti); «Debiti da restituire»; i grafici di prima (`ft-chart-monthly` barre, `ft-chart-saldo` linea). Sul computer griglia a 2 colonne su tutta
   la larghezza (`.ns-griglia`, da 960 px). Movimento ogni volta che si apre la Dashboard (`window.nsVisto = false` al cambio sezione).
-  Le altre sezioni per ora hanno solo lo stile generale; prossimi disegni speciali (già nella tela): Transazioni (capsula a scomparti + righe per giorno),
-  Conti (anello a lente + schede dei conti), Patrimonio (fusi per anno + provetta a strati + barra del traguardo).
+  **Transazioni** (`renderLog`, stato in `NS_TX`: ricerca, Tutte/Entrate/Uscite, mese; di partenza il mese in corso): capsula a scomparti delle uscite per categoria
+  (`nsCapsula`, 4 più «Altro»), righe raggruppate per giorno (Oggi, Ieri, data) con icona dalla categoria (`nsIconaTx`) e importo con il segno (`nsSegnoTx`);
+  toccando una riga compaiono Modifica ed Elimina (`nsApriRiga`). Il modulo «Aggiungi transazione» tiene gli stessi id di prima (`tx-*`). Sul computer: capsula e modulo a sinistra, elenco a destra.
+  **Conti** (`renderConti`): totale «In tutto» (conto + contanti + fondo + investimenti) con le entrate meno le uscite degli ultimi 7 giorni, anello a lente con i 4 conti,
+  schede dei conti (conto e contanti aprono «Correggi un saldo», fondo e investimenti la loro sezione), pulsanti «Sposta soldi» e «Correggi un saldo» che aprono i moduli di prima (`NS_CONTI`).
+  **Patrimonio**: in alto `nsPatrimonioTesta()` (patrimonio di oggi e differenza con l'ultima fotografia annuale, fusi anno per anno dalle fotografie + oggi + obiettivo,
+  provetta a strati che è piena quando si arriva al traguardo, barra del traguardo); sotto restano «Modifica i traguardi», «Fotografia di ogni anno» e il grafico.
+  Movimento: `NS_APRI[sezione]` = true al cambio sezione → `nsAnima()` mette `.ns.anima`. `nsEtichette()` (in `safeRender`) collega etichette e campi per i lettori di schermo.
+  Le altre sezioni (debiti, crediti, fondo, investimenti, previsione, ETF, backup) hanno lo stile generale.
