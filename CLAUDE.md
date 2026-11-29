@@ -15,7 +15,7 @@ da **venderla**. Luigi non è uno sviluppatore: spiega le modifiche in italiano 
 - Nessun passaggio di build: tutto è in `index.html` (HTML, CSS e JS insieme). Librerie incluse in `lib/`
   (Supabase JS 2.117.2, Chart.js 4.4.1), per non dipendere da CDN.
 - Quando cambi i file del "guscio" (index.html, icone, lib), **aumenta `VERSIONE` in `sw.js`**
-  (oggi `tracker-v25`), altrimenti il telefono può continuare a mostrare la versione vecchia.
+  (oggi `tracker-v26`), altrimenti il telefono può continuare a mostrare la versione vecchia.
 - Prima di un push controlla l'app a larghezza telefono (circa 390 px) e il funzionamento offline.
 - Aggiornamenti (16/11/2026): il service worker chiede sempre la pagina alla rete con `cache: 'no-cache'` (GitHub Pages la terrebbe in cache 10 minuti)
   e controlla nuove versioni all'apertura, al ritorno sulla scheda e ogni 30 minuti; quando una nuova versione prende il controllo compare l'avviso
@@ -128,6 +128,11 @@ Prima di toccare l'interfaccia leggi `DESIGN.md` (sistema di design comune di El
   provetta a strati che è piena quando si arriva al traguardo, barra del traguardo); sotto restano «Modifica i traguardi», «Fotografia di ogni anno» e il grafico.
   Movimento: `NS_APRI[sezione]` = true al cambio sezione → `nsAnima()` mette `.ns.anima`. `nsEtichette()` (in `safeRender`) collega etichette e campi per i lettori di schermo.
   Le altre sezioni (debiti, crediti, fondo, investimenti, previsione, ETF, backup) hanno lo stile generale.
+  **Rifinitura** (29/11/2026 sera, richiesta di Luigi): blocco «rifinitura» in fondo a `vw-nuovo`: schede in **vetro grigio satinato opaco** (`--ns-vetro` = grana + grigio verde chiaro,
+  sfocatura 30 px, poca saturazione: non lascia vedere il nero sotto), sfondo verde scuro più chiaro in alto con **retino a puntini** (`html::before`, mascherato in alto a destra)
+  e luci sfocate (`html::after`); il `body` resta trasparente. Colori più vivi (salvia `#6FD0A4`, corallo `#EE8F7E`, lilla `#A996E8`, pesca `#E6B866`, azzurro `#7FB8E6`).
+  Gel menta con **testo scuro** (`--ns-gel-testo`). Grafici: plugin `nsGrafici` (barre a capsula con sfumatura di gel, ciambelle con spazi e angoli tondi, linee morbide,
+  griglia tratteggiata, al massimo 5 valori sull'asse). Non scrivere opzioni di `chart.options` dentro i plugin: Chart.js va in ricorsione; i colori di assi e griglia si cambiano in `VW_TEMA`.
   **Controllo di usabilità** (29/11/2026, rubrica di critica del metodo Impeccable applicata a mano; il suo programma di controllo non è stato eseguito):
   tocchi di almeno 40 px (anche «Elimina» e i campi nelle tabelle), etichette dei campi a 13 px, scritte mai sotto 12 px (i centesimi mai sotto 11 px),
   ogni «Elimina» chiede un secondo tocco entro 4 secondi («Tocca ancora per eliminare», blocco prima di `safeRender`). Collaudo con axe su tutte le 11 sezioni, 390 e 1440 px, due temi: nessun problema.
