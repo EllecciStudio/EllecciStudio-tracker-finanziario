@@ -15,7 +15,7 @@ da **venderla**. Luigi non è uno sviluppatore: spiega le modifiche in italiano 
 - Nessun passaggio di build: tutto è in `index.html` (HTML, CSS e JS insieme). Librerie incluse in `lib/`
   (Supabase JS 2.117.2, Chart.js 4.4.1), per non dipendere da CDN.
 - Quando cambi i file del "guscio" (index.html, icone, lib), **aumenta `VERSIONE` in `sw.js`**
-  (oggi `tracker-v21`), altrimenti il telefono può continuare a mostrare la versione vecchia.
+  (oggi `tracker-v22`), altrimenti il telefono può continuare a mostrare la versione vecchia.
 - Prima di un push controlla l'app a larghezza telefono (circa 390 px) e il funzionamento offline.
 - Aggiornamenti (16/11/2026): il service worker chiede sempre la pagina alla rete con `cache: 'no-cache'` (GitHub Pages la terrebbe in cache 10 minuti)
   e controlla nuove versioni all'apertura, al ritorno sulla scheda e ogni 30 minuti; quando una nuova versione prende il controllo compare l'avviso
@@ -104,11 +104,15 @@ Prima di toccare l'interfaccia leggi `DESIGN.md` (sistema di design comune di El
   (`.tab-panel > :first-child`), sulla barra laterale del computer e sulla barra del telefono; schede piene; etichette in testo normale (niente maiuscole spaziate né Plex Mono
   sulle scritte); niente numeri «01, 02» davanti alle sezioni; niente bagliori; nessuna scheda che si solleva se non si clicca; cambio sezione a cerchio dal centro della C, 1,1 s.
 
-- **Nuovo stile in prova** (29/11/2026, design confermato da Luigi nella tela «VaultWatch vetro satinato»): si accende dalla Dashboard con «Prova il nuovo stile»
-  (`nsCambiaStile(true)`, `localStorage` `vw_stile` = "nuovo" → `html[data-stile="nuovo"]`, letto da uno script in `<head>`), si spegne con «Torna allo stile di prima».
-  CSS in `<style id="vw-nuovo">` subito dopo il Kit Ellecci 2 (variabili `--ns-*`, scure e chiare), font Outfit (sottile) e Doto (a puntini).
-  Per ora cambia solo la Dashboard: `renderDashboardNuovo()` (titolo del mese; patrimonio sottile che si sfoca verso il basso; capsula del traguardo con il gel
-  al livello di `statoTraguardo`; fusi dell'andamento: 5 mesi passati ricostruiti con `nsPatrimonioAlMese` (conto + fondo + crediti − debiti di quel mese,
-  investimenti al valore di oggi) più il mese in corso, e i mesi previsti da `computePrevisione`; Entrate e Uscite del mese in tessere di gel, «sotto/sopra il solito»
-  = confronto con la media dei 3 mesi prima). Movimento solo quando si apre la Dashboard (`window.nsVisto`). Prossimi: Transazioni, Conti, Patrimonio.
-
+- **Stile «vetro satinato»** (29/11/2026, design confermato da Luigi nella tela «VaultWatch vetro satinato»): dal 29/11/2026 sera è **l'unico stile** (niente interruttore:
+  lo script in `<head>` mette sempre `html[data-stile="nuovo"]`; `nsCambiaStile` e `vw_stile` restano solo per compatibilità). CSS in `<style id="vw-nuovo">` subito dopo
+  il Kit Ellecci 2 (vince su tutto): variabili `--ns-*` scure e chiare, font **Outfit** sottile ovunque (anche sopra gli stili scritti nelle righe: grassetti 600 → 400)
+  e **Doto** a puntini solo per alcuni numeri (`.ns-puntini`, con punto e virgola in Outfit); schede di vetro con bordo di luce, pulsanti a pillola, principale in gel menta;
+  barra del telefono nuova (`.barra-basso` con `.ns-pill` di 4 icone e il + separato in un cerchio). Grafici con colori smorzati (`COLORS_SCURO`/`COLORS_CHIARO`) e font Outfit.
+  Dashboard = `renderDashboardNuovo()`: titolo del mese; patrimonio sottile che si sfoca verso il basso con i **centesimi esatti** (mai arrotondare: `nsSoldi`);
+  capsula del traguardo (gel al livello di `statoTraguardo`); fusi dell'andamento (5 mesi passati da `nsPatrimonioAlMese` + mese in corso + mesi di `computePrevisione`);
+  Entrate e Uscite in tessere di gel («sotto/sopra il solito» = media dei 3 mesi prima); «I tuoi soldi» (6 pulsanti che aprono la loro sezione: conto, contanti, fondo,
+  investimenti, crediti, debiti); «Debiti da restituire»; i grafici di prima (`ft-chart-monthly` barre, `ft-chart-saldo` linea). Sul computer griglia a 2 colonne su tutta
+  la larghezza (`.ns-griglia`, da 960 px). Movimento ogni volta che si apre la Dashboard (`window.nsVisto = false` al cambio sezione).
+  Le altre sezioni per ora hanno solo lo stile generale; prossimi disegni speciali (già nella tela): Transazioni (capsula a scomparti + righe per giorno),
+  Conti (anello a lente + schede dei conti), Patrimonio (fusi per anno + provetta a strati + barra del traguardo).

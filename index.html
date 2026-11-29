@@ -8,7 +8,7 @@
 <meta name="author" content="Ellecci Studio">
 <meta name="theme-color" content="#000000">
 <script>/* tema (20/11/2026, scelta di Luigi): due soli temi, "vetro" scuro (predefinito) e "chiaro" = vetro chiaro; il vecchio scuro non c'è più */try{var vwT=localStorage.getItem("vw_tema")==="chiaro"?"chiaro":"vetro";document.documentElement.dataset.tema=vwT;document.querySelector('meta[name="theme-color"]').content=vwT==="chiaro"?"#F3F4F6":"#000000";}catch(e){document.documentElement.dataset.tema="vetro";}</script>
-<script>/* nuovo stile in prova (29/11/2026): si accende dalla Dashboard */try{if(localStorage.getItem("vw_stile")==="nuovo")document.documentElement.dataset.stile="nuovo";}catch(e){}</script>
+<script>/* nuovo stile (29/11/2026 sera, scelta di Luigi: unico stile, quello vecchio non c'è più) */document.documentElement.dataset.stile="nuovo";</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -672,8 +672,8 @@ html[data-tema="chiaro"] #accesso .acc-vetro{ background:rgba(255,255,255,.5); b
 <style id="vw-nuovo">
 /* ============================================================
    Nuovo stile (in prova dal 29/11/2026, scelta di Luigi): vetro satinato, capsula del traguardo, fusi dell'andamento,
-   tessere di gel. Si accende con «Prova il nuovo stile» nella Dashboard (localStorage vw_stile = "nuovo", html[data-stile="nuovo"]).
-   Per ora cambia solo la Dashboard; le altre sezioni restano come prima. Disegno nella tela «VaultWatch vetro satinato».
+   Dal 29/11/2026 sera è l'unico stile dell'app: html[data-stile="nuovo"] lo mette sempre lo script in <head>.
+   Disegno nella tela «VaultWatch vetro satinato».
    ============================================================ */
 html[data-stile="nuovo"]{
   --ns-ink:#EEF3F1; --ns-2:rgba(238,243,241,.74); --ns-3:rgba(238,243,241,.62); --ns-4:rgba(238,243,241,.56);
@@ -738,6 +738,99 @@ html[data-stile="nuovo"] .vw-banda{ display:none; }
 #ft-root .ns.anima .fusi path{ transform-box:fill-box; transform-origin:center; animation:ns-cresce .8s cubic-bezier(.22,1,.36,1) both; }
 #ft-root .ns.anima .entra{ animation:ns-entra .8s cubic-bezier(.22,1,.36,1) both; }
 @media (prefers-reduced-motion:reduce){ #ft-root .ns *, #ft-root .ns{ animation:none !important; } }
+/* ---------- nuovo stile su tutta l'app (29/11/2026 sera: «senza lasciare il tema vecchio») ---------- */
+html[data-stile="nuovo"] #ft-root, html[data-stile="nuovo"] #accesso{
+  font-family:'Outfit',system-ui,sans-serif; font-weight:300;
+  --ink:var(--ns-ink); --ink-soft:var(--ns-3); --ink-faint:var(--ns-4);
+  --teal:#7FBFA3; --red:#D59286; --gold:#CDB487; --blue:#93AFC4; --purple:#9F98C2;
+  --teal-bg:rgba(127,191,163,.14); --red-bg:rgba(213,146,134,.14); --gold-bg:rgba(205,180,135,.14);
+  --line:rgba(255,255,255,.08); --vw-principale:#7FBFA3;
+}
+html[data-stile="nuovo"][data-tema="chiaro"] #ft-root, html[data-stile="nuovo"][data-tema="chiaro"] #accesso{
+  --teal:#2F7F62; --red:#A4544C; --gold:#8C6E3C; --blue:#456A85; --purple:#575083; --line:rgba(16,32,27,.1); --vw-principale:#2F7F62;
+  --teal-bg:rgba(47,127,98,.1); --red-bg:rgba(164,84,76,.1); --gold-bg:rgba(140,110,60,.1);
+}
+html[data-stile="nuovo"] #ft-root h1, html[data-stile="nuovo"] #ft-root h2, html[data-stile="nuovo"] #ft-root h3, html[data-stile="nuovo"] #ft-root .disp,
+html[data-stile="nuovo"] #ft-root .wordmark, html[data-stile="nuovo"] #ft-root .hero-val, html[data-stile="nuovo"] #ft-root .kpi-val,
+html[data-stile="nuovo"] #ft-root .num, html[data-stile="nuovo"] #ft-root td, html[data-stile="nuovo"] #ft-root .kpi-label, html[data-stile="nuovo"] #ft-root .card-title,
+html[data-stile="nuovo"] #ft-root th, html[data-stile="nuovo"] #ft-root .occhiello, html[data-stile="nuovo"] #ft-root .testata-data, html[data-stile="nuovo"] #ft-root .delta small,
+html[data-stile="nuovo"] #ft-root .vivo, html[data-stile="nuovo"] #ft-root .firma-piede, html[data-stile="nuovo"] #ft-root .stamp, html[data-stile="nuovo"] #ft-root button,
+html[data-stile="nuovo"] #ft-root input, html[data-stile="nuovo"] #ft-root select, html[data-stile="nuovo"] #ft-root textarea, html[data-stile="nuovo"] #ft-root .app-sub,
+html[data-stile="nuovo"] #accesso, html[data-stile="nuovo"] #accesso *{ font-family:'Outfit',system-ui,sans-serif; }
+html[data-stile="nuovo"] #ft-root .num, html[data-stile="nuovo"] #ft-root td, html[data-stile="nuovo"] #ft-root .kpi-val, html[data-stile="nuovo"] #ft-root .hero-val{ font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+html[data-stile="nuovo"] #ft-root h2, html[data-stile="nuovo"] #ft-root h3, html[data-stile="nuovo"] #ft-root .disp{ font-weight:300; letter-spacing:-.01em; }
+html[data-stile="nuovo"] #ft-root .wordmark{ font-weight:400; font-size:20px; letter-spacing:-.01em; }
+html[data-stile="nuovo"] #ft-root .wordmark span{ color:var(--ns-pos); }
+html[data-stile="nuovo"] #ft-root #vw-titolo{ font-size:28px; font-weight:300; letter-spacing:-.01em; }
+html[data-stile="nuovo"] #ft-root:has(#panel-dashboard.active) #vw-titolo{ visibility:hidden; }
+html[data-stile="nuovo"] #ft-root .kpi-val{ font-weight:300; font-size:22px; }
+html[data-stile="nuovo"] #ft-root .hero-val{ font-weight:200; letter-spacing:-.04em; }
+html[data-stile="nuovo"] #ft-root .kpi-label, html[data-stile="nuovo"] #ft-root .card-title{ font-size:14px; font-weight:400; color:var(--ns-2); }
+html[data-stile="nuovo"] #ft-root th{ font-weight:400; color:var(--ns-3); }
+/* schede: vetro satinato con un filo di luce */
+html[data-stile="nuovo"] #ft-root .card, html[data-stile="nuovo"] #ft-root .kpi, html[data-stile="nuovo"] #ft-root .hero,
+html[data-stile="nuovo"] #ft-root .tab-panel > .hero:first-child, html[data-stile="nuovo"] #ft-root .tab-panel > .card:first-child, html[data-stile="nuovo"] #ft-root .tab-panel > .kpi-grid:first-child .kpi{
+  background:var(--ns-vetro) !important; border:0 !important; border-radius:26px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.07), 0 18px 40px -26px rgba(0,0,0,.8) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(150%); backdrop-filter:blur(22px) saturate(150%);
+}
+html[data-stile="nuovo"][data-tema="chiaro"] #ft-root .card, html[data-stile="nuovo"][data-tema="chiaro"] #ft-root .kpi, html[data-stile="nuovo"][data-tema="chiaro"] #ft-root .hero,
+html[data-stile="nuovo"][data-tema="chiaro"] #ft-root .tab-panel > .hero:first-child, html[data-stile="nuovo"][data-tema="chiaro"] #ft-root .tab-panel > .card:first-child, html[data-stile="nuovo"][data-tema="chiaro"] #ft-root .tab-panel > .kpi-grid:first-child .kpi{
+  box-shadow:inset 0 1px 0 #FFFFFF, inset 0 0 0 1px rgba(16,32,27,.07), 0 18px 40px -28px rgba(16,32,27,.35) !important;
+}
+html[data-stile="nuovo"] #ft-root .tab-panel > *{ --ink-soft:var(--ns-3); --ink-faint:var(--ns-4); }
+/* pulsanti, campi, barre di avanzamento */
+html[data-stile="nuovo"] #ft-root .btn{ border-radius:999px; background:rgba(127,127,127,.12); border:1px solid rgba(255,255,255,.12); color:var(--ns-ink); font-weight:400; min-height:40px; }
+html[data-stile="nuovo"][data-tema="chiaro"] #ft-root .btn{ background:rgba(255,255,255,.7); border-color:rgba(16,32,27,.12); }
+html[data-stile="nuovo"] #ft-root .btn.primary, html[data-stile="nuovo"] #accesso button{ background:radial-gradient(circle at 34% 28%, #DDF6EA 0%, #9ED7BD 38%, #5FA98B 78%, #4C9277 100%); color:#FFFFFF; border:0;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7), inset 0 -6px 10px rgba(20,70,52,.35) !important; text-shadow:0 1px 4px rgba(0,0,0,.2); }
+html[data-stile="nuovo"] #ft-root input, html[data-stile="nuovo"] #ft-root select, html[data-stile="nuovo"] #ft-root textarea{ border-radius:14px; background:rgba(127,127,127,.08); border:1px solid rgba(255,255,255,.1); color:var(--ns-ink); font-weight:300; }
+html[data-stile="nuovo"][data-tema="chiaro"] #ft-root input, html[data-stile="nuovo"][data-tema="chiaro"] #ft-root select, html[data-stile="nuovo"][data-tema="chiaro"] #ft-root textarea{ background:rgba(255,255,255,.75); border-color:rgba(16,32,27,.12); }
+html[data-stile="nuovo"] #ft-root input:focus, html[data-stile="nuovo"] #ft-root select:focus, html[data-stile="nuovo"] #ft-root textarea:focus{ border-color:#7FBFA3; box-shadow:0 0 0 3px rgba(127,191,163,.22); outline:none; }
+html[data-stile="nuovo"] #ft-root .rail{ height:8px; border-radius:4px; background:rgba(127,127,127,.14); overflow:hidden; }
+html[data-stile="nuovo"] #ft-root .rail-fill{ border-radius:4px; background-image:linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,0) 70%); }
+/* barra laterale del computer */
+@media (min-width:960px){
+  html[data-stile="nuovo"] #ft-root .lato{ background:var(--ns-vetro) !important; border:0 !important; border-radius:30px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.07) !important; -webkit-backdrop-filter:blur(22px) saturate(150%); backdrop-filter:blur(22px) saturate(150%); }
+}
+html[data-stile="nuovo"] #ft-root .tab-btn{ border-radius:999px; font-weight:400; font-size:15px; color:var(--ns-2); }
+html[data-stile="nuovo"] #ft-root .tab-btn.active{ background:radial-gradient(circle at 20% 20%, #DDF6EA 0%, #9ED7BD 30%, #5FA98B 85%) !important; color:#FFFFFF !important; text-shadow:0 1px 4px rgba(0,0,0,.2);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7), inset 0 -6px 10px rgba(20,70,52,.3) !important; border-color:transparent !important; }
+/* barra del telefono: pillola di vetro con la sezione aperta in gel, e il + a parte */
+html[data-stile="nuovo"] #ft-root .barra-basso{ background:none !important; border:0 !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; padding:0; gap:10px; align-items:center; }
+html[data-stile="nuovo"] #ft-root .barra-basso .ns-pill{ display:flex; gap:4px; padding:5px; border-radius:999px; background:rgba(10,16,15,.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.08), 0 16px 34px -12px rgba(0,0,0,.8); -webkit-backdrop-filter:blur(22px) saturate(150%); backdrop-filter:blur(22px) saturate(150%); }
+html[data-stile="nuovo"][data-tema="chiaro"] #ft-root .barra-basso .ns-pill{ background:rgba(255,255,255,.7); box-shadow:inset 0 1px 0 #FFFFFF, inset 0 0 0 1px rgba(16,32,27,.08), 0 16px 34px -14px rgba(16,32,27,.3); }
+html[data-stile="nuovo"] #ft-root .barra-basso button{ width:52px; height:52px; border:0; background:transparent; color:var(--ns-ink); }
+html[data-stile="nuovo"] #ft-root .barra-basso button svg{ stroke-width:1.4; width:20px; height:20px; }
+html[data-stile="nuovo"] #ft-root .barra-basso button.on{ background:radial-gradient(circle at 34% 28%, #DDF6EA 0%, #9ED7BD 38%, #5FA98B 78%, #4C9277 100%); color:#FFFFFF;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7), inset 0 -6px 10px rgba(20,70,52,.35), 0 6px 18px -6px rgba(95,169,139,.7); }
+html[data-stile="nuovo"] #ft-root .barra-basso button.principale{ width:62px; height:62px; background:rgba(10,16,15,.6); color:var(--ns-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.08), 0 16px 34px -12px rgba(0,0,0,.8) !important; -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
+html[data-stile="nuovo"][data-tema="chiaro"] #ft-root .barra-basso button.principale{ background:rgba(255,255,255,.7); box-shadow:inset 0 1px 0 #FFFFFF, inset 0 0 0 1px rgba(16,32,27,.08), 0 16px 34px -14px rgba(16,32,27,.3) !important; }
+/* dashboard sul computer: occupa tutta la larghezza, due colonne */
+#ft-root .ns{ max-width:none !important; }
+#ft-root .ns-griglia{ display:grid; grid-template-columns:minmax(0,1fr); gap:0; }
+#ft-root .ns-soldi{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+#ft-root .ns-grafici{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+#ft-root .ns-dec{ font-size:.42em; font-weight:200; color:var(--ns-2); letter-spacing:0; }
+@media (min-width:960px){
+  #ft-root .ns-griglia{ grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); column-gap:40px; align-items:start; }
+  #ft-root .ns-soldi{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+  #ft-root .ns-grafici{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
+@media (min-width:1400px){ #ft-root .ns-soldi{ grid-template-columns:repeat(6, minmax(0,1fr)); } }
+
+/* un solo carattere in tutta l'app (le cifre a puntini restano a puntini) */
+html[data-stile="nuovo"] #ft-root, html[data-stile="nuovo"] #ft-root *{ font-family:'Outfit',system-ui,sans-serif; }
+html[data-stile="nuovo"] #ft-root .ns-puntini{ font-family:'Doto',monospace; }
+html[data-stile="nuovo"] #ft-root .ns-puntini i{ font-family:'Outfit',system-ui,sans-serif; }
+html[data-stile="nuovo"] #ft-root .disp, html[data-stile="nuovo"] #ft-root .hero-val, html[data-tema][data-stile="nuovo"] #ft-root .hero-val{ font-weight:300; }
+html[data-stile="nuovo"] #ft-root .note{ background:rgba(205,180,135,.08) !important; border:0 !important; border-radius:20px; color:var(--ns-2) !important; box-shadow:inset 0 0 0 1px rgba(205,180,135,.18); }
+html[data-stile="nuovo"] #ft-root .disp{ font-weight:300 !important; }
+html[data-stile="nuovo"] #ft-root [style*="font-weight:600"], html[data-stile="nuovo"] #ft-root [style*="font-weight: 600"]{ font-weight:400 !important; }
+html[data-stile="nuovo"] #ft-root [style*="font-family"]:not(.ns-puntini){ font-family:'Outfit',system-ui,sans-serif !important; }
 </style>
 
 <div id="ft-root" class="hidden">
@@ -798,12 +891,14 @@ html[data-stile="nuovo"] .vw-banda{ display:none; }
   <div class="tab-panel" id="panel-backup"></div>
   <div class="firma-piede"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAYAAACLz2ctAAAVNUlEQVR42u2debBb1XnAf58ksJ9tNrM6FCjGxKEQygBtwlJC2MISpkxDJjQwQJwMU6a0aSBAIJNOS1MKKUtoE0jasNSBBEqTloQSCoQA7UCgQBiCWW0oqwEbE4Pt9+wn6esf5zvovIv2J11dXZ1vRiM9Penq3nN+99vOd86BKFGiRIkSJUqUKKMmEpugtaiqdNheCiAiGlsvAtgJZOHDg1TtFiQ7ZiFxPAU0wjniAKpqIYCtKiLVJp/dCJgNzLLnmUAp8bEyMAGsBdYBa0VkssXvFwIgqxHA/Gu4grOMUq7z/9nAjsACYFdgF2AHYB4wF9gMGDP4Cg1+pmoQjgOrgVXAcuBlYBnwHLAUeElE1tY5h9J0tW4EMJvQISKVxP/mA/sAHwH2Bj4IfKBTP6+LtlTgNeBZ4FHgQeAREXk+cX5FD3WeYZRRgU5V5wL7A4cDBwG7ATPqHKISwBX6g9JGu2md15o4XrHO99YDTwH3AXcC94vIqlGAUXIGXjE0r6q6FXAEcBzwMWCbBrDVC0D6dqqJRz0o3wTuBf4DuENEVibMdCUvIEoOwPN+XSXQFocAJwFHAVsnfLRqEJlm5fo9jP7cQh9zBfAz4Hrg7sR1Dn3wIjkCbzvgROBkYM+EliORDsn85RmMJLTj48Bi4AYReT0PIMoQgidAIQBvIXC6wbdVoOl0yKBrBaMEmnElcANwlYg8E4A4dD6iDBl47/l4qrobcJaBN9M+Vq5jwvIk3oXwOcgJA/FSEXlqGH1EGRL4ioHG2wE4F1iEy8t58IqMTl5TzbXwII4D1wAXi8jLyTaLAPbA3KrqGPAl03pzA/+uwOiO6Hjz7P3EVcClwOUiMj4MZlkyDF+o9Y4FLgT2GFGN16lGXAJ8RURuzbo2lAyCF2q9ecDfm58XwescxOuBc0RkeVa1oWQMvlDrfQa4DDc8Vg1SKVHaC1Z8e70GnCkiN2VRG0qG4CuJSFlVNwEuBz4faL1SZKorCdvuauAvRGSNb+sI4Pvh2xe4Dtg9Bhh9CVSWAKeKyMNZgbAwYPBEVQsG3+dwg/G7R1+v50qmaG26O3Cfqi6yNi8E1d6jBaCBpyJSVdXLcHmsMaYmWqP0TkrWtmPA1ap6qYhURURtWHN0TLB3hFV1jkVqfxhN7kAi5VuAk8wvHEhwIgOEbx6u3Oj3gUlgo8hGquLb/CHgOJ+qSRtCGRB8C4DbcKXvMcodfJT8LHC0iCxLG0IZAHwfAu4Cto/wZQrCV4DDReRp88+ruQGwAXwV6penZ9FnCh/ttmtaFda9EN8XrwKHiMizaUEoKcK3C67MPMvw+ZyZB60XqSDv9Pv2zmqg5TXhCtx8mVXQ/8n1pT7D58d0twVuzyh8vsbO58uS57YGeAM3vfJNXDHoalwJVChjuKmbW+HmnswDtgXm1GlnPxclK7WLGtwU/wC849gbYg0YrDQwBtwD7Jshn69elTG4SeVLgIdxUyaXAC8CKzodNbDC0K2BnXAJ4L2tDXbHTW4Pb4BBVm+HaZmviMjFqippFS1IH+ErWrb9J8CxGYHPd3ao5V42v/R24AFf0FlPm7fp0zVd6cAKavcDjgQOw01+DzWjpKgV68GXmXHi6QBYsufL1MkGHaxUVLUc/P22qi5W1WMsGT7l5lHVkj2K9rd0cxPaoxgcTxKfmWPnsNjOyUvZzrmfUlXVSXt9bthveYHvFLu4yQyB96SqnqWq2ycDJXsUUmifgv+9xPvb27k9lQKIuYWvaM97qeqENWB1AOBVE+D/ym6IGXWgkwG2lyRhVNUZdq6PBec/2cN2zC18vjFnq+rTgQZKW0KNt1RVF4UNXM8UZqj9kue5SFWXNbi2CF8D03vtgExv2LgTqvp1Vd00ofFkWG7k4O/N7FompqkNcw2fN73HDwi+StAp96jqXskbY5hv6sCtuTeAqRLhqznVBVXdWlXfsIapDMDkllX1vKyb2umYZnt9XuKaRxe+hPb7YY/8lE7EN+wyVT0w6KRCF52cShQ8zRtd7PWBgW84GeFTPWoAptf/1n+p6jbdNK51amnI2txrw23s2hu1e+7hE+vAmar6TBd+SS+Cje96rZXMq7WTi0ukPo5X1UODUY9huPEL1gbJ4CTf8CUa4bwUtV81MPEXhD5olxHmb6vqX9sNpKr6V8PSWeF1q+oFgfszEvAVrDPnqepvElFoGprvy50GGgnwdlXVq1T1nUQwc/YwdVgiQPlyYtgzn/AltN+VKWq/ruALtZ6qbqGqF6nqu4njrh/WTktAeJZdxzl5hs9rvwWqOp6S9ptMmN1SF1rvM6r6QoPhraE3WYE5PmAY/NheaL9rUtJ+7wUcHWo+rxW2VNXrW4yr5sJnCtI0uYXPa7/5NjTUb+3nA447gyqSTuAL82XNKkty47R3kg3IgnR6pxSsUvaLuD02fFVxP8SvZ/IicAJt7LHm/T0rhP0CcDcwn9pSH7lfXWsYVkXtCkAr0y7b3hsn8/7K4p7eyNSqdf9YRN4y+KstzI+fg3IB8M/UlqOIUz8zKp10jF/g5mRgc/pbYu/LxM8TkQdalYkn4PumaeiR0XrDLJ10TsV8oy90ab47he9+4GK/6nurmyMB36QdI64zkwcAza9SanusVfsEoPfvNgCn2W9WW/h9fm3BCwL44jozOQ1CPhcECP0MPC4RkSUGV7UN+D4PfC3QfFHyAqAFHxVV3QI4JvAH+wFfAXgJuNByWZUWWrmsqh8FvhOY7mh2c6YBPWxHAltQm7vaD/MrwF/aZs6FRqbX4FS7KW4MwIvw5RBAD8Ef0dkCPZ0GHgXcSgQ3tNJ+1JaNuBK38kA5Rrs5BDAwv5sBH6fxhsu9EAEusnRLM+3nI95P4RLUcYm3HGtA//8DgS37ZH594LEU+FfL6VUa3RBmejcDrqC2pkqUnALoYTuij+bXR7lXicgGXE6v0e/40ZDzqa20FQHMMYAV0zoH059Fc9TM5zu4xcppov38SMdOwJ8xdZO+KHkD0G+jYE7+bgmN2MvgA+CnIvJmkPBupo2/Sm07hxj15lgD+v/tixtZ6If/539jcbMyqyAYmgl8Mvp+o5WG+WhgLnvt+xWA54F7/LBbG+erUfONBoAehn36ZH490MtEZENg8qOMOoBm8qqqOgtY2CcAO9HCUUZMA3rYdsIttB1BiZIqgP79Bfa6EpsqyiDM3659CkCiRGkLwF1iE0UZBIBe4+3Y5wAkSgSwrvgUzLzYRFH6Ke8rY/K75NhkoLlRA7YvVsdYoL2EeqXL3co17JMWUxb8sdV+q92iXX/sSpPjFNu8zmqzc2xWRzcH2DQC2L5YQ7czX6aa+E5XvLd5PuHfXVU0NThOud3rbLb1V6kB/QrMskeUNjSfJe53Bs624K3ekKHvhCeAb1gBxqXAHtSGJsOqo3B40v//bOC3gDPtvdNE5P8Cy+WfNwWuMyVyl4hcpKqnAidRG9fXBmBvAH4sItfZ+Pu1uH3vbheRS2zzyXNw+97R4DoFN8z6DRF5odH2r8004Czc8htRmsPni2Rn4/ab+2AbX/sEsL89jqJWbdSOXIobIDjU/t4koTi8bAwcbX34tr23W/C9VnKsqlZwZXLH2O+8bv/7EXBAm8c5VFX3BtbW04TNABwjDv63aaGkalphZzNNNwLfNz/JJ/H96zMMgoW2T90i0y6+YzYHvmUu0G3AP1FblaKE28nzQ3asCo0HCRT4DW772LX23rh9fj2upvLNwGf1AM8F/tF+/wAR+b6qrjaFtNqOs4edz9322XrXeRLwKbMG80TkOT+ZrF0A4+TuDkHEzUueiZtaeq+1bzmhoV4wE/cOMC4iv0xo1DHcdIMisFREbq2jdWdQK8Ztphz8/seF4LN+E+5bbM2d5LFn4/YMLhio9Y4zgdsb+YV652fH2ceuf6KZ31mYjpMbZUo7vR206fm4ja5X2/Ma4F17fgi4GdjDahw3CnbULOKmvnqoZtj/wmfpUd9sbsds9vvSgpvk+b332ixoywA2FhhM3/6qOdirgOOAB8y0rbe7f709NtjzJsDvATeag182E1ixtEdoUtW/Fzwn4StayqyUeG5nuoLUeXSj+bs+TqlVLihKe2kKVd0Y+DVwKrBORF4Jne5gGZHFwInW9mMiMtHFjk5hOuXteiuHqeqq4DP1NGa33wvTSOvtGOFxynacdcmUU6cATka02k/B4GbpLbMOuFlVbzZtVAk0Vdk+V7UotVEHe03YqPM2NgVRBj6tqi/XCSY2oZYsnhEA5Y97gqquqPO9LQJwZjQ4nzH77QWq+ukGQcjv2mdmNlNmzQAcD3JPMRJuyqCKpSieAD4MfNYezeR/gXeDHGLod21hHTm7gb/5gPfBLC3TSn4RgOOP++12vmeR6+b2PQ/nw8AhFs23Sus8AbzayHdtBuA681nGImMtfUARkXFV/QTw57g6ynpuTJiI/qYFIcnPTFgaZw7wYPg9/3kRuUdVDzdTvkkTM70B+ImI3GTvPQrcEmirRono9cC/i8iPzE+9ydI599tnjrc0zodbXOcy4AoRWddsNKReYhVV3VxVVwabxPRrAfK7vClr45xmqeqrfdgMe6gWKU9rF9A0fqdZQ6+xXNWW0QR31GHFNtIk0iCi9ccpBlFwtYHWLdJ4OC35+bCooN1iBA2+N+V8enWddQEMTErZIqKdY06wfXNMe4P0bQEz3c/Ui9Z7cT69us5meUD//vKIVZR+SqtZcS+1yAdFidIXAAmimChRBgbgcw3C7ChR+gqgd1aXEpdBizIAAL3P9yLwRgLKKFH6C2BQ4bEOeCYGIlEG4QP6/z0SAYwyqCAE4JcxEIkyCAC9z/cwrjSrnaGXKFF6A2Aw5vci8FQ0w1EGYYL9ouH3MHWOapQoqQDoNd4dxL3YogwAQK/x/gd4K/qBUVIF0NedichqXFm3n1MQJUoqGpDA7P44muEogwDQa7zbcZOvoxmOkh6AgRl+G/jPBJRRovRdA4ZybZffixKlewCD6YP34ZLS7awCGiVKTzVg0ZZh+J79HQGMkiqA3u9bjFt3LgYjUdID0C9cLiIrDUKJwUiUtIMQX6BwBW75hkLUglFSA9AmNhdE5HngB8R95DIltkBkIbcA1q5TBbgQt5BO1ILZgK8gIhUroyvkFsBACy7F5QWjFsyA5jPwTlfVPe11KZcAJrTg3+DWQY5acDDgiQWGFVU9C7gS+KmqLrC1fUq5BDDQgsuBi6MWHIzJdV0hZVW9ALgEtx7gjsDPhwXC6fgK3te4HLeCQjt7h0Xpocm1198FvoZbrWpjUwRDA2HXAFqpvojIBG5VUIkApgKfN7nbAD8DTqO2iQ3U1mgeCginFS1ZQxRF5Hbgh9YI0RT3yeQG6zYehJsue0QCPoYNwkJv2kYLwBdx+2NETdifQMOb3PNxW2TtbJA1gmooIJw2gNYwIiIrgD8lVsr0EryiiKiBsxduduLfBm3catGozEPYk4SlmeKSiPwbLjcY7pEWpXvwKqq6qap+3UzuQdau0kHfZRrCXmbMK7aY9Rm4BY1KURN2ZWo12ENuEfAr4Ku4PUGamdyhhLBnAPqV0G1FrROo7ZIYE9QttF3C1M5Q1VNwS6JcDcw3radMb53GTELY0zHDwBQ/BpzO1C2chkEkBegKCegq1m7b22jGY7idzvektj1WqUfnljkIe/7D/oJsu/c9gS/hFjcahv2H/dSDkqrbY9C7EW3t8pPQbsFN7l9Xwq0SbMPqj5nF+CRuSywMEqE/K9MmITxURJb6zRSHHsCgI0sicqaqLgCObZCvyprMNtAm6mku2psXrUzdYKaSOM4OwH7AkcBhwA5hu/URvExC2DeTYxpAcHvN/QK3R24IYcUa4ucicliw62TdY1lF9izcsN8HqG2k2EtZByzBbST4qL1+EVjRaceYWdsa2AnYHdgb2Ndeh5sQVg3aAulP+vd98BLgISx2swlOJn2eYCfIbYH/BnYNLjqLANaTNbh1sl+357dwFUDrEp+bhdvGfktgW2A7e57ToOM9dIOu3QshPEREljXri2Exwd4frNod9YaqHomb1rl9hgMTDTSSN1Vz7LHLNI5ZCW74AtnadSA0x/fZjp9L0oKw73dfMF78vPk8r9pFZzFR7f2vUhB5eigrds7tPCoByBIcr0i219Yppa2RU/mxAMKnDcJXcInVYUhUh1qr1OajOCCfrhsp2/m+AvyBiDzuuiwdE5wa7QkIDwaett+fJMog4SsBzwIHi8izYa1hrgBMQLjMIPy1OepR0pdJg+8hg29Z2hFw6gAmIHwD+Dhwg+XY4pBdeoFWGTcwcIulX5YPAr6+p2FapGjEjy6ErzOYhsmThG12mYicZe1bSNPsppaGaaEJ/cw6GdTFj6i/Nw6cISLXeMszyPYf6NCYab1oevtvcn1BwxLgFBF5xEZqKp2OcQ+9Dxglda3nc5vfA/bz8IlIedDwDVwDRumrr+f79zXgTBG5yfy94iCqXvKkAaPJbh3h+jHm64F9ReQmq0GUQUS6edOAcepnffB8uX4JeBI4V0RuDbReJttsaDSgRcxV4B3zafwgukbw3htvXgWcb1rv1qxqvaEDMHCW1+PGkr+NKxr1g/vlEQNREwHGBPAtYC8R+TsRGfdaLwuBRtO+HdoeUP0d4Ezgs7iiVxL+T16Di2rgOo3jFgq9TESetHbJRHoltwCaKS54s6KqC4E/AU4Ctgo6alBVxv3QdlWmzgVeaQHGd0TkGe/nAdVhAS8PGtAvT+ZB3M604Sm4GWVeKoG7IUMGHUwtXn0c+BfgByLyegCeDuto0tBvPFgHxCJwCHAicDRuXkbShLU7wShN4DQ4t9CFWAHcBtwA3J24Th32Yczc7HxppnlKklVVt8KtIHUcbvrjNomv+ShaEo80YNPgt5Ml+m/i1oG5BbjDtsZgGH28kQEw6SNa9FwJ3p8L7A8cjltjZTdcVTYNoAzbJwmmNIErCRqJ49WbD7IetwXafcCdwP0isio4d/+dal7Ayy2A7cBo/5uPmyr5EXteiCvzardNtMu2VNzw2DO4qZ8PAo/anBlGAbqRAbABjFJvLFRVZ+Nmhi3ATR+db3/PA+biplyOATObpHmquJzcOG7q5ipgOW7K4/O4WsalwEsisrbOOZS8L5hn6EYSwEbBiz2qzZx5A2MObu7vbIMwOYxZNvjW4uYMr2k26G+/7yvBdVRrIkcWwAYaMhmITEsbhVo3GYCMioaLAPYOzk79PCJkUaJEiRIlSpQoUaK8X/4fydWFk8CarFIAAAAASUVORK5CYII=" alt="">Realizzato da Ellecci Studio, © 2026</div>
   </div>
-  <nav class="barra-basso vw-vetro" id="vw-barra" aria-label="Sezioni principali">
-    <button type="button" data-vai="dashboard" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
-    <button type="button" data-vai="log" aria-label="Transazioni" title="Transazioni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg></button>
+  <nav class="barra-basso" id="vw-barra" aria-label="Sezioni principali">
+    <div class="ns-pill">
+      <button type="button" data-vai="dashboard" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
+      <button type="button" data-vai="log" aria-label="Transazioni" title="Transazioni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg></button>
+      <button type="button" data-vai="conti" aria-label="Conti" title="Conti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></button>
+      <button type="button" data-vai="altro" aria-label="Altre sezioni" title="Altre sezioni" aria-expanded="false" aria-controls="ft-tabs"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button>
+    </div>
     <button type="button" class="principale" data-vai="nuova" aria-label="Aggiungi una transazione" title="Aggiungi una transazione"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
-    <button type="button" data-vai="conti" aria-label="Conti" title="Conti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></button>
-    <button type="button" data-vai="altro" aria-label="Altre sezioni" title="Altre sezioni" aria-expanded="false" aria-controls="ft-tabs"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button>
   </nav>
 </div>
 
@@ -827,19 +922,19 @@ var chartPrevisione = null;
 var chartEtf = null;
 
 var COLORS_SCURO = {
-  teal:'#4EDB9C', tealBg:'rgba(78,219,156,0.14)',
-  red:'#FF6A5C', redBg:'rgba(255,106,92,0.14)',
-  gold:'#E8B04B', goldBg:'rgba(232,176,75,0.14)',
-  blue:'#8FD3FF', blueBg:'rgba(143,211,255,0.14)',
-  purple:'#B79BEB', purpleBg:'rgba(183,155,235,0.15)',
+  teal:'#7FBFA3', tealBg:'rgba(127,191,163,0.16)',
+  red:'#CF9A90', redBg:'rgba(207,154,144,0.16)',
+  gold:'#CDB487', goldBg:'rgba(205,180,135,0.16)',
+  blue:'#93AFC4', blueBg:'rgba(147,175,196,0.16)',
+  purple:'#9F98C2', purpleBg:'rgba(159,152,194,0.16)',
   neutral:'#9AA1AC', neutralBg:'rgba(154,161,172,0.15)'
 };
 var COLORS_CHIARO = {
-  teal:'#0E9F63', tealBg:'rgba(14,159,99,0.12)',
-  red:'#D93A2B', redBg:'rgba(217,58,43,0.12)',
-  gold:'#B7811C', goldBg:'rgba(183,129,28,0.12)',
-  blue:'#1F78B4', blueBg:'rgba(31,120,180,0.12)',
-  purple:'#6E4FC0', purpleBg:'rgba(110,79,192,0.12)',
+  teal:'#2F7F62', tealBg:'rgba(47,127,98,0.12)',
+  red:'#A4544C', redBg:'rgba(164,84,76,0.12)',
+  gold:'#8C6E3C', goldBg:'rgba(140,110,60,0.12)',
+  blue:'#456A85', blueBg:'rgba(69,106,133,0.12)',
+  purple:'#575083', purpleBg:'rgba(87,80,131,0.12)',
   neutral:'#6B7280', neutralBg:'rgba(107,114,128,0.12)'
 };
 var COLORS = {};
@@ -866,8 +961,8 @@ vwApplicaTemaGrafici();
 if(typeof Chart !== 'undefined'){
   Chart.defaults.color = '#8A93A1';
   Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
-  Chart.defaults.font.family = "'IBM Plex Mono', monospace";
-  Chart.defaults.font.size = 10.5;
+  Chart.defaults.font.family = "'Outfit', system-ui, sans-serif";
+  Chart.defaults.font.size = 11.5;
   try{
     Chart.defaults.set('scale', { grid:{ color:'rgba(255,255,255,0.045)' }, border:{ display:false } });
     Chart.defaults.set('scales.category', { grid:{ display:false }, ticks:{ maxRotation:0, autoSkip:true, autoSkipPadding:14 } }); /* etichette dei mesi dritte: se non ci stanno se ne salta qualcuna, non si inclinano */
@@ -1914,7 +2009,7 @@ function renderDashboard(){
   var mesePrima = (function(){ var p = curMonth.split('-'); var y = +p[0], mm = +p[1] - 1; if(mm < 1){ mm = 12; y--; } return y + '-' + (mm < 10 ? '0' : '') + mm; })();
   var varSaldo = cent(saldoContoAlMese(curMonth) - saldoContoAlMese(mesePrima));
   var nettoMese = cent(entrateMese - usciteMese);
-  if(document.documentElement.dataset.stile === 'nuovo') return renderDashboardNuovo(c, entrateMese, usciteMese, nettoMese, curMonth);
+  return renderDashboardNuovo(c, entrateMese, usciteMese, nettoMese, curMonth);
   function vwDelta(v, et){ return '<div class="delta ' + (v >= 0 ? 'pos' : 'neg') + '"><b>' + (v >= 0 ? '\u25B2 +' : '\u25BC ') + fmt(v) + '</b><small>' + et + '</small></div>'; }
   var pn = fmt(c.patrimonioNetto), pnVirg = pn.lastIndexOf(',');
   var pnHtml = pnVirg > 0 ? escapeHtml(pn.slice(0, pnVirg)) + '<span class="dec">' + escapeHtml(pn.slice(pnVirg)) + '</span>' : escapeHtml(pn);
@@ -1925,7 +2020,6 @@ function renderDashboard(){
     + '<div class="hero-righe">' + vwDelta(varSaldo, 'Conto vs mese scorso') + vwDelta(nettoMese, 'Entrate \u2212 uscite del mese') + '</div>'
     + (prossimoTraguardo() ? bloccoTraguardo(prossimoTraguardo(), c.patrimonioNetto, true) : '')
     + '</div>';
-  html += '<div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap"><span style="font-size:13px; color:var(--ink-soft)">C\u2019\u00e8 un nuovo stile in prova per la Dashboard.</span><button type="button" class="btn" onclick="nsCambiaStile(true)">Prova il nuovo stile</button></div>';
   html += '<div class="kpi-grid">';
   html += kpiCard('Contanti', fmt(c.saldoContanti), '');
   html += kpiCard('Conto corrente', fmt(c.saldoCorrente), '');
@@ -2010,7 +2104,16 @@ function nsNum(testo, px, extra){
     + '</span><span class="s2" aria-hidden="true">' + t + '</span><span class="s3" aria-hidden="true">' + t + '</span></span>';
 }
 /* numero a puntini con il punto delle migliaia nel carattere sottile (nel carattere a puntini sembra un +) */
-function nsPuntini(testo){ return escapeHtml(testo).replace(/\./g, '<i>.</i>'); }
+function nsPuntini(testo){ return escapeHtml(testo).replace(/\./g, '<i>.</i>').replace(/,/g, '<i>,</i>'); }
+/* importo esatto: parte intera grande, centesimi piccoli (niente arrotondamenti) */
+function nsParti(v){ var t = numIt(v, 2), i = t.lastIndexOf(','); return { int: t.slice(0, i), dec: t.slice(i) }; }
+function nsSoldi(v, px, col){
+  var p = nsParti(v);
+  return '<span style="display:inline-flex; align-items:baseline; font-size:' + px + 'px; font-weight:300; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; color:' + (col || 'var(--ns-ink)') + '">'
+    + escapeHtml(p.int) + '<span style="font-size:.6em; color:var(--ns-3)">' + p.dec + '\u00a0\u20ac</span></span>';
+}
+function nsGoccia(c){ var G = { salvia:['#D3EBDF','#7FBFA3','#2F7F62'], corallo:['#F3D9D3','#CF9A90','#9A524B'], lilla:['#E2DEF0','#9F98C2','#575083'], pesca:['#F1E6D2','#CDB487','#8C6E3C'], azzurro:['#DCE7EF','#93AFC4','#456A85'], grigio:['#E9EDEC','#8E9A97','#56635F'] }[c];
+  return '<span aria-hidden="true" style="flex:none; width:10px; height:26px; border-radius:5px; background:radial-gradient(80% 60% at 35% 22%, ' + G[0] + ' 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg, ' + G[1] + ' 0%, ' + G[2] + ' 100%); box-shadow:inset 0 1px 1px rgba(255,255,255,.6), inset 0 -4px 6px rgba(0,0,0,.22)"></span>'; }
 function nsUsciteMese(m){
   return sumByTypeLiquid('Uscita Fissa', null, m) + sumByTypeLiquid('Uscita Variabile', null, m) + sumByTypeLiquid('Rimborso Debito', null, m);
 }
@@ -2027,6 +2130,7 @@ function renderDashboardNuovo(c, entrateMese, usciteMese, nettoMese, curMonth){
   var pn = c.patrimonioNetto;
   var h = '<div class="ns' + (anima ? ' anima' : '') + '">';
   h += '<h2 class="ns-titolo entra">' + meseNome.charAt(0).toUpperCase() + meseNome.slice(1) + ' <span>in sintesi</span></h2>';
+  h += '<div class="ns-griglia"><div>';
 
   /* ---- patrimonio e capsula del traguardo ---- */
   var t = prossimoTraguardo(), st = t ? statoTraguardo(t, pn) : null;
@@ -2039,23 +2143,22 @@ function renderDashboardNuovo(c, entrateMese, usciteMese, nettoMese, curMonth){
   h += '<div class="entra" style="position:relative; height:258px; animation-delay:.08s">';
   h += '<div style="position:absolute; left:0; top:0; right:96px; display:flex; flex-direction:column; gap:2px">'
     + '<span class="ns-sez" style="color:var(--ns-2)">Patrimonio</span>'
-    + '<span style="display:flex; align-items:flex-start; gap:4px; margin-top:2px">' + nsNum(nsIntero(pn), 60, 'animation-delay:.3s') + '<span style="font-size:20px; font-weight:200; margin-top:7px; color:var(--ns-2)">€</span></span>'
-    + '<span style="display:flex; align-items:center; gap:8px; margin-top:4px"><span style="display:flex; align-items:baseline; gap:3px"><span class="ns-puntini" style="font-size:18px; color:' + (nettoMese >= 0 ? 'var(--ns-pos)' : '#E8A79C') + '">' + segno + nsPuntini(nsIntero(Math.abs(nettoMese))) + '</span><span style="font-size:14px; color:' + (nettoMese >= 0 ? 'var(--ns-pos)' : '#E8A79C') + '">€</span></span><span style="font-size:13px; color:var(--ns-3)">questo mese</span></span>'
+    + '<span style="display:flex; align-items:flex-start; gap:2px; margin-top:2px">' + nsNum(nsParti(pn).int, 60, 'animation-delay:.3s') + '<span style="margin-top:8px; font-size:18px; font-weight:200; color:var(--ns-2); line-height:1; white-space:nowrap">' + nsParti(pn).dec + ' \u20ac</span></span>'
+    + '<span style="display:flex; align-items:center; gap:8px; margin-top:4px"><span style="display:flex; align-items:baseline; gap:3px"><span class="ns-puntini" style="font-size:18px; color:' + (nettoMese >= 0 ? 'var(--ns-pos)' : '#E8A79C') + '">' + segno + nsPuntini(numIt(Math.abs(nettoMese), 2)) + '</span><span style="font-size:14px; color:' + (nettoMese >= 0 ? 'var(--ns-pos)' : '#E8A79C') + '">\u20ac</span></span><span style="font-size:13px; color:var(--ns-3)">questo mese</span></span>'
     + '</div>';
-  /* il testo del traguardo sta sempre sotto il patrimonio; la linea tratteggiata parte dal testo e arriva al livello del gel */
-  h += '<svg aria-hidden="true" style="position:absolute; right:46px; top:0; width:70px; height:258px; overflow:visible"><path d="M0 132 C 30 132, 40 ' + lv.toFixed(0) + ', 70 ' + lv.toFixed(0) + '" fill="none" stroke-dasharray="4 4" style="stroke:var(--ns-riga)"></path></svg>';
+  /* il testo del traguardo sta sempre sotto il patrimonio; la linea tratteggiata del livello è dentro la capsula */
   h += '<div style="position:absolute; left:0; right:120px; top:118px; display:flex; flex-direction:column; gap:4px">';
   if(st){
     var dt = new Date(t.data + 'T00:00:00'), entro = NS_MESI[dt.getMonth()] + (dt.getFullYear() !== oggi.getFullYear() ? ' ' + dt.getFullYear() : '');
-    h += '<span style="display:flex; align-items:baseline; gap:2px"><span style="font-size:13px; color:var(--ns-3); margin-right:6px">' + escapeHtml(t.nome || 'Traguardo') + '</span><span class="ns-puntini" style="font-size:24px">' + Math.floor(pct) + '</span><span style="font-size:18px; font-weight:200; color:var(--ns-2)">%</span></span>'
-      + '<span style="font-size:13px; line-height:1.3; color:var(--ns-3)">di ' + escapeHtml(fmt(st.importo, 0)) + ' entro ' + entro + '</span>'
-      + '<span style="font-size:13px; line-height:1.3; color:var(--ns-3)">' + (st.raggiunto ? 'Raggiunto!' : 'Mancano <span style="color:var(--ns-ink)">' + escapeHtml(fmt(st.manca, 0)) + '</span>, circa ' + escapeHtml(fmt(st.alMese, 0)) + ' al mese') + '</span>';
+    h += '<span style="display:flex; align-items:baseline; gap:2px"><span style="font-size:13px; color:var(--ns-3); margin-right:6px">' + escapeHtml(t.nome || 'Traguardo') + '</span><span class="ns-puntini" style="font-size:24px">' + nsPuntini(numIt(pct, 1)) + '</span><span style="font-size:18px; font-weight:200; color:var(--ns-2)">%</span></span>'
+      + '<span style="font-size:13px; line-height:1.3; color:var(--ns-3)">di ' + escapeHtml(fmt(st.importo)) + ' entro ' + entro + '</span>'
+      + '<span style="font-size:13px; line-height:1.3; color:var(--ns-3)">' + (st.raggiunto ? 'Raggiunto!' : 'Mancano <span style="color:var(--ns-ink)">' + escapeHtml(fmt(st.manca)) + '</span>, circa ' + escapeHtml(fmt(st.alMese)) + ' al mese') + '</span>';
   } else {
     h += '<span style="font-size:13px; line-height:1.3; color:var(--ns-3)">Nessun traguardo per il patrimonio.</span>'
       + '<button type="button" class="ns-btn" style="text-align:left; font-size:13px; color:var(--ns-pos); text-decoration:underline; text-underline-offset:3px" onclick="apriScheda(\'patrimonio\')">Aggiungine uno</button>';
   }
   h += '</div>';
-  h += '<div role="img" aria-label="' + (st ? 'Traguardo raggiunto al ' + Math.floor(pct) + ' per cento' : 'Nessun traguardo') + '" style="position:absolute; right:8px; top:30px; width:96px; height:280px; transform:scale(.8); transform-origin:100% 0">'
+  h += '<div role="img" aria-label="' + (st ? 'Traguardo raggiunto al ' + numIt(pct, 1) + ' per cento' : 'Nessun traguardo') + '" style="position:absolute; right:8px; top:30px; width:96px; height:280px; transform:scale(.8); transform-origin:100% 0">'
     + '<div style="position:absolute; inset:0; -webkit-clip-path:path(\'' + FUSO + '\'); clip-path:path(\'' + FUSO + '\'); -webkit-backdrop-filter:blur(8px) saturate(140%); backdrop-filter:blur(8px) saturate(140%)"></div>'
     + '<svg width="96" height="280" viewBox="0 0 96 280" aria-hidden="true" style="position:absolute; left:0; top:0; overflow:visible"><defs>'
     + '<clipPath id="nsPill"><path d="M84,136 L84,244 A36,36 0 0 1 12,244 L12,136 C12,117 31,113 34,103 C36,95 34,86 30,80 L66,80 C62,86 60,95 62,103 C65,113 84,117 84,136 Z"></path></clipPath>'
@@ -2079,7 +2182,7 @@ function renderDashboardNuovo(c, entrateMese, usciteMese, nettoMese, curMonth){
     + '<circle cx="48" cy="44" r="27" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1"></circle><path d="M33 33 A20 20 0 0 1 52 25" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"></path>'
     + '<g transform="translate(38 34) scale(.72)"><path d="M21 6.5A10 10 0 1 0 21 21.5" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"></path><path d="M18 10A5.6 5.6 0 1 0 18 18" fill="none" stroke="#A9E8CB" stroke-width="1.5" stroke-linecap="round"></path></g>'
     + '</svg></div>';
-  h += '</div>';
+  h += '</div></div><div>';
 
   /* ---- andamento: fusi dei mesi passati (gel) e previsti (trasparenti) ---- */
   var passati = [], m;
@@ -2100,7 +2203,7 @@ function renderDashboardNuovo(c, entrateMese, usciteMese, nettoMese, curMonth){
     var nome = x.m ? NS_MESI[+x.m.split('-')[1] - 1].slice(0, 3) : String(x.etichetta || '').slice(0, 3).toLowerCase();
     etich += '<span style="position:absolute; left:calc(' + (cx / 350 * 100).toFixed(2) + '% - 12px); width:24px; text-align:center; color:' + (x.oggi ? 'var(--ns-ink); font-weight:500' : (i < passati.length ? 'var(--ns-3)' : 'var(--ns-4)')) + '">' + escapeHtml(nome) + '</span>';
   });
-  var descr = passati.map(function(x){ return NS_MESI[+x.m.split('-')[1] - 1] + ' ' + nsIntero(x.v) + ' euro'; }).join(', ') + (futuri.length ? '; previsione fino a ' + escapeHtml(futuri[futuri.length - 1].etichetta) + ' ' + nsIntero(futuri[futuri.length - 1].v) + ' euro' : '');
+  var descr = passati.map(function(x){ return NS_MESI[+x.m.split('-')[1] - 1] + ' ' + numIt(x.v, 2) + ' euro'; }).join(', ') + (futuri.length ? '; previsione fino a ' + escapeHtml(futuri[futuri.length - 1].etichetta) + ' ' + numIt(futuri[futuri.length - 1].v, 2) + ' euro' : '');
   h += '<div class="entra" style="margin-top:10px; animation-delay:.16s">'
     + '<div style="display:flex; align-items:center; justify-content:space-between"><span class="ns-sez">Andamento <span style="color:var(--ns-4)">e previsione</span></span>'
     + '<button type="button" class="ns-btn ns-chip ns-vetro" aria-pressed="false" onclick="apriScheda(\'patrimonio\')">Dettagli</button></div>'
@@ -2121,12 +2224,12 @@ function renderDashboardNuovo(c, entrateMese, usciteMese, nettoMese, curMonth){
   for(var j = 1; j <= 3; j++){ var u = nsUsciteMese(nsMesePrima(curMonth, j)); if(u > 0){ media += u; nm++; } }
   media = nm ? media / nm : 0;
   var diff = usciteMese - media;
-  var fraseU = nm ? '<b style="font-weight:500">' + escapeHtml(fmt(Math.abs(diff), 0)) + (diff <= 0 ? ' sotto' : ' sopra') + '</b> il solito' : 'Spese di questo mese';
+  var fraseU = nm ? '<b style="font-weight:500">' + escapeHtml(fmt(Math.abs(diff))) + (diff <= 0 ? ' sotto' : ' sopra') + '</b> il solito' : 'Spese di questo mese';
   function tessera(nome, freccia, val, tri, frase, fondo, ombra, lava, rit){
     return '<div class="ns-gel" style="flex:1; background:' + fondo + '; box-shadow:inset 0 1px 1.5px rgba(255,255,255,.7), inset 0 -18px 28px ' + ombra + ', 0 18px 34px -18px rgba(0,0,0,.85)">'
       + '<div class="lava" aria-hidden="true" style="background:radial-gradient(38% 34% at 50% 55%, ' + lava + ' 0%, rgba(0,0,0,0) 100%); animation-delay:' + rit + '"></div><div class="velo" aria-hidden="true"></div>'
       + '<div style="position:relative; display:flex; align-items:center; gap:7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="' + freccia + '"></path></svg><span style="font-size:14px; font-weight:400">' + nome + '</span></div>'
-      + '<span style="position:relative; display:flex; align-items:baseline; gap:5px"><span class="ns-puntini fuoco" style="font-size:31px; line-height:1; animation-delay:.55s">' + nsPuntini(nsIntero(val)) + '</span><span style="font-size:13px; opacity:.85">€</span>' + tri + '</span>'
+      + '<span style="position:relative; display:flex; align-items:baseline; gap:5px"><span class="ns-puntini fuoco" style="font-size:29px; line-height:1; animation-delay:.55s">' + nsPuntini(nsParti(val).int) + '</span><span style="font-size:14px; opacity:.9">' + nsParti(val).dec + ' \u20ac</span>' + tri + '</span>'
       + '<p style="position:relative; margin:0; font-size:13px; line-height:1.3; opacity:.9">' + frase + '</p></div>';
   }
   h += '<div class="ns-sez entra" style="margin-top:14px; animation-delay:.2s">Questo mese</div>';
@@ -2138,10 +2241,56 @@ function renderDashboardNuovo(c, entrateMese, usciteMese, nettoMese, curMonth){
         'radial-gradient(55% 55% at 78% 14%, rgba(255,238,228,.85) 0%, rgba(255,238,228,0) 70%), radial-gradient(75% 75% at 60% 92%, #A24E4C 0%, rgba(162,78,76,0) 72%), radial-gradient(55% 60% at 12% 94%, rgba(150,96,124,.5) 0%, rgba(150,96,124,0) 70%), linear-gradient(165deg, #D9A398 0%, #B0646A 100%)',
         'rgba(60,14,20,.3)', 'rgba(176,90,88,.6)', '-7s')
     + '</div>';
-  h += '<div class="entra" style="display:flex; justify-content:center; margin:22px 0 24px; animation-delay:.3s"><button type="button" class="ns-btn" style="font-size:13px; color:var(--ns-3); text-decoration:underline; text-underline-offset:3px" onclick="nsCambiaStile(false)">Torna allo stile di prima</button></div>';
+  h += '</div></div>';
+
+  /* ---- i tuoi soldi: tutte le voci che c'erano nella dashboard di prima ---- */
+  var voci = [['Conto corrente', 'salvia', c.saldoCorrente, 'conti'], ['Contanti', 'pesca', c.saldoContanti, 'conti'], ['Fondo emergenza', 'azzurro', c.fondoAccumulato, 'fondo'],
+              ['Investimenti', 'lilla', c.investimentiTotali, 'investimenti'], ['Crediti, ti devono', 'grigio', c.creditiTotali, 'crediti'], ['Debiti', 'corallo', -c.debitiTotali, 'debiti']];
+  h += '<div class="ns-sez entra" style="margin-top:22px; animation-delay:.28s">I tuoi soldi</div><div class="ns-soldi entra" style="margin-top:10px; animation-delay:.3s">';
+  voci.forEach(function(v){
+    h += '<button type="button" class="ns-btn ns-vetro" onclick="apriScheda(\'' + v[3] + '\')" style="display:flex; align-items:center; gap:12px; min-height:70px; padding:12px 14px; border-radius:22px; text-align:left">'
+      + nsGoccia(v[1]) + '<span style="display:flex; flex-direction:column; gap:3px; min-width:0"><span style="font-size:13px; color:var(--ns-3)">' + v[0] + '</span>'
+      + nsSoldi(Math.abs(v[2]), 19, v[2] < 0 ? '#D59286' : '') + '</span></button>';
+  });
+  h += '</div>';
+  if(c.debitiList.length){
+    h += '<div class="ns-sez entra" style="margin-top:22px; animation-delay:.32s">Debiti da restituire</div><div class="ns-soldi entra" style="margin-top:10px; animation-delay:.34s">';
+    c.debitiList.forEach(function(d){
+      var pc = d.iniziale > 0 ? Math.min(100, d.pagato / d.iniziale * 100) : 0;
+      h += '<div class="ns-vetro" style="padding:14px 16px; border-radius:22px; display:flex; flex-direction:column; gap:8px">'
+        + '<div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px"><span style="font-size:14px; font-weight:400">' + escapeHtml(d.name) + '</span><span style="font-size:12.5px; color:var(--ns-3)">' + numIt(pc, 1) + '% pagato</span></div>'
+        + '<div style="height:8px; border-radius:4px; background:rgba(127,127,127,.14); overflow:hidden"><div style="width:' + pc.toFixed(1) + '%; height:100%; border-radius:4px; background:linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,0) 70%), linear-gradient(90deg, #CF9A90, #9A524B)"></div></div>'
+        + '<div style="display:flex; justify-content:space-between; gap:8px; font-size:12.5px; color:var(--ns-3)"><span>Pagato ' + escapeHtml(fmt(d.pagato)) + '</span><span>Ancora ' + escapeHtml(fmt(d.dovuto)) + '</span></div></div>';
+    });
+    h += '</div>';
+  }
+  h += '<div class="ns-grafici entra" style="margin-top:22px; animation-delay:.36s">'
+    + '<div class="ns-vetro" style="padding:16px; border-radius:26px"><div class="ns-sez" style="margin-bottom:10px">Entrate e uscite, ultimi mesi</div><div style="position:relative; height:220px"><canvas id="ft-chart-monthly" role="img" aria-label="Grafico entrate e uscite mensili"></canvas></div></div>'
+    + '<div class="ns-vetro" style="padding:16px; border-radius:26px"><div class="ns-sez" style="margin-bottom:10px">Saldo del conto nel tempo</div><div style="position:relative; height:220px"><canvas id="ft-chart-saldo" role="img" aria-label="Grafico saldo conto nel tempo"></canvas></div></div>'
+    + '</div>';
+  h += '<div style="height:24px"></div>';
   h += '</div>';
   pan.innerHTML = h;
+
+  var months = getMonthsRange();
+  if(chartMonthly){ chartMonthly.destroy(); }
+  chartMonthly = safeChart(document.getElementById('ft-chart-monthly'), {
+    type: 'bar',
+    data: { labels: months.map(monthLabel), datasets: [
+      { label:'Entrate', data: months.map(function(m){ return cent(sumByType('Entrata', null, m)); }), backgroundColor:COLORS.teal, borderRadius:8, maxBarThickness:18 },
+      { label:'Uscite', data: months.map(function(m){ return cent(sumByTypeLiquid('Uscita Fissa', null, m) + sumByTypeLiquid('Uscita Variabile', null, m) + sumByTypeLiquid('Rimborso Debito', null, m) + sumByType('Risparmio', null, m) + sumByTypeLiquid('Investimento', null, m)); }), backgroundColor:COLORS.red, borderRadius:8, maxBarThickness:18 }
+    ] },
+    options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:true, labels:{ boxWidth:10, font:{ size:12 } } } }, scales:{ x:{ grid:{ display:false } }, y:{ ticks:{ callback:function(v){ return fmtAsse(v); } } } } }
+  });
+  if(chartSaldo){ chartSaldo.destroy(); }
+  chartSaldo = safeChart(document.getElementById('ft-chart-saldo'), {
+    type: 'line',
+    data: { labels: months.map(monthLabel), datasets:[{ label:'Saldo conto', data: months.map(function(m){ return cent(saldoContoAlMese(m)); }), borderColor:COLORS.teal, backgroundColor:COLORS.tealBg, fill:true, tension:0.35, pointRadius:0, borderWidth:2 }] },
+    options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ x:{ grid:{ display:false } }, y:{ ticks:{ callback:function(v){ return fmtAsse(v); } } } } }
+  });
 }
+
+
 
 function kpiCard(label, val, cls){
   return '<div class="kpi"><div class="kpi-label">' + label + '</div><div class="kpi-val ' + (cls||'') + '">' + val + '</div></div>';
