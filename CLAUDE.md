@@ -15,7 +15,7 @@ da **venderla**. Luigi non è uno sviluppatore: spiega le modifiche in italiano 
 - Nessun passaggio di build: tutto è in `index.html` (HTML, CSS e JS insieme). Librerie incluse in `lib/`
   (Supabase JS 2.117.2, Chart.js 4.4.1), per non dipendere da CDN.
 - Quando cambi i file del "guscio" (index.html, icone, lib), **aumenta `VERSIONE` in `sw.js`**
-  (oggi `tracker-v29`), altrimenti il telefono può continuare a mostrare la versione vecchia.
+  (oggi `tracker-v30`), altrimenti il telefono può continuare a mostrare la versione vecchia.
 - Prima di un push controlla l'app a larghezza telefono (circa 390 px) e il funzionamento offline.
 - Aggiornamenti (16/11/2026): il service worker chiede sempre la pagina alla rete con `cache: 'no-cache'` (GitHub Pages la terrebbe in cache 10 minuti)
   e controlla nuove versioni all'apertura, al ritorno sulla scheda e ogni 30 minuti; quando una nuova versione prende il controllo compare l'avviso
@@ -141,6 +141,8 @@ Prima di toccare l'interfaccia leggi `DESIGN.md` (sistema di design comune di El
   numeri `.ns-num` in Outfit 100 che sfumano e si sfocano molto verso il basso. Sul telefono `.lato` è `display:contents`: niente `::before` lì (solo da 960 px).
   **Ultima scelta di Luigi** (29/11/2026 notte, blocco finale di `vw-nuovo`): **niente numeri sfumati** (in `.ns-num` resta solo `.s0`, senza maschere; nessuna sfocatura su `.hero-val`/`.disp`),
   sfondo quasi nero (`#1A2225` in alto → `#040506`), finestre più trasparenti (`--ns-fondo-vetro` bianco al 2-6%).
+  **Sfondo in uno strato fisso** (29/11/2026 notte): su iPhone `background-attachment: fixed` non funziona e nelle sezioni lunghe (Investimenti) la sfumatura si allungava
+  e lo sfondo sembrava più chiaro: ora `html` è tinta unita, la sfumatura sta in `html::before` (fisso) e i puntini in `html::after`. Le `.note` sono vetro neutro (non più dorate).
   **Controllo di usabilità** (29/11/2026, rubrica di critica del metodo Impeccable applicata a mano; il suo programma di controllo non è stato eseguito):
   tocchi di almeno 40 px (anche «Elimina» e i campi nelle tabelle), etichette dei campi a 13 px, scritte mai sotto 12 px (i centesimi mai sotto 11 px),
   ogni «Elimina» chiede un secondo tocco entro 4 secondi («Tocca ancora per eliminare», blocco prima di `safeRender`). Collaudo con axe su tutte le 11 sezioni, 390 e 1440 px, due temi: nessun problema.
