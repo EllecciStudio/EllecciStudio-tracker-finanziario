@@ -15,7 +15,7 @@ da **venderla**. Luigi non è uno sviluppatore: spiega le modifiche in italiano 
 - Nessun passaggio di build: tutto è in `index.html` (HTML, CSS e JS insieme). Librerie incluse in `lib/`
   (Supabase JS 2.117.2, Chart.js 4.4.1), per non dipendere da CDN.
 - Quando cambi i file del "guscio" (index.html, icone, lib), **aumenta `VERSIONE` in `sw.js`**
-  (oggi `tracker-v30`), altrimenti il telefono può continuare a mostrare la versione vecchia.
+  (oggi `tracker-v31`), altrimenti il telefono può continuare a mostrare la versione vecchia.
 - Prima di un push controlla l'app a larghezza telefono (circa 390 px) e il funzionamento offline.
 - Aggiornamenti (16/11/2026): il service worker chiede sempre la pagina alla rete con `cache: 'no-cache'` (GitHub Pages la terrebbe in cache 10 minuti)
   e controlla nuove versioni all'apertura, al ritorno sulla scheda e ogni 30 minuti; quando una nuova versione prende il controllo compare l'avviso
@@ -146,3 +146,8 @@ Prima di toccare l'interfaccia leggi `DESIGN.md` (sistema di design comune di El
   **Controllo di usabilità** (29/11/2026, rubrica di critica del metodo Impeccable applicata a mano; il suo programma di controllo non è stato eseguito):
   tocchi di almeno 40 px (anche «Elimina» e i campi nelle tabelle), etichette dei campi a 13 px, scritte mai sotto 12 px (i centesimi mai sotto 11 px),
   ogni «Elimina» chiede un secondo tocco entro 4 secondi («Tocca ancora per eliminare», blocco prima di `safeRender`). Collaudo con axe su tutte le 11 sezioni, 390 e 1440 px, due temi: nessun problema.
+
+- **Piano di prelievo** (08/12/2026, richiesta di Luigi; idea della scheda 144 del secondo cervello): nella scheda ETF, sotto la crescita, `renderPrelievo()` in `#prelievo-box`.
+  Dati in `CFG.prelievo` (capitale, prelievo al mese, anni di prelievi tenuti da parte, rendimento degli investimenti e della riserva, anni, scenario; in `defaultCfg()` solo valori di esempio).
+  `simulaPrelievo()` confronta mese per mese il capitale **senza riserva** (si vende sempre) e **con riserva** (nei cali si preleva dalla riserva, al massimo del mercato si preleva dagli investimenti e si ricostruisce la riserva)
+  in 4 scenari (`SCENARI_PRELIEVO`: nessun crollo, breve −30% 8 mesi/recupero 1 anno, lungo −30% 2 anni/5 anni, grave −60% 40 mesi/10 anni; il crollo parte subito). Prelievo fisso, niente inflazione né tasse.

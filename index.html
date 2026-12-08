@@ -1181,6 +1181,7 @@ var chartOwner = null;
 var chartConti = null;
 var chartPrevisione = null;
 var chartEtf = null;
+var chartPrelievo = null;
 
 var COLORS_SCURO = {
   teal:'#6FD0A4', tealBg:'rgba(111,208,164,0.16)',
@@ -1455,6 +1456,15 @@ function defaultCfg(){
       versamentoMensile: 200,
       rendimentoAnnuo: 7,
       dataObiettivo: (anno + 10) + '-12-31'
+    },
+    prelievo: {  /* simulatore «Piano di prelievo» (08/12/2026): solo valori di esempio */
+      capitale: 200000,
+      prelievoMensile: 800,
+      anniRiserva: 4,
+      rendimentoAnnuo: 5,
+      rendimentoRiserva: 2.5,
+      anni: 30,
+      scenario: 'ciclico'
     },
     conti: {
       contanti: { iniziale:0, dal:oggi },
@@ -1897,6 +1907,7 @@ function normalizzaCfg(loaded){
     CFGo.conti = loaded.conti && loaded.conti.contanti && loaded.conti.corrente ? loaded.conti : def.conti;
     CFGo.previsione = Object.assign({}, def.previsione, loaded.previsione);
     CFGo.etfPrevisione = Object.assign({}, def.etfPrevisione, loaded.etfPrevisione);
+    CFGo.prelievo = Object.assign({}, def.prelievo, loaded.prelievo);
     CFGo.goals = Array.isArray(loaded.goals) ? loaded.goals : def.goals;
     CFGo.patrimonio = Array.isArray(loaded.patrimonio) ? loaded.patrimonio : def.patrimonio;
     CFGo.traguardi = Array.isArray(loaded.traguardi) ? loaded.traguardi : def.traguardi;
@@ -3929,8 +3940,10 @@ function renderEtf(){
   html += '<div class="card"><div class="card-title">Crescita del portafoglio nel tempo</div>';
   html += '<div style="position:relative; height:280px;"><canvas id="ft-chart-etf" role="img" aria-label="Grafico crescita composta investimento ETF nel tempo"></canvas></div>';
   html += '</div>';
+  html += '<div class="card" id="prelievo-box"></div>';
 
   document.getElementById('panel-etf').innerHTML = html;
+  renderPrelievo();
 
   var ctx = document.getElementById('ft-chart-etf');
   if(chartEtf){ chartEtf.destroy(); }
@@ -3950,6 +3963,113 @@ function renderEtf(){
     }
   });
 }
+
+/* ============================================================
+   PIANO DI PRELIEVO (08/12/2026): quanto durano i soldi se ci si vive sopra,
+   con e senza una riserva di N anni di prelievi in titoli sicuri, in 4 scenari di crollo
+   (tre tipi di ribasso della borsa USA dal 1835: da shock, legati al ciclo, strutturali)
+   ============================================================ */
+var SCENARI_PRELIEVO = {
+  nessuno:     { nome:'Nessun crollo', calo:0,    discesa:0,  recupero:0,   testo:'Il mercato cresce ogni anno del rendimento scritto sopra.' },
+  breve:       { nome:'Crollo breve',  calo:0.30, discesa:8,  recupero:12,  testo:'−30% in 8 mesi, di nuovo al livello di partenza dopo circa un anno (crolli da shock, come il Covid).' },
+  ciclico:     { nome:'Crollo lungo',  calo:0.30, discesa:24, recupero:60,  testo:'−30% in 2 anni, di nuovo al livello di partenza dopo circa 5 anni (crolli legati al ciclo economico).' },
+  strutturale: { nome:'Crollo grave',  calo:0.60, discesa:40, recupero:120, testo:'−60% in oltre 3 anni, di nuovo al livello di partenza dopo circa 10 anni (crolli strutturali, come il 2008).' }
+};
+function indicePrelievo(sc, mesi, rAnno){
+  var s = SCENARI_PRELIEVO[sc] || SCENARI_PRELIEVO.nessuno, out = [1], g = Math.pow(1 + rAnno/100, 1/12);
+  for(var m = 1; m <= mesi; m++){
+    var v;
+    if(s.calo && m <= s.discesa) v = Math.pow(1 - s.calo, m / s.discesa);
+    else if(s.calo && m <= s.recupero) v = (1 - s.calo) * Math.pow(1 / (1 - s.calo), (m - s.discesa) / (s.recupero - s.discesa));
+    else v = out[m-1] * g;
+    out.push(v);
+  }
+  return out;
+}
+function simulaPrelievo(p){
+  var mesi = Math.max(12, Math.round((p.anni || 30) * 12)), P = Math.max(0, p.prelievoMensile || 0), C = Math.max(0, p.capitale || 0);
+  var idx = indicePrelievo(p.scenario, mesi, p.rendimentoAnnuo || 0), gR = Math.pow(1 + (p.rendimentoRiserva || 0)/100, 1/12);
+  var obiettivo = P * 12 * Math.max(0, p.anniRiserva || 0);
+  // senza riserva: tutto investito, si vende ogni mese
+  var a = C, senza = [a], finitoA = null;
+  // con riserva: N anni di prelievi da parte; nei cali si preleva dalla riserva, quando il mercato e' al massimo si preleva dagli investimenti e si ricostruisce la riserva piano piano
+  var ris = Math.min(C, obiettivo), inv = C - ris, con = [C], finitoB = null, massimo = 1;
+  for(var m = 1; m <= mesi; m++){
+    var r = idx[m] / idx[m-1] - 1;
+    a = a * (1 + r) - P; if(a <= 0){ a = 0; if(finitoA === null) finitoA = m; }
+    senza.push(a);
+    inv = inv * (1 + r); ris = ris * gR; massimo = Math.max(massimo, idx[m]);
+    var inCalo = idx[m] < massimo * 0.999;
+    if(inCalo && ris >= P){ ris -= P; }
+    else {
+      var daInv = Math.min(P, inv); inv -= daInv; var resto = P - daInv; if(resto > 0){ ris = Math.max(0, ris - resto); }
+      if(!inCalo && ris < obiettivo && inv > 0){ var t = Math.min(obiettivo - ris, P, inv); inv -= t; ris += t; }
+    }
+    var tot = inv + ris; if(tot <= 0.5){ inv = 0; ris = 0; tot = 0; if(finitoB === null) finitoB = m; }
+    con.push(tot);
+  }
+  return { mesi:mesi, senza:senza, con:con, finitoSenza:finitoA, finitoCon:finitoB, riserva:Math.min(C, obiettivo) };
+}
+function renderPrelievo(){
+  var box = document.getElementById('prelievo-box'); if(!box) return;
+  var p = CFG.prelievo, sim = simulaPrelievo(p), sc = SCENARI_PRELIEVO[p.scenario] || SCENARI_PRELIEVO.nessuno;
+  var quota = p.capitale > 0 ? p.prelievoMensile * 12 / p.capitale * 100 : 0;
+  var durata = function(f){ return f === null ? 'oltre ' + numIt(p.anni, 0) + ' anni' : numIt(f/12, 1) + ' anni'; };
+  var h = '';
+  h += '<div class="card-title">Piano di prelievo</div>';
+  h += '<p class="ns-aiuto" style="margin-top:0">Se un giorno vivi dei tuoi investimenti, il rischio vero è dover vendere durante un crollo per pagarti le spese: le quote vendute a prezzo basso non tornano più. Una riserva di alcuni anni di prelievi in titoli sicuri ti fa superare il crollo senza vendere. Qui vedi quanto durano i soldi, con e senza riserva.</p>';
+  h += '<div class="form-grid">';
+  h += '<div><label for="pr-capitale">Capitale investito (€)</label><input type="number" step="any" class="num-in" id="pr-capitale" value="' + p.capitale + '"></div>';
+  h += '<div><label for="pr-prelievo">Prelievo al mese (€)</label><input type="number" step="any" class="num-in" id="pr-prelievo" value="' + p.prelievoMensile + '"></div>';
+  h += '<div><label for="pr-riserva">Anni di prelievi tenuti da parte</label><input type="number" step="1" min="0" class="num-in" id="pr-riserva" value="' + p.anniRiserva + '"></div>';
+  h += '<div><label for="pr-rend">Rendimento annuo degli investimenti (%)</label><input type="number" step="0.1" class="num-in" id="pr-rend" value="' + p.rendimentoAnnuo + '"></div>';
+  h += '<div><label for="pr-rendris">Rendimento annuo della riserva (%)</label><input type="number" step="0.1" class="num-in" id="pr-rendris" value="' + p.rendimentoRiserva + '"></div>';
+  h += '<div><label for="pr-anni">Per quanti anni</label><input type="number" step="1" min="1" class="num-in" id="pr-anni" value="' + p.anni + '"></div>';
+  h += '</div>';
+  h += '<div style="margin-top:14px;"><button class="btn primary" onclick="updatePrelievo()">Aggiorna il piano</button></div>';
+  h += '<div class="ns-chips" role="group" aria-label="Scenario di mercato" style="margin-top:18px; flex-wrap:wrap">'
+    + Object.keys(SCENARI_PRELIEVO).map(function(k){ return '<button type="button" class="ns-btn ns-chip ns-vetro" data-scenario="' + k + '" aria-pressed="' + (p.scenario === k) + '">' + SCENARI_PRELIEVO[k].nome + '</button>'; }).join('')
+    + '</div>';
+  h += '<p class="ns-aiuto">' + sc.testo + ' Il crollo parte subito, il caso peggiore per chi preleva.</p>';
+  h += '<div class="kpi-grid">';
+  h += kpiCard('Prelievo all\'anno sul capitale', numIt(quota, 1) + '%', quota > 4 ? 'neg' : '');
+  h += kpiCard('Riserva da tenere', fmt(sim.riserva, 0), '');
+  h += kpiCard('I soldi durano, con riserva', durata(sim.finitoCon), sim.finitoCon === null ? 'pos' : 'neg');
+  h += kpiCard('I soldi durano, senza riserva', durata(sim.finitoSenza), sim.finitoSenza === null ? 'pos' : 'neg');
+  h += '</div>';
+  h += '<div style="position:relative; height:280px;"><canvas id="ft-chart-prelievo" role="img" aria-label="Capitale nel tempo con e senza riserva, nello scenario ' + sc.nome + '"></canvas></div>';
+  h += '<p class="ns-aiuto">Il prelievo resta uguale ogni mese (niente inflazione) e le tasse non sono contate. Sopra il 4% l\'anno i soldi durano a lungo solo con rendimenti alti. La riserva costa un po\' quando i mercati vanno bene (rende meno degli investimenti) e salva il piano quando arriva un crollo grave. È una stima illustrativa, non un consiglio di investimento. La riserva funziona come il fondo emergenza, ma per chi vive dei propri investimenti.</p>';
+  box.innerHTML = h;
+  box.querySelectorAll('[data-scenario]').forEach(function(b){
+    b.addEventListener('click', function(){ CFG.prelievo.scenario = b.dataset.scenario; saveCfg(); renderPrelievo(); });
+  });
+  var etichette = [], con = [], senza = [];
+  for(var m = 0; m <= sim.mesi; m += 3){ etichette.push(m % 12 === 0 ? 'anno ' + (m/12) : ''); con.push(Math.round(sim.con[m])); senza.push(Math.round(sim.senza[m])); }
+  if(chartPrelievo){ chartPrelievo.destroy(); }
+  chartPrelievo = safeChart(document.getElementById('ft-chart-prelievo'), {
+    type:'line',
+    data:{ labels:etichette, datasets:[
+      { label:'Con ' + numIt(p.anniRiserva, 0) + ' anni da parte', data:con, borderColor:COLORS.teal, backgroundColor:COLORS.tealBg, fill:true, tension:0.25, pointRadius:0 },
+      { label:'Senza riserva', data:senza, borderColor:COLORS.red, backgroundColor:'transparent', borderDash:[5,4], fill:false, tension:0.25, pointRadius:0 }
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ display:true, labels:{ boxWidth:10, font:{ size:10 } } } },
+      scales:{ y:{ min:0, ticks:{ callback:function(v){ return fmtAsse(v); } } }, x:{ ticks:{ autoSkip:false, maxRotation:0, callback:function(v, i){ var l = this.getLabelForValue(v); return (l && (i/4) % Math.max(1, Math.round((sim.mesi/12)/6)) === 0) ? l.replace('anno ', '') : ''; } } } } }
+  });
+}
+window.renderPrelievo = renderPrelievo;
+function updatePrelievo(){
+  var v = function(id){ return parseFloat(document.getElementById(id).value); };
+  CFG.prelievo.capitale = Math.max(0, v('pr-capitale') || 0);
+  CFG.prelievo.prelievoMensile = Math.max(0, v('pr-prelievo') || 0);
+  CFG.prelievo.anniRiserva = Math.max(0, Math.round(v('pr-riserva') || 0));
+  CFG.prelievo.rendimentoAnnuo = isNaN(v('pr-rend')) ? 0 : v('pr-rend');
+  CFG.prelievo.rendimentoRiserva = isNaN(v('pr-rendris')) ? 0 : v('pr-rendris');
+  CFG.prelievo.anni = Math.min(60, Math.max(1, Math.round(v('pr-anni') || 30)));
+  saveCfg();
+  renderPrelievo();
+}
+window.updatePrelievo = updatePrelievo;
 
 function updateEtfAssumptions(){
   CFG.etfPrevisione.capitaleIniziale = parseFloat(document.getElementById('etf-capitale').value) || 0;
@@ -4079,6 +4199,7 @@ function importaDati(){
   CFG.conti = loaded.conti && loaded.conti.contanti && loaded.conti.corrente ? loaded.conti : def.conti;
   CFG.previsione = Object.assign({}, def.previsione, loaded.previsione);
   CFG.etfPrevisione = Object.assign({}, def.etfPrevisione, loaded.etfPrevisione);
+  CFG.prelievo = Object.assign({}, def.prelievo, loaded.prelievo);
   CFG.goals = Array.isArray(loaded.goals) ? loaded.goals : def.goals;
   CFG.patrimonio = Array.isArray(loaded.patrimonio) ? loaded.patrimonio : def.patrimonio;
 
