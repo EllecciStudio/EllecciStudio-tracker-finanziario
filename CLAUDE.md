@@ -15,7 +15,7 @@ da **venderla**. Luigi non è uno sviluppatore: spiega le modifiche in italiano 
 - Nessun passaggio di build: tutto è in `index.html` (HTML, CSS e JS insieme). Librerie incluse in `lib/`
   (Supabase JS 2.117.2, Chart.js 4.4.1), per non dipendere da CDN.
 - Quando cambi i file del "guscio" (index.html, icone, lib), **aumenta `VERSIONE` in `sw.js`**
-  (oggi `tracker-v31`), altrimenti il telefono può continuare a mostrare la versione vecchia.
+  (oggi `tracker-v32`), altrimenti il telefono può continuare a mostrare la versione vecchia.
 - Prima di un push controlla l'app a larghezza telefono (circa 390 px) e il funzionamento offline.
 - Aggiornamenti (16/11/2026): il service worker chiede sempre la pagina alla rete con `cache: 'no-cache'` (GitHub Pages la terrebbe in cache 10 minuti)
   e controlla nuove versioni all'apertura, al ritorno sulla scheda e ogni 30 minuti; quando una nuova versione prende il controllo compare l'avviso
@@ -151,3 +151,9 @@ Prima di toccare l'interfaccia leggi `DESIGN.md` (sistema di design comune di El
   Dati in `CFG.prelievo` (capitale, prelievo al mese, anni di prelievi tenuti da parte, rendimento degli investimenti e della riserva, anni, scenario; in `defaultCfg()` solo valori di esempio).
   `simulaPrelievo()` confronta mese per mese il capitale **senza riserva** (si vende sempre) e **con riserva** (nei cali si preleva dalla riserva, al massimo del mercato si preleva dagli investimenti e si ricostruisce la riserva)
   in 4 scenari (`SCENARI_PRELIEVO`: nessun crollo, breve −30% 8 mesi/recupero 1 anno, lungo −30% 2 anni/5 anni, grave −60% 40 mesi/10 anni; il crollo parte subito). Prelievo fisso, niente inflazione né tasse.
+
+- **Quanto mettere da parte** (17/12/2026, richiesta di Luigi; idea della scheda 184 del secondo cervello): nella scheda ETF, prima del piano di prelievo, `renderRisparmio()` in `#risparmio-box`.
+  Dati in `CFG.risparmio` (`traguardo` = id di un traguardo o '' per la cifra scritta a mano, `importo`, `data`, `partenza`, `rendimento`; in `defaultCfg()` solo esempi). Con un traguardo scelto
+  cifra e data vengono dal traguardo e la partenza è il patrimonio netto di oggi. `versamentoNecessario(obiettivo, partenza, mesi, r)` = versamento a fine mese con rendimento composto mensile
+  (mesi esatti come `statoTraguardo`); 4 numeri (al mese con il rendimento, senza rendimento, messo in tutto, aggiunto dalla crescita), grafico del valore con la parte messa e l'obiettivo,
+  barre del versamento al mese con 0/3/5/7/10%. Nella scheda Patrimonio ogni traguardo mostra anche «Investendo al X% l'anno: circa … al mese» (stesso rendimento).
