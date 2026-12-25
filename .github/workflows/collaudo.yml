@@ -1,0 +1,17 @@
+name: Collaudo
+on: { push: { branches: [collaudo] } }
+permissions: { contents: read }
+jobs:
+  prezzi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+      - run: |
+          deno run -A supabase/functions/prezzi/index.ts & sleep 6
+          c(){ curl -s -m 40 -X POST localhost:8000 -H 'content-type: application/json' -d "$1"; echo; }
+          for e in binance bitget bybit okx kucoin gate mexc bingx cryptocom kraken coinbase bitunix; do echo -n "$e: "; c "{\"azione\":\"lista\",\"ex\":\"$e\"}" | python3 -c "import json,sys;d=json.load(sys.stdin);m=d.get('monete');print(len(m) if m else d, [x for x in ('BTC','ETH','DOGE') if x in (m or [])])"; done
+          for e in binance bitget okx kucoin gate mexc bingx cryptocom kraken coinbase bitunix altro; do echo -n "$e "; c "{\"azione\":\"prezzi\",\"crypto\":[{\"ex\":\"$e\",\"sym\":\"BTC\"},{\"ex\":\"$e\",\"sym\":\"DOGE\"}]}" | cut -c1-260; done
+          c '{"azione":"prezzi","titoli":["VWCE.DE","SWDA.MI","SWDA.L","AAPL","ISF.L"]}'
+          for q in "vanguard all world" "IE00BK5BQT80" "msci world"; do echo "== $q"; c "{\"azione\":\"cerca\",\"q\":\"$q\"}" | cut -c1-700; done
