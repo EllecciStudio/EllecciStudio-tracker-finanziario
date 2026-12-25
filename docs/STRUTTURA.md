@@ -136,3 +136,11 @@ Prima di toccare l'interfaccia leggi `DESIGN.md` (sistema di design comune di El
 - `CFG.ricorrenti`: `{id, nome, tipo, importo, ogni, giorno, prossima, category, account, attivo}`. `ricRegistra()` parte dopo ogni lettura dei dati e scrive le scadenze arrivate; l'`id` della transazione nasce
   da ricorrente + data, così due dispositivi non la scrivono due volte. Se la spesa c'è già (a mano o dalla banca) la collega con `ric` invece di aggiungerla (`ricCombacia`).
 - `ricTrova()` propone i pagamenti che si ripetono; i «No» stanno in `CFG.ricNo`.
+
+## Account cifrati, inviti e recupero (25/12/2026)
+- Le iscrizioni pubbliche su Supabase restano chiuse: gli account nascono solo dalla funzione Edge `conto` (`supabase/functions/conto/`), con un codice di invito usabile una volta (tabella `inviti`, li crea solo chi è in `amministratori`).
+- Dalla password (PBKDF2, 600.000 giri, poi HKDF) nascono il **segreto** (è la password per Supabase) e la **chiave** che apre la chiave dei dati. Password e chiave non lasciano mai il dispositivo.
+  Tabella `chiavi`: `kp` = chiave dei dati chiusa con la password (le ultime due), `kr` = chiusa con il codice di recupero. Tabella `recuperi`: solo l'impronta della verifica.
+- Riga cifrata in `tracker_data`: `transactions` vuoto e `settings = {cifrato, kr, iv, dati}` (AES-GCM legato all'utente). `rigaChiusa()` / `rigaAperta()` sono gli unici punti di passaggio; anche la copia locale è cifrata.
+- `TIPO` vale `vecchio` (l'account di prima, non cifrato) o `cifrato`: finché non è noto non si salva niente.
+- Senza password e senza codice di recupero i dati sono persi: nessuno può riaprirli.
