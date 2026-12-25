@@ -113,3 +113,26 @@ Prima di toccare l'interfaccia leggi `DESIGN.md` (sistema di design comune di El
   cifra e data vengono dal traguardo e la partenza è il patrimonio netto di oggi. `versamentoNecessario(obiettivo, partenza, mesi, r)` = versamento a fine mese con rendimento composto mensile
   (mesi esatti come `statoTraguardo`); 4 numeri (al mese con il rendimento, senza rendimento, messo in tutto, aggiunto dalla crescita), grafico del valore con la parte messa e l'obiettivo,
   barre del versamento al mese con 0/3/5/7/10%. Nella scheda Patrimonio ogni traguardo mostra anche «Investendo al X% l'anno: circa … al mese» (stesso rendimento).
+
+## Investimenti con prezzi automatici (25/12/2026)
+- Le crypto restano in `CFG.crypto.coins` con due campi in più: `ex` (exchange, `altro` = prezzo di riserva) e `sym` (sigla). Tutto il resto (ETF, azioni, oro, obbligazioni, fondi, opzioni,
+  conti deposito) sta in `CFG.titoli`: `{id, tipo, name, sym, borsa, qty, buyPrice, currentPrice, valuta, cambio, dividendi:[{id,d,importo,tx}]}`. Tipi in `TIPI_INV` (obbligazioni ×0,01, opzioni ×100).
+- `calcCoin()` / `calcTitolo()` danno investito, valore e guadagno di una posizione; `computeAll()` li somma. **L'investito in euro usa il cambio di quando si è comprato** (`cambio`, altrimenti
+  `CFG.crypto.usdtEurRate`), il valore usa il cambio di adesso: così l'investito non cambia ogni giorno. Le quote di altre persone valgono solo per le crypto.
+- Prezzi: `aggiornaPrezzi()` chiama la funzione Edge `prezzi` (codice in `supabase/functions/prezzi/index.ts`, si pubblica a parte su Supabase con `verify_jwt` attivo). Riceve **solo sigle**, mai quantità.
+  Risponde solo a chi ha fatto l'accesso. Ogni 20 secondi se la sezione è aperta, altrimenti all'avvio e al ritorno sull'app. Se un exchange non risponde usa gli altri; se nessuno risponde restano gli ultimi salvati.
+- Gli ultimi prezzi stanno in `CFG.prezzi` e il valore di ogni giorno in `CFG.invStoria`: chiavi separate apposta, perché `unisci()` lavora per chiave e non deve coprire una modifica fatta su un altro dispositivo.
+  Si salvano al massimo ogni 6 ore (`invFotografia`).
+- `invValori()` aggiorna solo i numeri, senza ridisegnare i moduli aperti. Prima di vendere l'app vanno ricontrollate le condizioni d'uso delle fonti dei prezzi.
+
+## Importa dalla banca (25/12/2026)
+- Funzioni `imp…` in `index.html`, bottone in cima a Transazioni. Il file si legge sul dispositivo; per Excel si carica solo in quel momento `lib/xlsx.full.min.js` (0.20.3, licenza accanto).
+- Passi: `impCsv` / libreria → `impCapisci` (quale colonna è cosa; se resta un dubbio lo chiede e ricorda la risposta in `CFG.banca.modelli`) → `impMovimenti` → `impConfronta` → anteprima → `impConferma`.
+- **Tutte le banche finiscono in «Conto Corrente»** (scelta di Luigi). Ogni transazione importata ha `banca`, `rif` (impronta per riconoscerla se si ricarica il file) e `lotto` (per annullare l'ultima importazione).
+- Doppioni: stesso importo entro 3 giorni. Giri tra le proprie banche: importo opposto in un'altra banca entro 4 giorni e una parola da trasferimento; non si contano e restano in `CFG.banca.saltati`.
+- Le categorie si imparano dalle scelte e dalle transazioni scritte a mano (`CFG.banca.regole`). I movimenti di prima di `CFG.conti.corrente.dal` non cambiano il patrimonio di oggi (`impPassato`).
+
+## Ricorrenti (25/12/2026)
+- `CFG.ricorrenti`: `{id, nome, tipo, importo, ogni, giorno, prossima, category, account, attivo}`. `ricRegistra()` parte dopo ogni lettura dei dati e scrive le scadenze arrivate; l'`id` della transazione nasce
+  da ricorrente + data, così due dispositivi non la scrivono due volte. Se la spesa c'è già (a mano o dalla banca) la collega con `ric` invece di aggiungerla (`ricCombacia`).
+- `ricTrova()` propone i pagamenti che si ripetono; i «No» stanno in `CFG.ricNo`.

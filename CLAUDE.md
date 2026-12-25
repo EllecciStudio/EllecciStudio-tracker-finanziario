@@ -18,7 +18,7 @@ leggi la voce giusta prima di modificare una parte (cerca il nome della sezione 
 - Nessun passaggio di build: tutto è in `index.html` (HTML, CSS e JS insieme). Librerie incluse in `lib/`
   (Supabase JS 2.117.2, Chart.js 4.4.1), per non dipendere da CDN.
 - Quando cambi i file del "guscio" (index.html, icone, lib), **aumenta `VERSIONE` in `sw.js`**
-  (oggi `tracker-v32`), altrimenti il telefono può continuare a mostrare la versione vecchia.
+  (oggi `tracker-v33`), altrimenti il telefono può continuare a mostrare la versione vecchia.
 - Prima di un push controlla l'app a larghezza telefono (circa 390 px) e il funzionamento offline.
 - Aggiornamenti (16/11/2026): il service worker chiede sempre la pagina alla rete con `cache: 'no-cache'` (GitHub Pages la terrebbe in cache 10 minuti)
   e controlla nuove versioni all'apertura, al ritorno sulla scheda e ogni 30 minuti; quando una nuova versione prende il controllo compare l'avviso
@@ -47,8 +47,11 @@ leggi la voce giusta prima di modificare una parte (cerca il nome della sezione 
   La nota sulla strategia degli investimenti è un campo libero (`CFG.crypto.nota`). Le chiavi mancanti nei dati salvati prendono i valori di `defaultCfg()`: prima di cambiarli
   controlla su Supabase (solo i nomi delle chiavi) che i dati di Luigi le abbiano già.
 
+- **Funzione Edge `prezzi`** (25/12/2026): prezzi pubblici di crypto, ETF e azioni per la sezione Investimenti; codice in `supabase/functions/prezzi/`. Riceve solo sigle, risponde solo a chi ha fatto l'accesso.
+- Chiavi nuove in `settings`: `titoli`, `prezzi`, `invStoria`, `banca`, `ricorrenti`, `ricNo` (vedi `docs/STRUTTURA.md`).
+
 ## Schede
-dashboard · log · conti · debiti · crediti · fondo · investimenti · patrimonio · previsione · etf · backup
+dashboard · conti · log · ricorrenti · debiti · crediti · fondo · investimenti · patrimonio · previsione · etf · backup
 
 ## Stile e interfaccia, in breve
 - L'unico stile è il **vetro satinato** (Kit Ellecci 3, verde menta): CSS in `<style id="vw-nuovo">`, che vince su tutti i blocchi sopra; vale il **blocco finale** («ultima scelta di Luigi»): niente numeri sfumati, sfondo quasi nero, vetro molto trasparente.

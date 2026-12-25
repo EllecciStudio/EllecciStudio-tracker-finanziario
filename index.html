@@ -1092,6 +1092,50 @@ html[data-stile="nuovo"] #ft-root .note{ background:rgba(255,255,255,.035) !impo
 html[data-stile="nuovo"][data-tema="chiaro"] #ft-root .note{ background:rgba(255,255,255,.5) !important; box-shadow:inset 0 0 0 1px rgba(16,32,27,.1) !important; }
 html[data-stile="nuovo"][data-tema="chiaro"]{ --ns-pos:#13684A; }
 html[data-stile="nuovo"][data-tema="chiaro"] #ft-root{ --gold:#6B5120; }
+/* ---------- Investimenti con prezzi automatici, importazione e ricorrenti (25/12/2026) ---------- */
+#ft-root .inv-su{ display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:40px; margin:0 2px 10px; }
+#ft-root .ns-riga .ico.inv-sigla{ font-size:12px; letter-spacing:.02em; color:var(--sig); }
+html[data-tema="chiaro"] #ft-root .ns-riga .ico.inv-sigla{ color:var(--sigc); }
+#ft-root .inv-cifre{ flex:none; max-width:46%; display:flex; flex-direction:column; align-items:flex-end; gap:2px; font-size:16px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+#ft-root .inv .inv-su-ok, #ft-root .inv-su-ok, #ft-root .ns-riga .t2.inv-su-ok{ color:var(--ns-pos); }
+#ft-root .inv-giu, #ft-root .ns-riga .t2.inv-giu{ color:var(--red); }
+#ft-root .inv-det{ padding:4px 10px 10px; }
+#ft-root .inv-griglia{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(150px, 45%), 1fr)); gap:12px 14px; padding:6px 0 16px; }
+#ft-root .inv-griglia>div{ display:flex; flex-direction:column; gap:2px; min-width:0; font-size:15px; font-variant-numeric:tabular-nums; }
+#ft-root .inv-altro{ margin-top:12px; }
+#ft-root .inv-altro>summary{ cursor:pointer; min-height:44px; display:flex; align-items:center; font-size:14px; color:var(--ns-2); list-style-position:inside; }
+#ft-root .inv-altro>summary::before, #ft-root .inv-piega>summary::before{ content:'+'; width:22px; font-size:18px; color:var(--ns-3); flex:none; }
+#ft-root .inv-altro[open]>summary::before, #ft-root .inv-piega[open]>summary::before{ content:'−'; }
+#ft-root .inv-altro>summary::-webkit-details-marker, #ft-root .inv-piega>summary::-webkit-details-marker{ display:none; }
+#ft-root .inv-piega>summary{ cursor:pointer; justify-content:flex-start; min-height:40px; margin-bottom:0; list-style:none; }
+#ft-root .inv-piega[open]>summary{ margin-bottom:12px; }
+#ft-root .inv-spunta{ display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; }
+#ft-root .inv-spunta input{ width:20px; height:20px; flex:none; accent-color:#6FD0A4; }
+#ft-root .inv-div{ display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; font-size:14px; }
+#ft-root .inv-div button{ min-height:40px; color:var(--ns-3); }
+#ft-root .btn.inv-nuovo{ width:100%; min-height:50px; margin:4px 0 16px; font-size:16px; }
+#ft-root .inv-scelte{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(150px, 47%), 1fr)); gap:10px; }
+#ft-root .inv-scelta{ display:flex; align-items:center; gap:10px; min-height:54px; padding:8px 16px; border-radius:18px; text-align:left; font-size:15px; }
+#ft-root .inv-esiti{ margin-top:10px; display:flex; flex-direction:column; }
+#ft-root .inv-esito{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-height:52px; justify-content:center; padding:8px 10px; border-radius:16px; text-align:left; }
+#ft-root .inv-esito .t1{ font-size:15px; } #ft-root .inv-esito .t2, #ft-root .inv-det .t2{ font-size:13px; color:var(--ns-3); }
+@media (hover:hover){ #ft-root .inv-esito:hover{ background:rgba(127,127,127,.08); } }
+#ft-root .btn.imp-apri{ width:100%; min-height:48px; margin:2px 0 16px; font-size:15px; }
+#ft-root .imp-scegli{ position:relative; display:flex; align-items:center; justify-content:center; min-height:50px; overflow:hidden; cursor:pointer; }
+#ft-root .imp-scegli input{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+#ft-root .imp-scegli:focus-within{ outline:2px solid var(--ns-pos); outline-offset:3px; }
+#ft-root .imp-link{ text-decoration:underline; text-underline-offset:3px; min-height:40px; padding:0 4px; color:var(--ns-2); }
+#ft-root .imp-riassunto{ font-size:15px; margin:14px 0 0; color:var(--ns-2); } #ft-root .imp-riassunto b{ font-weight:400; color:var(--ns-ink); font-size:20px; }
+#ft-root .imp-gruppo{ padding:12px 0 6px; border-top:1px solid rgba(127,127,127,.14); }
+#ft-root .imp-gruppo select, #ft-root .imp-gruppo>input{ width:100%; min-height:44px; }
+#ft-root .imp-su, #ft-root .ric-trovato{ display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+#ft-root .imp-su .testo, #ft-root .ric-trovato .testo{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+#ft-root .imp-su .t1, #ft-root .ric-trovato .t1{ font-size:16px; overflow:hidden; text-overflow:ellipsis; } #ft-root .imp-su .t2, #ft-root .ric-trovato .t2{ font-size:13px; color:var(--ns-3); }
+#ft-root .imp-su .c, #ft-root .imp-mov .c{ flex:none; font-variant-numeric:tabular-nums; white-space:nowrap; }
+#ft-root .imp-blocco{ margin-top:16px; border-top:1px solid rgba(127,127,127,.14); }
+#ft-root .imp-mov{ display:flex; align-items:center; gap:10px; min-height:44px; font-size:13px; cursor:pointer; color:var(--ns-2); margin:0; }
+#ft-root .imp-mov input{ flex:none; width:20px; height:20px; min-height:0; accent-color:#6FD0A4; } #ft-root .imp-mov .a{ flex:none; font-variant-numeric:tabular-nums; } #ft-root .imp-mov .b{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#ft-root .ric-trovato{ min-height:52px; } #ft-root .ric-trovato .btn{ flex:none; padding:0 14px; }
 </style>
 
 <div id="ft-root" class="hidden">
@@ -1116,6 +1160,7 @@ html[data-stile="nuovo"][data-tema="chiaro"] #ft-root{ --gold:#6B5120; }
     <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
     <button class="tab-btn" data-tab="conti">Conti</button>
     <button class="tab-btn" data-tab="log">Transazioni</button>
+    <button class="tab-btn" data-tab="ricorrenti">Ricorrenti</button>
     <button class="tab-btn" data-tab="debiti">Debiti</button>
     <button class="tab-btn" data-tab="crediti">Crediti</button>
     <button class="tab-btn" data-tab="investimenti">Investimenti</button>
@@ -1142,6 +1187,7 @@ html[data-stile="nuovo"][data-tema="chiaro"] #ft-root{ --gold:#6B5120; }
   <div class="tab-panel active" id="panel-dashboard"></div>
   <div class="tab-panel" id="panel-conti"></div>
   <div class="tab-panel" id="panel-log"></div>
+  <div class="tab-panel" id="panel-ricorrenti"></div>
   <div class="tab-panel" id="panel-debiti"></div>
   <div class="tab-panel" id="panel-crediti"></div>
   <div class="tab-panel" id="panel-investimenti"></div>
@@ -1441,6 +1487,9 @@ function defaultCfg(){
       bingxAttuale: 0,
       nota: ''             /* note libere sulla strategia degli investimenti */
     },
+    titoli: [],            /* investimenti non crypto (25/12/2026): ETF, azioni, oro, obbligazioni, fondi, opzioni, conti deposito */
+    ricorrenti: [],        /* abbonamenti ed entrate fisse che si registrano da soli */
+    invStoria: [],         /* valore degli investimenti giorno per giorno */
     fondo: { iniziale:0, obiettivoFase1:1000, obiettivoFinale:5000 },
     previsione: {
       redditoMensile: 1500,
@@ -1630,11 +1679,9 @@ function computeAll(){
 
   var fondoAccumulato = CFG.fondo.iniziale + risparmio - sumFondoOutflow() + fondoTrasfNet;
 
-  var rate = Number(CFG.crypto.usdtEurRate) || 1;
-  var cryptoInvestitoUSDT = CFG.crypto.coins.reduce(function(s,c){ return s + (Number(c.qty)||0)*(Number(c.buyPrice)||0); }, 0);
-  var cryptoValoreUSDT = CFG.crypto.coins.reduce(function(s,c){ return s + (Number(c.qty)||0)*(Number(c.currentPrice)||0); }, 0);
-  var cryptoInvestito = cryptoInvestitoUSDT * rate;
-  var cryptoValore = cryptoValoreUSDT * rate;
+  var cryptoInvestitoUSDT = 0, cryptoValoreUSDT = 0, cryptoInvestito = 0, cryptoValore = 0;
+  CFG.crypto.coins.forEach(function(x){ var k = calcCoin(x), q = Number(x.qty) || 0; cryptoInvestitoUSDT += q * (Number(x.buyPrice) || 0); cryptoValoreUSDT += q * k.prezzo; cryptoInvestito += k.inv; cryptoValore += k.val; });
+  var titoli = computeTitoli();
   var cryptoPL = cryptoValore - cryptoInvestito;
   var cryptoPLPercent = cryptoInvestito > 0 ? cryptoPL / cryptoInvestito : 0;
   var cryptoRecuperoPct = (cryptoPL < 0 && cryptoValore > 0) ? (cryptoInvestito / cryptoValore) - 1 : null;
@@ -1650,7 +1697,7 @@ function computeAll(){
   var cryptoValoreSocio = cryptoValore * pctSocio;
   var cryptoValoreSocio2 = cryptoValore * pctSocio2;
 
-  var investimentiTotali = cryptoValoreMia + CFG.crypto.bingxAttuale;
+  var investimentiTotali = cryptoValoreMia + titoli.val + (Number(CFG.crypto.bingxAttuale) || 0);
 
   var patrimonioNetto = saldoConto + investimentiTotali + fondoAccumulato + creditiTotali - debitiTotali;
 
@@ -1667,6 +1714,8 @@ function computeAll(){
     cryptoValoreSocio: cryptoValoreSocio, cryptoValoreSocio2: cryptoValoreSocio2,
     pctMia: pctMia, pctSocio: pctSocio, pctSocio2: pctSocio2,
     cryptoInvestitoUSDT: cryptoInvestitoUSDT, cryptoValoreUSDT: cryptoValoreUSDT,
+    titoliInvestito: titoli.inv, titoliValore: titoli.val, titoliDividendi: titoli.div, titoliEtf: titoli.etf,
+    invInvestito: cryptoInvestito + titoli.inv, invValore: cryptoValore + titoli.val, invPL: cryptoPL + titoli.val - titoli.inv + titoli.div,
     investimentiTotali: investimentiTotali, patrimonioNetto: patrimonioNetto
   };
 }
@@ -2020,6 +2069,8 @@ async function loadData(){
     loadStatus.txCount = TX.length;
   }
   renderAll();
+  ricRegistra();
+  aggiornaPrezzi();
   if(loadStatus.tx === 'empty') apriScheda('backup');
 }
 
@@ -2036,6 +2087,7 @@ async function ricontrollaServer(){
       puoSalvare = true;
       renderAll();
     }
+    ricRegistra();
   }catch(e){
     console.error('ricontrollo', e);
   }
@@ -2245,11 +2297,11 @@ function nsEtichette(el){
   function disarma(){ if(armato){ armato.classList.remove('conferma'); if(armato.dataset.testo) armato.textContent = armato.dataset.testo; } armato = null; clearTimeout(timer); }
   document.addEventListener('click', function(e){
     var el = e.target.closest && e.target.closest('#ft-root .del-row, #ft-root .ns-riga .az .btn, #ft-root [data-conferma]');
-    if(!el || !/Elimina|Rimuovi/i.test(el.dataset.testo || el.textContent)) return;
+    if(!el || !(/Elimina|Rimuovi/i.test(el.dataset.testo || el.textContent) || el.hasAttribute('data-conferma'))) return;
     if(armato === el){ disarma(); return; }
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     disarma();
-    armato = el; el.dataset.testo = el.textContent; el.textContent = 'Tocca ancora per eliminare'; el.classList.add('conferma');
+    armato = el; el.dataset.testo = el.textContent; el.textContent = /annulla/i.test(el.textContent) ? 'Tocca ancora per annullare l\'importazione' : 'Tocca ancora per eliminare'; el.classList.add('conferma');
     timer = setTimeout(disarma, 4000);
   }, true);
 })();
@@ -2277,6 +2329,8 @@ document.getElementById('ft-tabs').addEventListener('click', function(e){
     btn.classList.add('active');
     document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
     if(document.documentElement.dataset.stile === 'nuovo' && btn.dataset.tab === 'dashboard'){ window.nsVisto = false; safeRender('dashboard', renderDashboard); }
+    if(btn.dataset.tab === 'ricorrenti'){ RIC.anima = true; safeRender('ricorrenti', renderRicorrenti); }
+    if(btn.dataset.tab === 'investimenti'){ INV.anima = true; safeRender('investimenti', renderInvestimenti); aggiornaPrezzi(); }
     var NS_REND = { log:renderLog, conti:renderConti, patrimonio:renderPatrimonio };
     if(NS_REND[btn.dataset.tab]){ NS_APRI[btn.dataset.tab] = true; safeRender(btn.dataset.tab, NS_REND[btn.dataset.tab]); }
     var t = document.getElementById('vw-titolo'); if(t) t.textContent = btn.textContent;
@@ -2333,6 +2387,7 @@ function renderAll(){
   safeRender('dashboard', renderDashboard);
   safeRender('conti', renderConti);
   safeRender('log', renderLog);
+  safeRender('ricorrenti', renderRicorrenti);
   safeRender('debiti', renderDebiti);
   safeRender('crediti', renderCrediti);
   safeRender('investimenti', renderInvestimenti);
@@ -2716,7 +2771,7 @@ function renderLog(){
   var mesi = getAllMonthsForFilter(), corrente = monthKey(todayStr());
   if(mesi.indexOf(corrente) < 0) mesi.unshift(corrente);
   var html = '<div class="ns' + (anima ? ' anima' : '') + '">';
-  html += '<h2 class="ns-titolo entra" id="ns-tx-titolo"></h2>';
+  html += '<h2 class="ns-titolo entra" id="ns-tx-titolo"></h2><div id="imp-box">' + impHtml() + '</div>';
   html += '<div class="ns-tx-griglia">';
   html += '<div id="ns-capsula" class="entra" style="grid-area:a; animation-delay:.08s"></div>';
   html += '<div class="card entra" id="ns-tx-form" style="grid-area:c; margin-top:18px; animation-delay:.16s">';
@@ -2818,7 +2873,7 @@ function renderTxList(filterMonth){
     per[d].forEach(function(t){
       var s = nsSegnoTx(t), aperta = NS_TX.aperta === String(t.id);
       var titolo = t.type === 'Trasferimento' ? 'Spostamento' : (t.note || t.category || t.type);
-      var sotto = t.type === 'Trasferimento' ? (t.account || '') + ' → ' + (t.category || '') : (t.note ? (t.category || t.type) + ', ' : (s > 0 ? t.type + ', ' : '')) + (t.account || '');
+      var sotto = t.type === 'Trasferimento' ? (t.account || '') + ' → ' + (t.category || '') : (t.note ? (t.category || t.type) + ', ' : (s > 0 ? t.type + ', ' : '')) + (t.account || '') + (t.banca ? ', ' + t.banca : '') + (t.ric ? ', ricorrente' : '');
       h += '<div class="ns-riga' + (aperta ? ' aperta' : '') + '" data-tx="' + escapeHtml(String(t.id)) + '" data-tipo="' + escapeHtml(t.type) + '">'
         + '<button type="button" class="ns-btn ns-riga-su" aria-expanded="' + aperta + '" onclick="nsApriRiga(\'' + t.id + '\')">'
         + '<span class="ico ns-vetro' + (s > 0 ? ' pos' : '') + '">' + nsIconaTx(t) + '</span>'
@@ -3116,7 +3171,7 @@ function handleAddTx(){
   if(editingTxId){
     var idx = TX.findIndex(function(t){ return t.id === editingTxId; });
     if(idx !== -1){
-      TX[idx] = {id:editingTxId, date:date, type:type, category:cat, amount:amount, account:account, note:note};
+      TX[idx] = Object.assign({}, TX[idx], {id:editingTxId, date:date, type:type, category:cat, amount:amount, account:account, note:note});
     }
     cancelEditTx();
   } else {
@@ -3372,179 +3427,851 @@ function addRimborsoCredito(persona, safeIdVal){
 window.addRimborsoCredito = addRimborsoCredito;
 
 /* ============================================================
+   IMPORTA DALLA BANCA (25/12/2026): CSV o Excel di qualunque banca. Il file si legge qui sul dispositivo e non viene inviato.
+   Più banche finiscono nello stesso «Conto Corrente»: i movimenti già presenti si saltano, i giri tra le proprie banche si annullano.
+   ============================================================ */
+var IMP_COL = {
+  data:[/^data (dell'? ?)?operazione/, /^started date/, /^data( e ora)?$/, /^date( time)?$/, /^transaction date/, /^booking date|^data (di )?registrazione|^data movimento/, /^data cont/, /^data/, /date$/, /^completed/, /^value date/, /^valuta$/],
+  importo:[/^importo( \(?(eur|euro|€)\)?)?$/, /^importo/, /^amount/, /^ammontare|^controvalore|^betrag|^montant/, /importo|amount/],
+  uscite:[/^uscit|^addebit|^dare\b|^debit|^money out|^paid out|^prelievi/], entrate:[/^entrat|^accredit|^avere\b|^credit\b|^credit amount|^money in|^paid in|^versamenti/],
+  descr:[/^descrizione (completa|estesa)/, /^descri/, /^description/, /^causale/, /^dettagli/, /^operazione$/, /^partner name|^payee|^beneficiario|^controparte|^merchant|^esercente|^nome/, /^reference|^payment reference|^note/, /^tipo|^type|^transaction type/],
+  saldo:[/^saldo/, /^balance|running balance/], stato:[/^stato|^state$|^status/], costo:[/^fee$|^commission/], moneta:[/^currency|^divisa|^moneta|^valuta$|^cod.*valuta/], segno:[/^segno|^d\/?a$|^dare\/avere|^tipo|^type/]
+};
+function impNorm(x){ return String(x == null ? '' : x).replace(/\u00a0/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').replace(/^[\s"':*]+|[\s"':*.]+$/g, ''); }
+var IMP_MESI = { gen:1, jan:1, feb:2, mar:3, apr:4, mag:5, may:5, giu:6, jun:6, lug:7, jul:7, ago:8, aug:8, set:9, sep:9, ott:10, oct:10, nov:11, dic:12, dec:12 };
+function impIso(y, m, d){ y = +y; m = +m; d = +d; if(y < 100) y += 2000; if(y < 1990 || y > 2100 || m < 1 || m > 12 || d < 1 || d > new Date(y, m, 0).getDate()) return null; return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+function impData(x, mg){
+  if(x instanceof Date) return isNaN(x) ? null : impIso(x.getUTCFullYear(), x.getUTCMonth() + 1, x.getUTCDate());
+  var s = String(x == null ? '' : x).trim(), m;
+  if((m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?!\d)/.exec(s))) return impIso(m[1], m[2], m[3]);
+  if((m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4}|\d{2})(?!\d)/.exec(s))) return mg ? impIso(m[3], m[1], m[2]) : impIso(m[3], m[2], m[1]);
+  if((m = /^(\d{1,2})[ \-\/]([a-z]{3})[a-z]*\.?[ \-\/,]+(\d{4}|\d{2})(?!\d)/i.exec(s)) && IMP_MESI[m[2].toLowerCase()]) return impIso(m[3], IMP_MESI[m[2].toLowerCase()], m[1]);
+  if((m = /^([a-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})/i.exec(s)) && IMP_MESI[m[1].toLowerCase()]) return impIso(m[3], IMP_MESI[m[1].toLowerCase()], m[2]);
+  if((m = /^(20\d\d)(\d\d)(\d\d)$/.exec(s))) return impIso(m[1], m[2], m[3]);
+  return null;
+}
+/* dec = ',' o '.' : il separatore dei decimali di quella colonna */
+function impNumero(x, dec){
+  if(typeof x === 'number') return isFinite(x) ? x : null;
+  var s = String(x == null ? '' : x).replace(/[\s\u00a0'’]/g, '').replace(/€|eur(o)?/ig, '').replace(/[−–]/g, '-'); if(!s) return null;
+  var neg = /^\(.*\)$/.test(s) || /-$/.test(s) || /^-/.test(s); s = s.replace(/^[(+-]+|[)+-]+$/g, '');
+  if(!/^\d[\d.,]*$|^[.,]\d+$/.test(s)) return null;
+  s = dec === ',' ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+  var n = Number(s); return isFinite(n) ? (neg ? -n : n) : null;
+}
+function impDecimale(vv){
+  var v = 0, p = 0;
+  vv.forEach(function(x){
+    if(typeof x === 'number' || x == null) return; var s = String(x).replace(/[^\d.,]/g, ''), a = s.lastIndexOf(','), b = s.lastIndexOf('.');
+    if(a >= 0 && b >= 0){ if(a > b) v += 3; else p += 3; } else if(a >= 0){ if((s.match(/,/g) || []).length > 1) p += 3; else if(s.length - a - 1 !== 3) v += 2; } else if(b >= 0){ if((s.match(/\./g) || []).length > 1) v += 3; else if(s.length - b - 1 !== 3) p += 2; }
+  });
+  return p > v ? '.' : ',';
+}
+/* CSV: separatore scelto guardando quale divide le righe in modo più regolare */
+function impCsv(t){
+  t = t.replace(/^\ufeff/, '');
+  var m = /^sep=(.)\r?\n/i.exec(t), sep = m ? m[1] : null; if(m) t = t.slice(m[0].length);
+  function leggi(sp, max){
+    var rr = [], r = [], c = '', q = false;
+    for(var i = 0; i < t.length; i++){
+      var x = t[i];
+      if(q){ if(x === '"'){ if(t[i + 1] === '"'){ c += '"'; i++; } else q = false; } else c += x; }
+      else if(x === '"' && c.trim() === ''){ q = true; c = ''; }
+      else if(x === sp){ r.push(c); c = ''; }
+      else if(x === '\n' || x === '\r'){ if(x === '\r' && t[i + 1] === '\n') i++; r.push(c); c = ''; rr.push(r); r = []; if(max && rr.length >= max) return rr; }
+      else c += x;
+    }
+    if(c || r.length){ r.push(c); rr.push(r); }
+    return rr;
+  }
+  if(!sep){
+    var best = -1;
+    [';', ',', '\t', '|'].forEach(function(sp){
+      var n = {}; leggi(sp, 60).forEach(function(r){ if(r.length > 1) n[r.length] = (n[r.length] || 0) + 1; });
+      Object.keys(n).forEach(function(k){ var p = n[k] * Math.min(+k, 6); if(p > best){ best = p; sep = sp; } });
+    });
+  }
+  return leggi(sep || ';').map(function(r){ return r.map(function(c){ return c.trim(); }); }).filter(function(r){ return r.some(function(c){ return c; }); });
+}
+function impTestata(righe){
+  var best = null;
+  for(var i = 0; i < Math.min(righe.length, 60); i++){
+    var col = {}, usate = {}, nomi = righe[i].map(impNorm);
+    if(nomi.filter(Boolean).length < 2 || nomi.some(function(n){ return n.length > 60; })) continue;
+    ['data', 'uscite', 'entrate', 'importo', 'saldo', 'descr', 'stato', 'costo', 'moneta', 'segno'].forEach(function(k){
+      for(var p = 0; p < IMP_COL[k].length; p++) for(var c = 0; c < nomi.length; c++) if(nomi[c] && usate[c] === undefined && IMP_COL[k][p].test(nomi[c])){ if(k === 'data' && /^valuta$/.test(nomi[c])) continue; col[k] = c; usate[c] = k; return; }
+    });
+    var punti = (col.data !== undefined ? 3 : 0) + (col.importo !== undefined || (col.uscite !== undefined && col.entrate !== undefined) ? 3 : 0) + (col.descr !== undefined ? 1 : 0) + (col.saldo !== undefined ? .5 : 0);
+    if(punti >= 3 && (!best || punti > best.punti)) best = { riga:i, col:col, punti:punti, nomi:nomi };
+  }
+  return best;
+}
+function impQuota(vv, fn){ var p = vv.filter(function(x){ return x !== '' && x != null; }); return p.length ? p.filter(function(x){ return fn(x); }).length / p.length : 0; }
+/* colonne scelte: prima i nomi, poi il contenuto. Se resta un dubbio, «dubbi» dice cosa chiedere */
+function impCapisci(righe, modello){
+  var t = impTestata(righe), da = t ? t.riga + 1 : 0, col = t ? Object.assign({}, t.col) : {}, corpo = righe.slice(da), n = corpo.reduce(function(m, r){ return Math.max(m, r.length); }, 0);
+  var colonna = function(c){ return corpo.map(function(r){ return r[c]; }); }, dt = [], nm = [], lung = [];
+  for(var c = 0; c < n; c++){ var v = colonna(c); dt[c] = impQuota(v, function(x){ return impData(x) || impData(x, true); }); nm[c] = impQuota(v, function(x){ return !impData(x) && impNumero(x, impDecimale(v)) !== null; }); lung[c] = v.reduce(function(s, x){ return s + String(x == null ? '' : x).length; }, 0); }
+  if(modello) col = Object.assign({}, modello.col);
+  else {
+    if(col.data !== undefined && dt[col.data] < .5) delete col.data;
+    if(col.data === undefined) for(c = 0; c < n; c++) if(dt[c] > .7){ col.data = c; break; }
+    if(col.importo !== undefined && nm[col.importo] < .5) delete col.importo;
+    if(col.uscite === undefined || col.entrate === undefined){ if(col.importo !== undefined || !(col.uscite !== undefined || col.entrate !== undefined)){ delete col.uscite; delete col.entrate; } }
+    if(col.importo === undefined && col.uscite === undefined){
+      var cand = []; for(c = 0; c < n; c++) if(nm[c] > .8 && c !== col.data && c !== col.saldo) cand.push(c);
+      if(cand.length === 1) col.importo = cand[0]; else if(cand.length > 1){ var ns = cand.filter(function(x){ return colonna(x).some(function(y){ return (impNumero(y, impDecimale(colonna(x))) || 0) < 0; }); }); if(ns.length === 1) col.importo = ns[0]; }
+    }
+    if(col.descr === undefined || lung[col.descr] === 0){ var m = -1; for(c = 0; c < n; c++) if(c !== col.data && dt[c] < .3 && nm[c] < .3 && lung[c] > 0 && (m < 0 || lung[c] > lung[m])) m = c; if(m >= 0) col.descr = m; else delete col.descr; }
+    if(col.moneta !== undefined && impQuota(colonna(col.moneta), function(x){ return /^[A-Z]{3}$/i.test(String(x).trim()); }) < .8) delete col.moneta;
+  }
+  var dubbi = []; if(col.data === undefined) dubbi.push('data'); if(col.importo === undefined && (col.uscite === undefined || col.entrate === undefined)) dubbi.push('importo'); if(col.descr === undefined) dubbi.push('descr');
+  var tuttiPos = false;
+  if(col.importo !== undefined){ var vi = colonna(col.importo), di = impDecimale(vi), nn = vi.map(function(x){ return impNumero(x, di); }).filter(function(x){ return x; }); tuttiPos = nn.length > 0 && nn.every(function(x){ return x > 0; }); }
+  var segno = modello && modello.segno || '';
+  if(tuttiPos && !segno && col.segno !== undefined){ var vs = colonna(col.segno).map(impNorm).filter(Boolean); if(vs.some(function(x){ return IMP_MENO.test(x); }) || vs.some(function(x){ return IMP_PIU.test(x); })) segno = 'colonna'; }
+  if(tuttiPos && !segno) dubbi.push('segno');
+  return { da:da, col:col, dubbi:dubbi, segno:segno, nomi:t ? righe[t.riga].map(function(x){ return String(x == null ? '' : x); }) : [], n:n, firma:(t ? t.nomi.filter(Boolean).join('|') : 'senza nomi ' + n).slice(0, 300), punti:t ? t.punti : 0 };
+}
+var IMP_MENO = /^(d|dare|-|addebito|debit|uscita|out)\b|addebit|pagament|prelie/, IMP_PIU = /^(a|avere|\+|accredito|credit|entrata|in|c)\b|accredit|versament|stipend/;
+function impMovimenti(righe, k){
+  var corpo = righe.slice(k.da), c = k.col, val = function(r, i){ return i === undefined ? undefined : r[i]; }, dec = {}, out = [], salti = { valuta:0, stato:0, vuoti:0 };
+  ['importo','uscite','entrate','saldo','costo'].forEach(function(x){ if(c[x] !== undefined) dec[x] = impDecimale(corpo.map(function(r){ return r[c[x]]; })); });
+  var date = corpo.map(function(r){ return r[c.data]; }), mg = date.some(function(x){ var m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.]\d{2,4}/.exec(String(x)); return m && +m[2] > 12; }) && !date.some(function(x){ var m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.]\d{2,4}/.exec(String(x)); return m && +m[1] > 12; });
+  corpo.forEach(function(r){
+    var d = impData(val(r, c.data), mg), v = null; if(!d){ salti.vuoti++; return; }
+    if(c.importo !== undefined) v = impNumero(r[c.importo], dec.importo);
+    if((v === null || v === 0) && c.uscite !== undefined && c.entrate !== undefined){ var u = impNumero(r[c.uscite], dec.uscite), e = impNumero(r[c.entrate], dec.entrate); if(u || e) v = Math.abs(e || 0) - Math.abs(u || 0); }
+    if(v === null){ salti.vuoti++; return; }
+    if(k.segno === 'uscite') v = -Math.abs(v); else if(k.segno === 'colonna'){ var s = impNorm(r[c.segno]); v = IMP_MENO.test(s) && !IMP_PIU.test(s) ? -Math.abs(v) : Math.abs(v); }
+    var st = impNorm(val(r, c.stato)); if(/revert|declin|fail|annull|rifiut|stornat|pending|in attesa|non contabil|in corso/.test(st)){ salti.stato++; return; }
+    var mo = String(val(r, c.moneta) || 'EUR').trim().toUpperCase(); if(/^[A-Z]{3}$/.test(mo) && mo !== 'EUR'){ salti.valuta++; return; }
+    if(c.costo !== undefined) v -= Math.abs(impNumero(r[c.costo], dec.costo) || 0);
+    v = Math.round(v * 100) / 100; if(!v){ salti.vuoti++; return; }
+    var testo = String(val(r, c.descr) == null ? '' : r[c.descr]).replace(/\s+/g, ' ').trim();
+    if(testo.length < 4) testo = r.filter(function(x, i){ return typeof x === 'string' && i !== c.data && i !== c.importo && i !== c.moneta && impNumero(x, ',') === null && !impData(x); }).join(' ').replace(/\s+/g, ' ').trim() || testo;
+    out.push({ d:d, v:v, t:testo, s:c.saldo !== undefined ? impNumero(r[c.saldo], dec.saldo) : null });
+  });
+  /* impronta di ogni movimento: riconosce lo stesso movimento quando ricarichi un file che si sovrappone */
+  var visti = {}; out.forEach(function(x){ var b = x.d + '|' + x.v.toFixed(2) + '|' + impNorm(x.t).replace(/[^a-z0-9]/g, ''); visti[b] = (visti[b] || 0) + 1; x.rif = impHash(b + '|' + visti[b]); });
+  var saldo = null; if(out.length && c.saldo !== undefined){ var ord = out[0].d > out[out.length - 1].d ? out : out.slice().reverse(), y = ord.filter(function(x){ return x.s !== null; })[0]; if(y) saldo = { d:y.d, v:y.s }; }
+  return { mov:out, salti:salti, saldo:saldo };
+}
+function impHash(s){ var a = 2166136261, b = 5381; for(var i = 0; i < s.length; i++){ var x = s.charCodeAt(i); a = Math.imul(a ^ x, 16777619); b = (Math.imul(b, 33) + x) | 0; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }
+/* il negozio o la persona, senza date, orari e parole della banca: serve a raggruppare e a ricordare la categoria */
+var IMP_VUOTE = /^(pagamento|pagamenti|pagam|pag|pos|carta|carte|debito|credito|visa|mastercard|maestro|bancomat|pagobancomat|contactless|online|internet|e-?commerce|presso|operazione|op|del|dello|della|di|da|a|al|alle|ore|il|per|con|su|in|n|nr|num|numero|rif|cod|codice|id|ita|it|italia|eur|euro|importo|data|valuta|transazione|acquisto|addebito|accredito|diretto|sdd|sepa|core|rcur|mandato|bonifico|istantaneo|disposizione|favore|vostro|vs|ordine|ordinante|beneficiario|causale|card|payment|purchase|to|from|transfer|srl|spa|sas|snc|the|filiale|esercente|c\/o|cro|trn|iban|circuito|ricorrente|abi|cab|effettuato|mediante|vostra|nostro|and|ltd|inc|gmbh|sarl|eu|lu|ie)$/;
+function impNome(t){
+  var pp = impNorm(t).replace(/paypal ?\*/g, 'paypal ').replace(/[*_\/|,;:()\[\]"#]+/g, ' ').split(' ').filter(function(w){ return w && !/\d/.test(w) && w.replace(/[^a-z]/g, '').length > 1 && !IMP_VUOTE.test(w.replace(/\.+$/, '')); });
+  var r = pp.slice(0, 3).join(' ').replace(/\.+$/, ''); return r || impNorm(t).slice(0, 30) || 'senza descrizione';
+}
+var IMP_CATEGORIE = [
+  [/\b(conad|coop|esselunga|lidl|eurospin|carrefour|md s|md discount|penny|aldi|despar|eurospar|interspar|crai|pam |famila|sigma|supermercat|supermarket|ipermercat|alimentari|panificio|panetteria|macelleria|ortofrutta|frutt|salumeria|pescheria|gros|deco|iper|todis|simply|dok|sisa|tigros|naturasi)/, 'Spesa'],
+  [/\b(eni|agip|q8|ip matic|ip |tamoil|esso|shell|repsol|enilive|distributore|carburant|benzina|autostrad|telepass|parchegg|parking|trenitalia|italo|ferrovie|atac|atm milano|autobus|taxi|uber(?! ?eats)|flixbus|autolavaggio|gommista|officina|pagopa.*bollo auto)/, 'Benzina / Trasporti'],
+  [/\b(enel|a2a|hera|iren|edison|sorgenia|plenitude|acea|sorical|acquedotto|servizio elettrico|gas e luce|bolletta|tari|fastweb|tim |telecom|open fiber|iliad ?box|sky ?wifi)/, 'Bollette'],
+  [/\b(iliad|vodafone|wind|windtre|ho mobile|ho\.|very mobile|kena|postemobile|fastweb mobile|ricarica telefon|ricarica cell)/, 'Ricarica telefono'],
+  [/\b(netflix|spotify|disney|prime video|amazon prime|dazn|now tv|youtube|apple com|apple\.com|icloud|google one|google ?storage|openai|chatgpt|claude|anthropic|canva|adobe|microsoft|playstation|xbox|nintendo|audible|kindle unlimited|patreon|tradingview|abbonament)/, 'Abbonamenti'],
+  [/\b(amazon|amzn|ebay|temu|shein|zalando|aliexpress|vinted|subito|etsy|wish|paypal)/, 'Acquisti online'],
+  [/\b(palestra|fitness|gym|mcfit|virgin active|anytime|crossfit|decathlon|sport)/, 'Palestra'],
+  [/\b(barbier|parrucc|barber|hair)/, 'Barbiere'],
+  [/\b(farmaci|parafarma|dentist|medic|clinica|ospedal|asl|analisi|ottica|studio dent|ticket sanit)/, 'Salute'],
+  [/\b(ristorant|pizz|trattoria|osteria|bar |bar$|caff|pub|birreria|burger|mcdonald|kfc|old wild|roadhouse|sushi|gelater|pasticc|just ?eat|glovo|deliveroo|uber ?eats|cinema|teatro|discotec|ticketone|booking|airbnb|hotel|ryanair|easyjet|wizz|lido|stabilimento)/, 'Uscite / Svago'],
+  [/\b(affitto|condominio|mutuo|ikea|leroy|bricoman|obi |brico|maison|mondo convenienza)/, 'Casa'],
+  [/\b(zara|h&m|hm |ovs|pull|bershka|primark|kiabi|calzedonia|intimissimi|nike|adidas|foot|scarp|abbigliament|mediaworld|unieuro|euronics|expert|trony|gamestop|feltrinelli|mondadori|tiger|action|risparmio casa)/, 'Acquisti vari'],
+  [/\b(canone|imposta di bollo|commission|spese tenuta|competenze|interessi passivi|bollo)/, 'Spese banca']
+];
+/* proposta per un movimento: «spesa:Nome», «entrata:Nome», «debito:Nome», «prelievo», «versamento», «invest», «fondo», «giro», «salta» */
+function impProponi(m, regole, debiti){
+  var n = impNome(m.t), s = impNorm(m.t), r = regole[(m.v < 0 ? '-' : '+') + n]; if(r) return { p:r, certo:true };
+  if(m.v < 0){
+    if(/prelievo|prelevamento|cash withdrawal|atm withdrawal|\bprelev/.test(s) && !/commission|costo/.test(s)) return { p:'prelievo', certo:true };
+    if(/estratto conto carta|saldo carta|addebito carta di credito|carta di credito.*(estratto|saldo|addebito mens)/.test(s)){ var dc = (debiti || []).filter(function(d){ return /carta/i.test(d); })[0]; if(dc) return { p:'debito:' + dc, certo:false }; }
+    if(/giroconto|girofondi|trasferimento tra (i )?(tuoi|miei|propri) conti/.test(s)) return { p:'giro', certo:false };
+    if(/\b(binance|coinbase|kraken|bitpanda|crypto\.?com|bitget|bitunix|bybit|okx|young platform|foris|trade republic|scalable|degiro|etoro|directa|fineco invest|moneyfarm)/.test(s)) return { p:'invest', certo:false };
+    for(var i = 0; i < IMP_CATEGORIE.length; i++) if(IMP_CATEGORIE[i][0].test(s + ' ')) return { p:'spesa:' + IMP_CATEGORIE[i][1], certo:true };
+    return { p:'spesa:Altro', certo:false };
+  }
+  if(/stipend|emolument|salary|retribuz|cedolino|competenze mese/.test(s)) return { p:'entrata:Stipendio', certo:true };
+  if(/pensione|inps|assegno unico|naspi/.test(s)) return { p:'entrata:Entrate extra', certo:true };
+  if(/versamento contant|versamento self|cash deposit/.test(s)) return { p:'versamento', certo:true };
+  if(/giroconto|girofondi/.test(s)) return { p:'giro', certo:false };
+  if(/dividend|cedol/.test(s)) return { p:'entrata:Dividendi', certo:true };
+  if(/interess/.test(s)) return { p:'entrata:Interessi', certo:true };
+  if(/rimborso|storno|refund|cashback|reso /.test(s)) return { p:'entrata:Rimborsi', certo:true };
+  return { p:'entrata:Entrate extra', certo:false };
+}
+function impGiorni(a, b){ return Math.abs(Date.parse(a) - Date.parse(b)) / 86400e3; }
+/* effetto di una transazione sul conto corrente, con il segno */
+function impEffetto(t){
+  var a = Number(t.amount) || 0;
+  if(t.type === 'Trasferimento') return t.account === 'Conto Corrente' ? -a : t.category === 'Conto Corrente' ? a : 0;
+  if(t.account !== 'Conto Corrente') return 0;
+  return t.type === 'Entrata' || t.type === 'Rimborso Credito' ? a : -a;
+}
+/* confronto con ciò che c'è già: «già» (stesso movimento), «giro» (altra metà in un'altra banca), «nuovo» */
+function impConfronta(mov, tx, banca, saltati, ric){
+  var rif = {}, sal = {}, usate = {}; tx.forEach(function(t){ if(t.rif) rif[t.rif + '@' + t.banca] = t; }); (saltati || []).forEach(function(r){ sal[r] = 1; });
+  mov.forEach(function(m){ m.stato = 'nuovo'; m.con = null; if(rif[m.rif + '@' + banca]){ m.stato = 'già'; m.con = rif[m.rif + '@' + banca].id; m.esatto = true; usate[m.con] = 1; } else if(sal[m.rif + '@' + banca]){ m.stato = 'saltato'; } });
+  var coppie = [];
+  mov.forEach(function(m, i){
+    if(m.stato !== 'nuovo') return;
+    tx.forEach(function(t){
+      if(t.rif || usate[t.id]) return; var e = impEffetto(t), g = impGiorni(m.d, t.date); if(!e || (e < 0) !== (m.v < 0)) return;
+      if(Math.abs(e - m.v) < .005 && g <= 3) coppie.push([g, i, t.id]);
+      else if(t.ric && g <= 8 && Math.abs(e - m.v) <= Math.abs(e) * .25 + .005){ var r = (ric || []).filter(function(x){ return x.id === t.ric; })[0], nm = r ? impNome(r.nome) : '', im = impNome(m.t); if(r && nm.length > 2 && (im.indexOf(nm.split(' ')[0]) >= 0 || nm.indexOf(im.split(' ')[0]) >= 0)) coppie.push([10 + g, i, t.id]); }
+    });
+  });
+  coppie.sort(function(a, b){ return a[0] - b[0]; }).forEach(function(c){ var m = mov[c[1]]; if(m.stato !== 'nuovo' || usate[c[2]]) return; m.stato = 'già'; m.con = c[2]; usate[c[2]] = 1; });
+  /* giri tra le proprie banche: stessa cifra con segno opposto, in un'altra banca, entro 4 giorni e con una parola da trasferimento */
+  var gi = /bonific|girocont|girofond|trasferiment|transfer|top.?up|ricaric|payment from|money added|sepa|versamento/, g2 = [];
+  mov.forEach(function(m, i){ if(m.stato !== 'nuovo') return; tx.forEach(function(t){ if(!t.rif || t.banca === banca || usate[t.id]) return; var e = impEffetto(t), g = impGiorni(m.d, t.date); if(Math.abs(e + m.v) < .005 && g <= 4 && (gi.test(impNorm(m.t)) || gi.test(impNorm(t.orig || t.note)))) g2.push([g, i, t.id]); }); });
+  g2.sort(function(a, b){ return a[0] - b[0]; }).forEach(function(c){ var m = mov[c[1]]; if(m.stato !== 'nuovo' || usate[c[2]]) return; m.stato = 'giro'; m.con = c[2]; usate[c[2]] = 1; });
+  return mov;
+}
+/* ---- schermate dell'importazione ---- */
+var IMP = { fase:null, coda:[] };
+function impBanca(){ var b = CFG.banca && typeof CFG.banca === 'object' ? CFG.banca : {}; return { regole:b.regole || {}, modelli:b.modelli || {}, saltati:b.saltati || [], saldi:b.saldi || {}, ultimo:b.ultimo || null }; }
+function impRidisegna(){ var b = document.getElementById('imp-box'); if(b){ b.innerHTML = impHtml(); nsEtichette(b); } }
+function impLibreria(){
+  if(window.XLSX) return Promise.resolve();
+  return new Promise(function(ok, no){ var s = document.createElement('script'); s.src = 'lib/xlsx.full.min.js'; s.onload = ok; s.onerror = function(){ no(new Error('Per i file Excel serve la rete la prima volta. Riprova quando sei in linea.')); }; document.head.appendChild(s); });
+}
+async function impLeggi(file){
+  var buf = new Uint8Array(await file.arrayBuffer()), nome = file.name || '';
+  if(/\.pdf$/i.test(nome) || (buf[0] === 0x25 && buf[1] === 0x50 && buf[2] === 0x44)) throw new Error('Questo è un PDF. Nel sito o nell\'app della banca cerca «Esporta movimenti» e scegli Excel o CSV.');
+  if((buf[0] === 0x50 && buf[1] === 0x4B) || (buf[0] === 0xD0 && buf[1] === 0xCF) || /\.(xlsx?|ods)$/i.test(nome)){
+    await impLibreria();
+    var w = XLSX.read(buf, { type:'array', cellDates:true, UTC:true }), fogli = w.SheetNames.map(function(n){ return XLSX.utils.sheet_to_json(w.Sheets[n], { header:1, raw:true, defval:'', blankrows:false, UTC:true }); }).filter(function(f){ return f.length; });
+    return fogli.map(function(f){ return { p:impCapisci(f).punti * 10000 + f.length, f:f }; }).sort(function(a, b){ return b.p - a.p; }).map(function(x){ return x.f; })[0] || [];
+  }
+  var t; if(buf[0] === 0xFF && buf[1] === 0xFE) t = new TextDecoder('utf-16le').decode(buf); else try{ t = new TextDecoder('utf-8', { fatal:true }).decode(buf); }catch(e){ t = new TextDecoder('windows-1252').decode(buf); }
+  return impCsv(t);
+}
+var IMP_BANCHE = [['Intesa Sanpaolo',/intesa|bcitit/],['UniCredit',/unicredit|uncrit/],['Poste',/poste|bancoposta|postepay/],['BPER',/\bbper/],['Banco BPM',/banco ?bpm|bappit/],['Fineco',/fineco/],['ING',/\bing\b/],['Revolut',/revolut|account-statement/],['N26',/\bn26/],['Hype',/hype/],['Widiba',/widiba/],['Illimity',/illimity/],['Mediolanum',/mediolanum/],['Crédit Agricole',/credit agricole|cariparma/],['BNL',/\bbnl/],['Buddybank',/buddybank/],['Trade Republic',/trade republic/],['PayPal',/paypal/],['isybank',/isybank/],['BCC',/\bbcc/],['Monte dei Paschi',/paschi|\bmps/]];
+async function impFile(el){
+  IMP.coda = Array.prototype.slice.call(el.files || []); IMP.errore = ''; if(IMP.coda.length) await impProssimo();
+}
+async function impProssimo(){
+  var f = IMP.coda.shift(); if(!f){ IMP.fase = null; impRidisegna(); return; }
+  IMP.fase = 'leggo'; IMP.errore = ''; IMP.nome = f.name; impRidisegna();
+  try{
+    IMP.righe = await impLeggi(f); if(!IMP.righe.length) throw new Error('Il file è vuoto.');
+    var B = impBanca(), k = impCapisci(IMP.righe), mod = B.modelli[k.firma]; if(mod) k = impCapisci(IMP.righe, mod); IMP.k = k;
+    var testa = impNorm(IMP.nome + ' ' + IMP.righe.slice(0, 12).map(function(r){ return r.join(' '); }).join(' ')), nota = IMP_BANCHE.filter(function(x){ return x[1].test(testa); })[0], usate = Object.keys(B.saldi);
+    IMP.banca = mod && mod.banca || (nota && nota[0]) || 'Banca ' + (usate.length + 1);
+    if(k.dubbi.length){ IMP.fase = 'colonne'; impRidisegna(); } else impPrepara();
+  }catch(e){ console.error('importazione', e); IMP.fase = 'inizio'; IMP.errore = (e && e.message) || 'Non riesco a leggere questo file.'; impRidisegna(); }
+}
+/* da una transazione già scritta a mano imparo la categoria di quel negozio */
+function impDaTx(t){ return t.type === 'Entrata' ? 'entrata:' + t.category : /^Uscita/.test(t.type) ? 'spesa:' + t.category : t.type === 'Rimborso Debito' ? 'debito:' + t.category : t.type === 'Risparmio' ? 'fondo' : t.type === 'Investimento' ? 'invest' : t.type === 'Prestito Dato' ? 'prestito:' + t.category : t.type === 'Rimborso Credito' ? 'credito:' + t.category : t.type === 'Trasferimento' ? (t.account === 'Conto Corrente' ? 'prelievo' : 'versamento') : ''; }
+function impPrepara(){
+  var r = impMovimenti(IMP.righe, IMP.k), B = impBanca();
+  if(!r.mov.length){ IMP.fase = 'inizio'; IMP.errore = 'Non ho trovato movimenti in euro dentro questo file. Controlla di aver esportato i movimenti del conto.'; impRidisegna(); return; }
+  IMP.mov = r.mov; IMP.salti = r.salti; IMP.saldo = r.saldo; IMP.dal = r.mov.reduce(function(m, x){ return x.d < m ? x.d : m; }, r.mov[0].d); IMP.primo = IMP.dal;
+  impRicalcola(); IMP.fase = 'anteprima'; impRidisegna();
+}
+function impRicalcola(){
+  var B = impBanca(), debiti = CFG.debts.map(function(d){ return d.name; }), regole = Object.assign({}, B.regole), per = {}, vecchi = {}, id = {};
+  (IMP.gruppi || []).forEach(function(g){ if(g.mano) vecchi[g.k] = g.p; }); TX.forEach(function(t){ id[t.id] = t; });
+  IMP.vivi = impConfronta(IMP.mov.filter(function(m){ return m.d >= IMP.dal; }), TX, IMP.banca, B.saltati, CFG.ricorrenti);
+  IMP.imparate = {};
+  IMP.vivi.forEach(function(m){ if(m.stato === 'già' && !m.esatto && id[m.con]){ var p = impDaTx(id[m.con]), k = (m.v < 0 ? '-' : '+') + impNome(m.t); if(p && !/:Altro$/.test(p) && !regole[k]){ regole[k] = p; IMP.imparate[k] = p; } } });
+  IMP.vivi.forEach(function(m){
+    if(m.stato !== 'nuovo') return; var x = impProponi(m, regole, debiti), n = impNome(m.t), k = (m.v < 0 ? '-' : '+') + n, kk = k + '|' + x.p, g = per[kk];
+    if(!g) g = per[kk] = { k:kk, regola:k, nome:n, segno:m.v < 0 ? -1 : 1, p:x.p, certo:x.certo, mov:[], tot:0 }; g.mov.push(m); g.tot += m.v;
+  });
+  IMP.gruppi = Object.keys(per).map(function(k){ var g = per[k]; if(vecchi[k]){ g.p = vecchi[k]; g.mano = true; } return g; }).sort(function(a, b){ return (a.certo - b.certo) || Math.abs(b.tot) - Math.abs(a.tot); });
+}
+function impCategorie(segno){
+  var u = {}, base = segno < 0 ? ['Spesa','Casa','Bollette','Abbonamenti','Benzina / Trasporti','Uscite / Svago','Acquisti vari','Acquisti online','Palestra','Ricarica telefono','Barbiere','Salute','Regali','Spese banca','Altro'] : ['Stipendio','Entrate extra','Regali ricevuti','Rimborsi','Interessi','Dividendi'];
+  base.forEach(function(c){ u[c] = 1; });
+  TX.forEach(function(t){ if(t.category && (segno < 0 ? /^Uscita/.test(t.type) : t.type === 'Entrata')) u[t.category] = 1; });
+  (IMP.gruppi || []).forEach(function(g){ var m = /^(spesa|entrata):(.+)$/.exec(g.p); if(m && (m[1] === 'spesa') === (segno < 0)) u[m[2]] = 1; });
+  return Object.keys(u);
+}
+function impOpzioni(segno, p){
+  var o = function(v, t){ return '<option value="' + escapeHtml(v) + '"' + (v === p ? ' selected' : '') + '>' + escapeHtml(t) + '</option>'; }, pre = segno < 0 ? 'spesa:' : 'entrata:';
+  var h = '<optgroup label="' + (segno < 0 ? 'Spesa' : 'Entrata') + '">' + impCategorie(segno).map(function(c){ return o(pre + c, c); }).join('') + '<option value="nuova">Nuova categoria…</option></optgroup><optgroup label="Altro">';
+  if(segno < 0) h += o('prelievo', 'Prelievo di contanti') + CFG.debts.map(function(d){ return o('debito:' + d.name, 'Rata: ' + d.name); }).join('') + o('invest', 'Soldi messi negli investimenti') + o('fondo', 'Messi nel fondo emergenza') + (/^prestito:/.test(p) ? o(p, 'Prestito a ' + p.slice(9)) : '');
+  else h += o('versamento', 'Versamento di contanti') + getCreditPersons().map(function(x){ return o('credito:' + x, 'Mi restituisce: ' + x); }).join('');
+  return h + o('giro', 'Giro tra le mie banche: non contare') + o('salta', 'Non importare') + '</optgroup>';
+}
+function impMaiuscole(s){ return s.replace(/(^|[ '\-])([a-zà-ù])/g, function(x, a, b){ return a + b.toUpperCase(); }); }
+function impConta(){ var n = 0; (IMP.gruppi || []).forEach(function(g){ if(g.p !== 'salta' && g.p !== 'giro') n += g.mov.filter(function(m){ return !m.via; }).length; }); return n + (IMP.vivi || []).filter(function(m){ return m.stato !== 'nuovo' && m.forza; }).length; }
+function impRigaMov(m, i, forza){ return '<label class="imp-mov"><input type="checkbox" ' + ((forza ? m.forza : !m.via) ? 'checked ' : '') + 'onchange="impSpunta(' + i + ',this.checked,' + !!forza + ')"><span class="a">' + fmtDate(m.d) + '</span><span class="b">' + escapeHtml(m.t || 'Senza descrizione') + '</span><span class="c">' + fmtSegno(m.v) + '</span></label>'; }
+function impHtml(){
+  var x = function(t){ return '<div class="card-title"><span>' + t + '</span><button type="button" class="btn" onclick="impChiudi()">' + (IMP.fase === 'fatto' ? 'Chiudi' : 'Annulla') + '</button></div>'; };
+  if(!IMP.fase) return '<button type="button" class="btn imp-apri" onclick="impApri()">Importa dalla banca</button>';
+  var h = '<div class="card" id="imp-card">';
+  if(IMP.fase === 'leggo') return h + x('Leggo il file…') + '</div>';
+  if(IMP.fase === 'inizio'){
+    var ult = impBanca().ultimo;
+    return h + x('Importa dalla banca') + (IMP.errore ? '<div class="status-msg err" role="alert">' + escapeHtml(IMP.errore) + '</div>' : '')
+      + '<p class="ns-aiuto" style="margin:0 0 14px">Dal sito o dall\'app della tua banca scarica la lista dei movimenti in Excel o CSV, poi sceglila qui. Va bene qualunque banca, anche più file insieme: finisce tutto nel tuo conto corrente. Prima di salvare vedi l\'anteprima. Il file si legge qui sul tuo dispositivo e non viene inviato.</p>'
+      + '<label class="btn primary imp-scegli">Scegli il file<input type="file" multiple accept=".csv,.tsv,.txt,.xls,.xlsx,.ods,text/csv,text/plain,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onchange="impFile(this)"></label>'
+      + (ult ? '<p class="ns-aiuto" style="margin-top:14px">Ultima importazione: ' + fmtDate(ult.data) + ', ' + ult.n + ' movimenti da ' + escapeHtml(ult.banca) + '. <button type="button" class="ns-btn imp-link" data-conferma onclick="impAnnullaUltima()">Annullala</button></p>' : '') + '</div>';
+  }
+  if(IMP.fase === 'colonne'){
+    var k = IMP.k, corpo = IMP.righe.slice(k.da, k.da + 4), nomeCol = function(c){ return (k.nomi[c] || 'Colonna ' + (c + 1)) + ' (es. ' + String((corpo.filter(function(r){ return r[c] !== '' && r[c] != null; })[0] || [])[c] instanceof Date ? fmtDate(impData(corpo[0][c])) : (corpo.filter(function(r){ return r[c] !== '' && r[c] != null; })[0] || [])[c] || 'vuota').slice(0, 24) + ')'; };
+    var sel = function(id, et, val, vuoto){ var o = ''; for(var c = 0; c < k.n; c++) o += '<option value="' + c + '"' + (c === val ? ' selected' : '') + '>' + escapeHtml(nomeCol(c)) + '</option>'; return '<div><label>' + et + '</label><select id="' + id + '">' + (vuoto || val === undefined ? '<option value="">' + (vuoto || 'Scegli') + '</option>' : '') + o + '</select></div>'; };
+    var soloSegno = k.dubbi.length === 1 && k.dubbi[0] === 'segno';
+    return h + x(soloSegno ? 'Sono spese o entrate?' : 'Aiutami a leggere questo file') + '<p class="ns-aiuto" style="margin:0 0 12px">' + (soloSegno ? 'In questo file gli importi non hanno il segno meno.' : 'Non ho capito da solo tutte le colonne.') + ' Te lo chiedo solo questa volta: per i prossimi file della stessa banca me lo ricordo.</p><div class="form-grid">'
+      + (soloSegno ? '' : sel('imp-c-data', 'Colonna della data', k.col.data) + sel('imp-c-importo', 'Colonna dell\'importo', k.col.importo) + sel('imp-c-descr', 'Colonna della descrizione', k.col.descr))
+      + '<div><label>Gli importi sono</label><select id="imp-segno">' + (soloSegno ? '' : '<option value="">Con il segno più o meno</option>') + '<option value="uscite">Tutte spese (es. carta di credito)</option><option value="entrate">Tutte entrate</option></select></div>'
+      + '<div><button type="button" class="btn primary" style="width:100%" onclick="impColonne()">Continua</button></div></div></div>';
+  }
+  if(IMP.fase === 'anteprima'){
+    var ind = new Map(); IMP.mov.forEach(function(m, i){ ind.set(m, i); });
+    var gia = IMP.vivi.filter(function(m){ return m.stato === 'già'; }), giri = IMP.vivi.filter(function(m){ return m.stato === 'giro'; }), sal = IMP.vivi.filter(function(m){ return m.stato === 'saltato'; }), dub = IMP.gruppi.filter(function(g){ return !g.certo; }), ok = IMP.gruppi.filter(function(g){ return g.certo; });
+    var gruppo = function(g){
+      var n = IMP.gruppi.indexOf(g);
+      return '<div class="imp-gruppo"><div class="imp-su"><span class="testo"><span class="t1">' + escapeHtml(impMaiuscole(g.nome)) + '</span><span class="t2">' + (g.mov.length === 1 ? fmtDate(g.mov[0].d) : g.mov.length + ' movimenti') + '</span></span><span class="c">' + fmtSegno(cent(g.tot)) + '</span></div>'
+        + (g.nuova ? '<input type="text" aria-label="Nome della nuova categoria" placeholder="Nome della categoria" onchange="impNuovaCat(' + n + ',this.value)">' : '<select aria-label="Che cos\'è ' + escapeHtml(g.nome) + '" onchange="impScegliCat(' + n + ',this.value)">' + impOpzioni(g.segno, g.p) + '</select>')
+        + '<details class="inv-altro" style="margin:0"><summary>' + (g.mov.length === 1 ? 'Vedi il movimento' : 'Vedi i movimenti') + '</summary>' + g.mov.map(function(m){ return impRigaMov(m, ind.get(m)); }).join('') + '</details></div>';
+    };
+    h += x('Controlla e conferma') + '<div class="form-grid"><div><label>Banca (facoltativo)</label><input type="text" id="imp-banca" list="imp-banche" value="' + escapeHtml(IMP.banca) + '" onchange="impCambiaBanca(this.value)"><datalist id="imp-banche">' + Object.keys(impBanca().saldi).map(function(b){ return '<option value="' + escapeHtml(b) + '">'; }).join('') + '</datalist></div><div><label>Importa dal giorno</label><input type="date" value="' + IMP.dal + '" min="' + IMP.primo + '" onchange="impCambiaDal(this.value)"></div></div>'
+      + '<p class="imp-riassunto"><b>' + impConta() + '</b> da aggiungere' + (gia.length ? ', ' + gia.length + ' già presenti' : '') + (giri.length ? ', ' + giri.length + (giri.length === 1 ? ' giro' : ' giri') + ' tra le tue banche' : '') + (IMP.coda.length ? '. Dopo: altri ' + IMP.coda.length + ' file' : '') + '</p>';
+    if(dub.length) h += '<div class="ns-sez" style="margin:16px 0 4px">Che cosa sono? <span style="color:var(--ns-4)">' + dub.length + '</span></div><p class="ns-aiuto" style="margin:0 0 6px">La prossima volta li riconosco da solo.</p>' + dub.map(gruppo).join('');
+    if(ok.length) h += '<details class="inv-altro imp-blocco"' + (dub.length ? '' : ' open') + '><summary>Riconosciuti da solo: ' + ok.length + '</summary>' + ok.map(gruppo).join('') + '</details>';
+    if(gia.length) h += '<details class="inv-altro imp-blocco"><summary>Già presenti, non li aggiungo: ' + gia.length + '</summary><p class="ns-aiuto">Spunta quelli che invece vuoi aggiungere.</p>' + gia.map(function(m){ return impRigaMov(m, ind.get(m), true); }).join('') + '</details>';
+    if(giri.length) h += '<details class="inv-altro imp-blocco"><summary>Giri tra le tue banche, non contati: ' + giri.length + '</summary><p class="ns-aiuto">Soldi usciti da una tua banca ed entrati in un\'altra. Spunta quelli che invece sono vere entrate o spese.</p>' + giri.map(function(m){ return impRigaMov(m, ind.get(m), true); }).join('') + '</details>';
+    var s = IMP.salti, no = []; if(s.valuta) no.push(s.valuta + ' in altra valuta'); if(s.stato) no.push(s.stato + ' non completati o annullati'); if(sal.length) no.push(sal.length + ' che avevi già scelto di non contare'); if(no.length) h += '<p class="ns-aiuto">Lasciati fuori: ' + no.join(', ') + '.</p>';
+    return h + '<button type="button" class="btn primary" style="width:100%; min-height:50px; margin-top:16px" onclick="impConferma()">Conferma</button></div>';
+  }
+  var F = IMP.fatto;
+  return h + x('Fatto') + '<p style="margin:0 0 12px; font-size:16px">' + (F.n === 1 ? 'Aggiunto 1 movimento' : 'Aggiunti ' + F.n + ' movimenti') + ' da ' + escapeHtml(F.banca) + '.</p><p class="ns-aiuto" style="margin:0 0 12px">' + (F.saldi ? 'Secondo i file hai ' + fmt(F.saldi) + ' in banca. ' : '') + 'Secondo l\'app sul conto corrente ci sono ' + fmt(contoAttuale('corrente')) + '. Se non è giusto, scrivi quanto hai oggi sommando tutte le tue banche.</p><div class="form-grid"><div><label>Oggi in banca ho (€)</label><input type="number" step="0.01" inputmode="decimal" class="num-in" id="imp-oggi" value="' + (F.saldi || cent(contoAttuale('corrente'))) + '"></div><div><button type="button" class="btn primary" style="width:100%" onclick="impAllinea()">Allinea il conto</button></div></div>'
+    + '<p class="ns-aiuto" style="margin-top:14px"><button type="button" class="ns-btn imp-link" data-conferma onclick="impAnnullaUltima()">Annulla questa importazione</button></p></div>';
+}
+function impApri(){ IMP = { fase:'inizio', coda:[] }; impRidisegna(); }
+function impChiudi(){ IMP = { fase:null, coda:[] }; impRidisegna(); }
+function impColonne(){
+  var g = function(id){ var e = document.getElementById(id); return e && e.value !== '' ? +e.value : undefined; }, k = IMP.k;
+  if(document.getElementById('imp-c-data')){ var c = { data:g('imp-c-data'), importo:g('imp-c-importo'), descr:g('imp-c-descr') }; if(c.data === undefined || c.importo === undefined){ alert('Scegli almeno la colonna della data e quella dell\'importo.'); return; } ['moneta','stato','saldo','costo'].forEach(function(x){ if(k.col[x] !== undefined) c[x] = k.col[x]; }); k.col = c; }
+  k.segno = document.getElementById('imp-segno').value; IMP.modello = true; impPrepara();
+}
+function impCambiaBanca(v){ IMP.banca = v.trim() || 'Banca'; impRicalcola(); impRidisegna(); }
+function impCambiaDal(v){ if(v){ IMP.dal = v; impRicalcola(); impRidisegna(); } }
+function impScegliCat(n, v){ var g = IMP.gruppi[n]; if(v === 'nuova'){ g.nuova = true; impRidisegna(); return; } g.p = v; g.mano = true; impContatore(); }
+function impNuovaCat(n, v){ var g = IMP.gruppi[n]; v = v.trim(); g.nuova = false; if(v){ g.p = (g.segno < 0 ? 'spesa:' : 'entrata:') + v; g.mano = true; } impRidisegna(); }
+function impSpunta(i, on, forza){ var m = IMP.mov[i]; if(forza) m.forza = on; else m.via = !on; impContatore(); }
+function impContatore(){ var b = document.querySelector('#imp-card .imp-riassunto b'); if(b) b.textContent = impConta(); }
+function impTipoSpesa(c){ var f = 0, v = 0; TX.forEach(function(t){ if(t.category === c){ if(t.type === 'Uscita Fissa') f++; else if(t.type === 'Uscita Variabile') v++; } }); return f + v ? (f > v ? 'Uscita Fissa' : 'Uscita Variabile') : /^(Casa|Bollette|Abbonamenti|Palestra|Ricarica telefono|Spese banca)$/.test(c) ? 'Uscita Fissa' : 'Uscita Variabile'; }
+function impPulisci(t){ return String(t || '').replace(/\b[A-Z]{2}\d{2}[A-Z0-9]{10,}\b|\*{2,}\d*|\d{6,}/g, '').replace(/\s+/g, ' ').trim().slice(0, 90); }
+function impCreaTx(m, p){
+  var i = p.indexOf(':'), q = i < 0 ? p : p.slice(0, i), c = i < 0 ? '' : p.slice(i + 1), t = { id:uid(), date:m.d, amount:cent(Math.abs(m.v)), account:'Conto Corrente', note:impMaiuscole(impNome(m.t)).slice(0, 60), banca:IMP.banca, rif:m.rif, lotto:IMP.lotto };
+  if(/bonific|girocont|girofond|trasferiment|transfer|top.?up|ricaric|sepa/i.test(m.t)) t.orig = impPulisci(m.t);
+  if(q === 'spesa'){ t.type = impTipoSpesa(c); t.category = c; } else if(q === 'entrata'){ t.type = 'Entrata'; t.category = c; } else if(q === 'debito'){ t.type = 'Rimborso Debito'; t.category = c; }
+  else if(q === 'prestito'){ t.type = 'Prestito Dato'; t.category = c; } else if(q === 'credito'){ t.type = 'Rimborso Credito'; t.category = c; }
+  else if(q === 'invest'){ var u = TX.filter(function(x){ return x.type === 'Investimento'; }).pop(); t.type = 'Investimento'; t.category = u ? u.category : 'Investimenti'; } else if(q === 'fondo'){ t.type = 'Risparmio'; t.category = 'Fondo Emergenza'; }
+  else { t.type = 'Trasferimento'; t.account = q === 'prelievo' ? 'Conto Corrente' : 'Contanti'; t.category = q === 'prelievo' ? 'Contanti' : 'Conto Corrente'; t.note = q === 'prelievo' ? 'Prelievo' : 'Versamento'; }
+  return t;
+}
+/* i movimenti di prima che il conto fosse seguito dall'app raccontano il passato: non devono cambiare il patrimonio di oggi */
+function impPassato(t, segno){
+  if(t.date >= CFG.conti.corrente.dal) return; var a = (Number(t.amount) || 0) * segno;
+  if(t.type === 'Trasferimento') return;
+  CFG.saldoIniziale = cent((Number(CFG.saldoIniziale) || 0) + (t.type === 'Entrata' || t.type === 'Rimborso Credito' ? -a : a));
+  if(t.type === 'Risparmio') CFG.fondo = Object.assign({}, CFG.fondo, { iniziale:cent((Number(CFG.fondo.iniziale) || 0) - a) });
+  if(t.type === 'Rimborso Debito') CFG.debts = CFG.debts.map(function(d){ return d.name === t.category ? Object.assign({}, d, { iniziale:cent((Number(d.iniziale) || 0) + a) }) : d; });
+}
+function impConferma(){
+  var B = impBanca(), id = {}, nuovi = [], tolti = [], cambiati = [], sal = []; IMP.lotto = uid(); TX.forEach(function(t){ id[t.id] = t; });
+  IMP.gruppi.forEach(function(g){
+    if(g.mano) B.regole[g.regola] = g.p;
+    g.mov.forEach(function(m){ if(m.via || g.p === 'salta' || g.p === 'giro') sal.push(m.rif + '@' + IMP.banca); else nuovi.push(impCreaTx(m, g.p)); });
+  });
+  Object.assign(B.regole, IMP.imparate);
+  IMP.vivi.forEach(function(m){
+    var t = m.con && id[m.con];
+    if(m.stato !== 'nuovo' && m.forza) nuovi.push(impCreaTx(m, impProponi(m, B.regole, CFG.debts.map(function(d){ return d.name; })).p));
+    else if(m.stato === 'già' && !m.esatto && t){ cambiati.push(t); var n = Object.assign({}, t, { banca:IMP.banca, rif:m.rif }); if(t.ric && t.type !== 'Trasferimento'){ n.amount = cent(Math.abs(m.v)); n.date = m.d; } TX = TX.map(function(x){ return x.id === t.id ? n : x; }); }
+    else if(m.stato === 'giro' && t){ tolti.push(t); impPassato(t, -1); TX = TX.filter(function(x){ return x.id !== t.id; }); sal.push(m.rif + '@' + IMP.banca, t.rif + '@' + t.banca); }
+  });
+  nuovi.forEach(function(t){ impPassato(t, 1); TX.push(t); });
+  if(IMP.saldo && (!B.saldi[IMP.banca] || B.saldi[IMP.banca].d <= IMP.saldo.d)) B.saldi[IMP.banca] = IMP.saldo; else if(!B.saldi[IMP.banca]) B.saldi[IMP.banca] = { d:todayStr(), v:null };
+  B.modelli[IMP.k.firma] = { banca:IMP.banca, col:IMP.k.col, segno:IMP.k.segno };
+  B.saltati = B.saltati.concat(sal).slice(-4000); B.ultimo = { id:IMP.lotto, data:todayStr(), n:nuovi.length, banca:IMP.banca, tolti:tolti, cambiati:cambiati, sal:sal };
+  CFG.banca = B;
+  if(NS_TX.mese && nuovi.length) NS_TX.mese = nuovi.map(function(t){ return monthKey(t.date); }).sort().pop();
+  saveTx();
+  var bb = Object.keys(B.saldi), tutti = bb.every(function(b){ return B.saldi[b].v !== null; });
+  IMP.fatto = { n:nuovi.length, banca:IMP.banca, saldi:tutti ? cent(bb.reduce(function(s, b){ return s + B.saldi[b].v; }, 0)) : 0 };
+  if(IMP.coda.length){ impProssimo().then(renderAll); return; }
+  IMP.fase = 'fatto'; renderAll(); var c = document.getElementById('imp-card'); if(c) c.scrollIntoView({ block:'nearest' });
+}
+function impAllinea(){
+  var v = parseFloat(document.getElementById('imp-oggi').value); if(isNaN(v)){ alert('Scrivi quanto hai oggi in banca.'); return; }
+  var d = cent(v - contoAttuale('corrente'));
+  CFG.conti = Object.assign({}, CFG.conti, { corrente:Object.assign({}, CFG.conti.corrente, { iniziale:cent(CFG.conti.corrente.iniziale + d) }) }); CFG.saldoIniziale = cent((Number(CFG.saldoIniziale) || 0) + d);
+  IMP = { fase:null, coda:[] }; saveCfg(); renderAll();
+}
+function impAnnullaUltima(){
+  var B = impBanca(), u = B.ultimo; if(!u) return;
+  TX.filter(function(t){ return t.lotto === u.id; }).forEach(function(t){ impPassato(t, -1); }); TX = TX.filter(function(t){ return t.lotto !== u.id; });
+  (u.tolti || []).forEach(function(t){ if(!TX.some(function(x){ return x.id === t.id; })){ impPassato(t, 1); TX.push(t); } });
+  (u.cambiati || []).forEach(function(t){ TX = TX.map(function(x){ return x.id === t.id ? t : x; }); });
+  var s = {}; (u.sal || []).forEach(function(r){ s[r] = 1; }); B.saltati = B.saltati.filter(function(r){ return !s[r]; }); B.ultimo = null; CFG.banca = B;
+  IMP = { fase:null, coda:[] }; saveTx(); renderAll(); flagSaved('Importazione annullata');
+}
+Object.assign(window, { impApri:impApri, impChiudi:impChiudi, impFile:impFile, impColonne:impColonne, impCambiaBanca:impCambiaBanca, impCambiaDal:impCambiaDal, impScegliCat:impScegliCat, impNuovaCat:impNuovaCat, impSpunta:impSpunta, impConferma:impConferma, impAllinea:impAllinea, impAnnullaUltima:impAnnullaUltima });
+
+/* ============================================================
+   RICORRENTI (25/12/2026): abbonamenti, spese fisse, stipendio. Si registrano da soli il giorno giusto
+   ============================================================ */
+var RIC_OGNI = { settimana:['Ogni settimana', 52], mese:['Ogni mese', 12], due:['Ogni 2 mesi', 6], tre:['Ogni 3 mesi', 4], sei:['Ogni 6 mesi', 2], anno:['Ogni anno', 1] }, RIC_MESI = { mese:1, due:2, tre:3, sei:6, anno:12 };
+function ricPiu(d, ogni, giorno, volte){
+  var p = d.split('-').map(Number); volte = volte === undefined ? 1 : volte;
+  if(ogni === 'settimana'){ var x = new Date(Date.UTC(p[0], p[1] - 1, p[2] + 7 * volte)); return x.toISOString().slice(0, 10); }
+  var m = p[0] * 12 + p[1] - 1 + RIC_MESI[ogni] * volte, y = Math.floor(m / 12), mm = m % 12 + 1; return impIso(y, mm, Math.min(giorno || p[2], new Date(y, mm, 0).getDate()));
+}
+function ricFuturo(d, ogni, giorno){ var o = todayStr(), n = 0; while(d < o && n++ < 3000) d = ricPiu(d, ogni, giorno); return d; }
+function ricParole(a, b){ a = impNome(a); b = impNome(b); var x = a.split(' ')[0], y = b.split(' ')[0]; return x.length > 2 && y.length > 2 && ((' ' + b).indexOf(' ' + x) >= 0 || (' ' + a).indexOf(' ' + y) >= 0); }
+/* la transazione che c'è già (scritta a mano o presa dalla banca) è questa scadenza? */
+function ricCombacia(r, t, d){
+  if(t.ric || (t.account || 'Conto Corrente') !== r.account || t.type === 'Trasferimento') return false;
+  var entra = t.type === 'Entrata' || t.type === 'Rimborso Credito'; if(entra !== (r.tipo === 'entrata')) return false;
+  var g = impGiorni(t.date, d), a = Number(t.amount) || 0, nome = ricParole(r.nome, t.note || t.category), uguale = Math.abs(a - r.importo) < .005;
+  return (uguale && g <= 5 && (nome || t.category === r.category)) || (nome && g <= 8 && Math.abs(a - r.importo) <= r.importo * .25);
+}
+function ricRegistra(){
+  if(!puoSalvare || !Array.isArray(CFG.ricorrenti) || !CFG.ricorrenti.length) return;
+  var o = todayStr(), n = 0;
+  var nuove = CFG.ricorrenti.map(function(r){
+    if(!r.attivo || !(r.importo > 0) || !r.prossima || r.prossima > o) return r;
+    r = Object.assign({}, r); var giri = 0;
+    while(r.prossima <= o && giri++ < 400){
+      var d = r.prossima, id = 'id' + r.id + 'r' + d.replace(/-/g, '');
+      if(!TX.some(function(t){ return t.id === id; })){
+        var c = TX.filter(function(t){ return ricCombacia(r, t, d); }).sort(function(a, b){ return impGiorni(a.date, d) - impGiorni(b.date, d); })[0];
+        if(c) TX = TX.map(function(t){ return t.id === c.id ? Object.assign({}, t, { ric:r.id }) : t; });
+        else TX.push({ id:id, date:d, type:r.tipo === 'entrata' ? 'Entrata' : 'Uscita Fissa', category:r.category || (r.tipo === 'entrata' ? 'Entrate extra' : 'Abbonamenti'), amount:r.importo, account:r.account, note:r.nome, ric:r.id });
+      }
+      n++; r.prossima = ricPiu(d, r.ogni, r.giorno);
+    }
+    return r;
+  });
+  if(n){ CFG.ricorrenti = nuove; saveTx(); renderAll(); }
+}
+/* pagamenti che si ripetono a distanza regolare e con lo stesso importo */
+function ricTrova(){
+  var per = {}, gia = CFG.ricorrenti || [], no = CFG.ricNo || [], out = [], o = todayStr();
+  TX.forEach(function(t){ if(t.ric || t.type === 'Trasferimento' || t.type === 'Risparmio' || t.type === 'Investimento' || !(Number(t.amount) > 0)) return; var e = t.type === 'Entrata' ? 'entrata' : /^Uscita/.test(t.type) ? 'uscita' : null; if(!e) return; var n = t.note ? impNome(t.note) : impNorm(t.category); (per[e + ':' + n] = per[e + ':' + n] || []).push(t); });
+  Object.keys(per).forEach(function(k){
+    var l = per[k].sort(function(a, b){ return a.date.localeCompare(b.date); }); if(l.length < 2 || no.indexOf(k) >= 0) return; var u = l[l.length - 1];
+    var nome = u.note || u.category; if(gia.some(function(r){ return ricParole(r.nome, nome) || (r.category === u.category && Math.abs(r.importo - u.amount) < .005); })) return;
+    var gg = l.slice(1).map(function(t, i){ return impGiorni(t.date, l[i].date); }), ogni = [['settimana', 6, 8, 5], ['mese', 26, 35, 3], ['due', 55, 66, 3], ['tre', 84, 97, 3], ['sei', 172, 192, 2], ['anno', 350, 380, 2]].filter(function(x){ return l.length >= x[3] && gg.every(function(g){ return g >= x[1] && g <= x[2]; }); })[0]; if(!ogni) return;
+    var im = l.map(function(t){ return Number(t.amount); }).sort(function(a, b){ return a - b; }), med = im[im.length >> 1], tol = k.indexOf('entrata') === 0 ? .3 : .12; if(im.some(function(a){ return Math.abs(a - med) > med * tol; }) || impGiorni(u.date, o) > ogni[2] * 1.4) return;
+    var g = +u.date.slice(8); out.push({ k:k, nome:nome, tipo:k.split(':')[0], importo:cent(u.amount), ogni:ogni[0], giorno:g, prossima:ricFuturo(ricPiu(u.date, ogni[0], g), ogni[0], g), category:u.category, account:u.account === 'Contanti' ? 'Contanti' : 'Conto Corrente', volte:l.length });
+  });
+  return out.sort(function(a, b){ return b.importo * RIC_OGNI[b.ogni][1] - a.importo * RIC_OGNI[a.ogni][1]; }).slice(0, 6);
+}
+var RIC = { aperta:null, nuova:false, trovati:[] }, chartRic = null;
+function ricCampi(r, id){
+  var on = function(c){ return id ? ' onchange="ricCambia(\'' + id + '\',\'' + c + '\',this.value)"' : ' id="ric-n-' + c + '"'; }, op = function(l, v){ return l.map(function(x){ return '<option value="' + escapeHtml(x[0]) + '"' + (x[0] === v ? ' selected' : '') + '>' + escapeHtml(x[1]) + '</option>'; }).join(''); };
+  return '<div class="form-grid"><div><label>Nome</label><input type="text" value="' + escapeHtml(r.nome) + '" placeholder="es. Palestra"' + on('nome') + '></div><div><label>Importo (€)</label><input type="number" step="0.01" min="0" inputmode="decimal" class="num-in" value="' + (r.importo || '') + '"' + on('importo') + '></div>'
+    + '<div><label>Ogni quanto</label><select' + on('ogni') + '>' + op(Object.keys(RIC_OGNI).map(function(k){ return [k, RIC_OGNI[k][0]]; }), r.ogni) + '</select></div><div><label>Prossima volta</label><input type="date" value="' + r.prossima + '"' + on('prossima') + '></div>'
+    + '<div><label>Tipo</label><select' + on('tipo') + '>' + op([['uscita','Spesa'],['entrata','Entrata']], r.tipo) + '</select></div><div><label>Categoria</label><input type="text" list="ric-cat" value="' + escapeHtml(r.category) + '"' + on('category') + '></div>'
+    + '<div><label>Conto</label><select' + on('account') + '>' + op([['Conto Corrente','Conto corrente'],['Contanti','Contanti']], r.account) + '</select></div>';
+}
+function renderRicorrenti(){
+  var L = (CFG.ricorrenti || []).slice(), at = L.filter(function(r){ return r.attivo; }), anno = function(t){ return at.filter(function(r){ return r.tipo === t; }).reduce(function(s, r){ return s + r.importo * RIC_OGNI[r.ogni][1]; }, 0); }, u = anno('uscita'), e = anno('entrata'), an = RIC.anima; RIC.anima = false;
+  var h = '<div class="ns' + (an ? ' anima' : '') + '"><h2 class="ns-titolo entra">Ricorrenti <span>si segnano da soli</span></h2></div><div class="kpi-grid">' + kpiCard('Spese al mese', fmt(u / 12), 'neg') + kpiCard('Spese all\'anno', fmt(u), 'neg') + kpiCard('Entrate al mese', fmt(e / 12), 'pos') + kpiCard('Ti restano al mese', fmt((e - u) / 12), e - u >= 0 ? 'pos' : 'neg') + '</div>';
+  RIC.trovati = ricTrova();
+  if(RIC.trovati.length) h += '<div class="card"><div class="card-title">Si ripetono da soli?</div><p class="ns-aiuto" style="margin:0 0 8px">Ho visto questi movimenti tornare sempre uguali. Se li aggiungi, da ora si segnano da soli.</p>' + RIC.trovati.map(function(t, i){ return '<div class="ric-trovato"><span class="testo"><span class="t1">' + escapeHtml(t.nome) + '</span><span class="t2">' + fmt(t.importo) + ', ' + RIC_OGNI[t.ogni][0].toLowerCase() + ', visto ' + t.volte + ' volte</span></span><button type="button" class="btn" onclick="ricNo(' + i + ')">No</button><button type="button" class="btn primary" onclick="ricSi(' + i + ')">Aggiungi</button></div>'; }).join('') + '</div>';
+  h += RIC.nuova ? '<div class="card" id="ric-modulo"><div class="card-title"><span>Nuovo ricorrente</span><button type="button" class="btn" onclick="ricNuova(false)">Annulla</button></div>' + ricCampi({ nome:'', importo:'', ogni:'mese', prossima:todayStr(), tipo:'uscita', category:'Abbonamenti', account:'Conto Corrente' }) + '<div><button type="button" class="btn primary" style="width:100%" onclick="ricAggiungi()">Aggiungi</button></div></div></div>' : '<button type="button" class="btn primary inv-nuovo" onclick="ricNuova(true)">+ Aggiungi abbonamento o entrata fissa</button>';
+  h += '<datalist id="ric-cat">' + CAT_SUGGEST.concat('Abbonamenti').map(function(c){ return '<option value="' + c + '">'; }).join('') + '</datalist>';
+  [['uscita','Spese'],['entrata','Entrate']].forEach(function(T){
+    var l = L.filter(function(r){ return r.tipo === T[0]; }).sort(function(a, b){ return (b.attivo - a.attivo) || a.prossima.localeCompare(b.prossima); }); if(!l.length) return;
+    h += '<div class="card inv-gruppo"><div class="card-title"><span>' + T[1] + '</span></div>' + l.map(function(r){
+      var ap = RIC.aperta === r.id, g = Math.round((Date.parse(r.prossima) - Date.parse(todayStr())) / 86400e3);
+      return '<div class="ns-riga' + (ap ? ' aperta' : '') + '"' + (r.attivo ? '' : ' style="opacity:.55"') + '><button type="button" class="ns-btn ns-riga-su" aria-expanded="' + ap + '" onclick="ricApri(\'' + r.id + '\')"><span class="ico ns-vetro' + (r.tipo === 'entrata' ? ' pos' : '') + '">' + nsIconaTx({ type:r.tipo === 'entrata' ? 'Entrata' : 'Uscita Fissa', category:r.category, note:r.nome }) + '</span><span class="testo"><span class="t1">' + escapeHtml(r.nome) + '</span><span class="t2">' + (r.attivo ? (g === 0 ? 'Oggi' : g === 1 ? 'Domani' : 'Il ' + fmtDate(r.prossima)) : 'In pausa') + ', ' + RIC_OGNI[r.ogni][0].toLowerCase() + '</span></span><span class="inv-cifre"><span>' + fmt(r.importo) + '</span>' + (r.ogni !== 'mese' ? '<span class="t2">' + fmt(r.importo * RIC_OGNI[r.ogni][1] / 12) + ' al mese</span>' : '') + '</span></button>'
+        + (ap ? '<div class="inv-det">' + ricCampi(r, r.id) + '</div><div class="az" style="padding:12px 0 4px"><button type="button" class="btn" onclick="ricCambia(\'' + r.id + '\',\'attivo\',' + !r.attivo + ')"><span>' + (r.attivo ? 'Metti in pausa' : 'Riattiva') + '</span></button><button type="button" class="btn" onclick="ricElimina(\'' + r.id + '\')">Elimina</button></div></div>' : '') + '</div>';
+    }).join('') + '</div>';
+  });
+  if(!L.length) h += '<div class="card"><div class="empty">Aggiungi qui abbonamenti, affitto, assicurazione, stipendio: il giorno giusto l\'app li scrive da sola tra le transazioni. Se poi importi i movimenti della banca, non li conta due volte.</div></div>';
+  else h += '<div class="card"><div class="card-title">Spese fisse nei prossimi 12 mesi</div><div style="position:relative; height:240px"><canvas id="ft-chart-ric" role="img" aria-label="Grafico delle spese ricorrenti mese per mese"></canvas></div></div>';
+  document.getElementById('panel-ricorrenti').innerHTML = h;
+  if(chartRic){ chartRic.destroy(); chartRic = null; }
+  var cv = document.getElementById('ft-chart-ric'); if(!cv) return;
+  var m0 = monthKey(todayStr()) + '-01', mesi = [], val = {}; for(var i = 0; i < 12; i++) mesi.push(monthKey(ricPiu(m0, 'mese', 1, i)));
+  at.filter(function(r){ return r.tipo === 'uscita'; }).forEach(function(r){ var d = r.prossima, n = 0; while(monthKey(d) <= mesi[11] && n++ < 80){ val[monthKey(d)] = (val[monthKey(d)] || 0) + r.importo; d = ricPiu(d, r.ogni, r.giorno); } });
+  chartRic = safeChart(cv, { type:'bar', data:{ labels:mesi.map(function(m){ return monthLabel(m).slice(0, 3); }), datasets:[{ label:'Spese ricorrenti', data:mesi.map(function(m){ return cent(val[m] || 0); }), backgroundColor:COLORS.gold, borderRadius:8, maxBarThickness:26 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label:function(x){ return fmt(x.parsed.y); } } } }, scales:{ y:{ beginAtZero:true, ticks:{ maxTicksLimit:5, callback:fmtAsse } } } } });
+}
+function ricRidisegna(){ safeRender('ricorrenti', renderRicorrenti); }
+function ricNuova(on){ RIC.nuova = on; ricRidisegna(); if(on){ var f = document.getElementById('ric-n-nome'); if(f) f.focus({ preventScroll:true }); } }
+function ricApri(id){ RIC.aperta = RIC.aperta === id ? null : id; ricRidisegna(); }
+function ricMetti(r){ r.giorno = r.giorno || +r.prossima.slice(8); r.prossima = ricFuturo(r.prossima, r.ogni, r.giorno); CFG.ricorrenti = (CFG.ricorrenti || []).concat([Object.assign({ id:uid(), attivo:true }, r)]); saveCfg(); ricRegistra(); renderAll(); }
+function ricAggiungi(){
+  var v = function(c){ return document.getElementById('ric-n-' + c).value.trim(); }, i = parseFloat(v('importo')); if(!v('nome') || !(i > 0) || !v('prossima')){ alert('Scrivi il nome, l\'importo e la data della prossima volta.'); return; }
+  RIC.nuova = false; ricMetti({ nome:v('nome'), importo:cent(i), ogni:v('ogni'), prossima:v('prossima'), tipo:v('tipo'), category:v('category') || (v('tipo') === 'entrata' ? 'Entrate extra' : 'Abbonamenti'), account:v('account') });
+}
+function ricSi(i){ var t = Object.assign({}, RIC.trovati[i]); delete t.k; delete t.volte; ricMetti(t); }
+function ricNo(i){ CFG.ricNo = (CFG.ricNo || []).concat([RIC.trovati[i].k]); saveCfg(); ricRidisegna(); }
+function ricCambia(id, c, v){
+  CFG.ricorrenti = CFG.ricorrenti.map(function(r){
+    if(r.id !== id) return r; r = Object.assign({}, r);
+    if(c === 'importo'){ var n = parseFloat(v); if(n > 0) r.importo = cent(n); } else if(c === 'prossima'){ if(v){ r.giorno = +v.slice(8); r.prossima = ricFuturo(v, r.ogni, r.giorno); } } else if(c === 'attivo'){ r.attivo = v; if(v) r.prossima = ricFuturo(r.prossima, r.ogni, r.giorno); } else if(c !== 'nome' || v.trim()) r[c] = v.trim();
+    return r;
+  });
+  saveCfg(); ricRegistra(); renderAll();
+}
+function ricElimina(id){ CFG.ricorrenti = CFG.ricorrenti.filter(function(r){ return r.id !== id; }); RIC.aperta = null; saveCfg(); renderAll(); }
+Object.assign(window, { ricNuova:ricNuova, ricApri:ricApri, ricAggiungi:ricAggiungi, ricSi:ricSi, ricNo:ricNo, ricCambia:ricCambia, ricElimina:ricElimina });
+
+/* ============================================================
    INVESTIMENTI
    ============================================================ */
+/* ---------- prezzi automatici (25/12/2026): funzione Edge «prezzi» di Supabase, manda solo simboli ---------- */
+var TIPI_INV = {
+  crypto:{ n:'Crypto', col:'lilla' }, etf:{ n:'ETF', col:'salvia', cerca:['ETF','EQUITY','MUTUALFUND'] }, azione:{ n:'Azioni', col:'azzurro', cerca:['EQUITY','ETF'] },
+  oro:{ n:'Oro e materie prime', col:'pesca', cerca:['ETF','EQUITY','MUTUALFUND'] }, obbligazione:{ n:'BTP e obbligazioni', col:'grigio', cerca:['BOND','EQUITY','MUTUALFUND','ETF'], mol:.01 },
+  fondo:{ n:'Fondi', col:'corallo', cerca:['MUTUALFUND','ETF'] }, opzione:{ n:'Opzioni', col:'corallo', mol:100 }, deposito:{ n:'Conto deposito', col:'azzurro' }, altro:{ n:'Altro', col:'grigio' }
+};
+var EXCHANGE_INV = [['binance','Binance'],['bitget','Bitget'],['bingx','BingX'],['bitunix','Bitunix'],['bybit','Bybit'],['coinbase','Coinbase'],['cryptocom','Crypto.com'],['gate','Gate'],['kraken','Kraken'],['kucoin','KuCoin'],['mexc','MEXC'],['okx','OKX'],['altro','Altro o portafoglio personale']];
+var ALIAS_COIN = { BITCOIN:'BTC', ETHEREUM:'ETH', SOLANA:'SOL', KASPA:'KAS', RIPPLE:'XRP', CARDANO:'ADA', DOGECOIN:'DOGE', CHAINLINK:'LINK', AVALANCHE:'AVAX', POLKADOT:'DOT', COSMOS:'ATOM', TONCOIN:'TON', STACKS:'STX', RNDR:'RENDER', MATIC:'POL', POLYGON:'POL', LITECOIN:'LTC', STELLAR:'XLM', TRON:'TRX', NEAR:'NEAR', OPTIMISM:'OP', ARBITRUM:'ARB', APTOS:'APT' };
+var PREZZI = { crypto:{}, titoli:{}, cambi:{ EUR:1 }, eurPerUsdt:null, ora:0, stato:'' };
+var invTimer = null, invCarica = false, LISTE_EX = {};
+function nomeEx(k){ var e = EXCHANGE_INV.filter(function(x){ return x[0] === k; })[0]; return e ? (k === 'altro' ? 'Altro' : e[1]) : ''; }
+function prezziSalvati(){ return (CFG.prezzi && typeof CFG.prezzi === 'object') ? CFG.prezzi : {}; }
+function eurPerUsdt(){ return Number(PREZZI.eurPerUsdt || prezziSalvati().eurPerUsdt || (CFG.crypto && CFG.crypto.usdtEurRate)) || 1; }
+function cambioEur(v){ if(!v || v === 'EUR') return 1; if(v === 'USDT') return eurPerUsdt(); return Number(PREZZI.cambi[v] || (prezziSalvati().cambi || {})[v]) || 0; }
+/* cambio quando hai comprato: l'investito in euro resta fermo, si muove solo il valore di oggi */
+function cambioAcquisto(o, v){ return v === 'EUR' ? 1 : Number(o.cambio) || (v === 'USDT' ? Number(CFG.crypto.usdtEurRate) : 0) || cambioEur(v) || 1; }
+function prezzoCoin(c){
+  if(c.sym){ var k = (c.ex || 'altro') + ':' + c.sym, x = PREZZI.crypto[k] || (prezziSalvati().crypto || {})[k]; if(x && x.p > 0) return x.p; }
+  return Number(c.currentPrice) || 0;
+}
+function calcTitolo(t){
+  var x = t.sym ? (PREZZI.titoli[t.sym] || (prezziSalvati().titoli || {})[t.sym]) : null;
+  var mol = Number(t.mol) || (TIPI_INV[t.tipo] && TIPI_INV[t.tipo].mol) || 1, valuta = t.valuta || 'EUR', cam = cambioEur(valuta), qty = Number(t.qty) || 0, buy = Number(t.buyPrice) || 0;
+  var p = x && x.p > 0 ? x.p : (Number(t.currentPrice) || 0);
+  if(x && x.v && x.v !== valuta && cambioEur(x.v) && cam) p = p * cambioEur(x.v) / cam;
+  var inv = qty * buy * mol * cambioAcquisto(t, valuta), val = p > 0 ? qty * p * mol * cam : inv;
+  var div = (t.dividendi || []).reduce(function(s, d){ return s + (Number(d.importo) || 0); }, 0);
+  return { prezzo:p, auto:!!(x && x.p > 0), valuta:valuta, inv:inv, val:val, pl:val - inv + div, div:div, senzaCambio:!cam };
+}
+function calcCoin(c){
+  var r = eurPerUsdt(), ra = cambioAcquisto(c, 'USDT'), qty = Number(c.qty) || 0, buy = Number(c.buyPrice) || 0, p = prezzoCoin(c);
+  return { prezzo:p, auto:!!c.sym && !!((PREZZI.crypto[(c.ex || 'altro') + ':' + c.sym]) || (prezziSalvati().crypto || {})[(c.ex || 'altro') + ':' + c.sym]), valuta:'USDT', inv:qty * buy * ra, val:qty * p * r, pl:qty * p * r - qty * buy * ra, div:0, senzaAcquisto:!(buy > 0) };
+}
+function computeTitoli(){
+  var o = { inv:0, val:0, div:0, etf:0 };
+  (CFG.titoli || []).forEach(function(t){ var k = calcTitolo(t); o.inv += k.inv; o.val += k.val; o.div += k.div; if(t.tipo === 'etf') o.etf += k.val; });
+  return o;
+}
+async function chiamaPrezzi(corpo){
+  if(!sb || !utente) throw new Error('Accesso non fatto');
+  var r = await sb.functions.invoke('prezzi', { body:corpo });
+  if(r.error) throw r.error;
+  if(r.data && r.data.errore) throw new Error(r.data.errore);
+  return r.data;
+}
+function invServe(){ return (CFG.crypto && CFG.crypto.coins || []).some(function(c){ return c.sym; }) || (CFG.titoli || []).some(function(t){ return t.sym; }); }
+async function aggiornaPrezzi(forza){
+  if(invCarica || !utente || !CFG.crypto || !invServe() || (!forza && Date.now() - PREZZI.ora < 12000)) return;
+  invCarica = true; PREZZI.stato = 'carico'; invStato();
+  try{
+    var visti = {}, cr = [];
+    CFG.crypto.coins.forEach(function(c){ var ex = c.ex || 'altro', k = ex + ':' + c.sym; if(c.sym && !visti[k]){ visti[k] = 1; cr.push({ ex:ex, sym:c.sym }); } });
+    var ti = (CFG.titoli || []).map(function(t){ return t.sym; }).filter(function(s, i, a){ return s && a.indexOf(s) === i; });
+    var valute = (CFG.titoli || []).map(function(t){ return t.valuta; }).filter(function(v, i, a){ return v && v !== 'EUR' && v !== 'USDT' && a.indexOf(v) === i; }).map(function(v){ return 'EUR' + v + '=X'; });
+    var d = await chiamaPrezzi({ azione:'prezzi', crypto:cr, titoli:ti.concat(valute) });
+    Object.assign(PREZZI.crypto, d.crypto || {}); Object.assign(PREZZI.cambi, d.cambi || {});
+    Object.keys(d.titoli || {}).forEach(function(k){ var m = /^EUR([A-Z]{3})=X$/.exec(k); if(m) PREZZI.cambi[m[1]] = 1 / d.titoli[k].p; else PREZZI.titoli[k] = d.titoli[k]; });
+    if(d.eurPerUsdt > 0) PREZZI.eurPerUsdt = d.eurPerUsdt;
+    PREZZI.ora = Date.now(); PREZZI.stato = 'ok';
+    invFotografia();
+  }catch(e){ console.error('prezzi', e); PREZZI.stato = 'errore'; }
+  invCarica = false; invValori();
+}
+/* ultimi prezzi e valore del giorno nei dati dell'utente: al massimo una volta ogni 6 ore, in chiavi separate per non toccare gli investimenti */
+function invFotografia(){
+  if(!puoSalvare) return;
+  var s = prezziSalvati(), manca = Object.keys(PREZZI.crypto).some(function(k){ return !(s.crypto || {})[k]; }) || Object.keys(PREZZI.titoli).some(function(k){ return !(s.titoli || {})[k]; });
+  var oggi = todayStr(), st = Array.isArray(CFG.invStoria) ? CFG.invStoria.slice() : [], ultimo = st[st.length - 1];
+  if(s.ora && Date.now() - s.ora < 6 * 3600e3 && !manca && ultimo && ultimo.d === oggi) return;
+  CFG.prezzi = { crypto:JSON.parse(JSON.stringify(PREZZI.crypto)), titoli:JSON.parse(JSON.stringify(PREZZI.titoli)), cambi:Object.assign({}, PREZZI.cambi), eurPerUsdt:PREZZI.eurPerUsdt, ora:PREZZI.ora };
+  invPunto(); saveCfg();
+}
+function invStato(){
+  var el = document.getElementById('inv-stato'); if(!el) return;
+  var o = PREZZI.ora || prezziSalvati().ora, quando = o ? new Date(o) : null;
+  el.textContent = !invServe() ? '' : PREZZI.stato === 'carico' && !PREZZI.ora ? 'Aggiorno i prezzi…' : PREZZI.stato === 'errore' ? 'Prezzi non raggiungibili: vedi gli ultimi salvati' + (quando ? ' (' + quando.toLocaleString('it-IT', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) + ')' : '')
+    : quando ? 'Prezzi delle ' + quando.toLocaleTimeString('it-IT', { hour:'2-digit', minute:'2-digit', second:'2-digit' }) + (Date.now() - o > 86400e3 ? ' del ' + quando.toLocaleDateString('it-IT') : '') : '';
+}
+function invAttiva(){ var p = document.getElementById('panel-investimenti'); return !!p && p.classList.contains('active') && document.visibilityState === 'visible'; }
+function invGiro(){ clearInterval(invTimer); invTimer = setInterval(function(){ if(invAttiva()) aggiornaPrezzi(); }, 20000); }
+document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible' && Date.now() - PREZZI.ora > 300000) aggiornaPrezzi(); });
+
+/* prezzo leggibile: 4 cifre significative per le monete da pochi millesimi */
+function fmtPrezzo(n, v){
+  n = Number(n) || 0; var a = Math.abs(n), dec = a === 0 || a >= 100 ? 2 : a >= 1 ? 3 : Math.min(10, 3 - Math.floor(Math.log10(a)));
+  var s = numIt(n, dec); if(dec > 2) s = s.replace(/(,\d\d\d*?)0+$/, '$1');
+  return s + '\u00a0' + (v === 'EUR' || !v ? '€' : v);
+}
+function fmtQta(n){ n = Number(n) || 0; return new Intl.NumberFormat('it-IT', { maximumFractionDigits:8 }).format(n); }
+function fmtSegno(n){ return (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n)); }
+function pctSegno(x){ return (x > 0 ? '+' : x < 0 ? '−' : '') + fmtPct(Math.abs(x)); }
+
+var INV = { aperta:null, aggiungi:null, cerca:0, esiti:[] };
+function invPosizioni(){
+  return CFG.crypto.coins.map(function(c){ return { id:c.id, tipo:'crypto', o:c, k:calcCoin(c) }; }).concat((CFG.titoli || []).map(function(t){ return { id:t.id, tipo:t.tipo, o:t, k:calcTitolo(t) }; }));
+}
+function invRiga(x){
+  var o = x.o, k = x.k, ap = INV.aperta === x.id, T = TIPI_INV[x.tipo] || TIPI_INV.altro, id = "'" + x.id + "'";
+  var dove = x.tipo === 'crypto' ? (o.ex ? nomeEx(o.ex) : 'exchange da scegliere') : (o.borsa || (o.sym ? o.sym : 'prezzo a mano'));
+  var h = '<div class="ns-riga inv-riga' + (ap ? ' aperta' : '') + '" data-inv="' + x.id + '"><button type="button" class="ns-btn ns-riga-su" aria-expanded="' + ap + '" onclick="invApri(' + id + ')">'
+    + '<span class="ico ns-vetro inv-sigla" aria-hidden="true" style="--sig:' + NS_G[T.col][1] + '; --sigc:' + NS_G[T.col][2] + '">' + escapeHtml(String(o.sym || o.name || '?').split(/[.\-]/)[0].slice(0, 4)) + '</span>'
+    + '<span class="testo"><span class="t1">' + escapeHtml(o.name || o.sym || T.n) + '</span><span class="t2">' + (x.tipo === 'deposito' ? '' : fmtQta(o.qty) + (o.ex || o.borsa ? ' su ' : ', ')) + escapeHtml(dove) + '</span></span>'
+    + '<span class="inv-cifre"><span data-c="val"></span><span class="t2" data-c="pct"></span></span></button>';
+  if(!ap) return h + '</div>';
+  h += '<div class="inv-det"><div class="inv-griglia">'
+    + [['Investito','inv'],['Vale adesso','val2'],['Guadagno o perdita','pl'],['Serve per pareggiare','par'],['Prezzo di adesso','pz'],['Dividendi ricevuti','div']].filter(function(y){ return y[1] !== 'div' || x.tipo !== 'crypto'; }).map(function(y){ return '<div><span class="t2">' + y[0] + '</span><span data-c="' + y[1] + '"></span></div>'; }).join('') + '</div>';
+  h += '<div class="form-grid">';
+  if(x.tipo === 'crypto') h += '<div><label>Exchange</label><select onchange="invCambia(' + id + ',\'ex\',this.value)">' + (o.ex ? '' : '<option value="">Scegli</option>') + EXCHANGE_INV.map(function(e){ return '<option value="' + e[0] + '"' + (e[0] === o.ex ? ' selected' : '') + '>' + e[1] + '</option>'; }).join('') + '</select></div>'
+    + '<div><label>Sigla della moneta</label><input type="text" autocapitalize="characters" value="' + escapeHtml(o.sym || siglaCoin(o.name)) + '" onchange="invCambia(' + id + ',\'sym\',this.value)"></div>';
+  h += '<div><label>' + (x.tipo === 'opzione' ? 'Contratti' : x.tipo === 'obbligazione' ? 'Valore nominale' : 'Quantità') + '</label><input type="number" step="any" min="0" inputmode="decimal" class="num-in" value="' + (Number(o.qty) || 0) + '" onchange="invCambia(' + id + ',\'qty\',this.value)"></div>'
+    + '<div><label>Prezzo medio (' + escapeHtml(k.valuta === 'EUR' ? '€' : k.valuta) + ')</label><input type="number" step="any" min="0" inputmode="decimal" class="num-in" value="' + (Number(o.buyPrice) || 0) + '" onchange="invCambia(' + id + ',\'buyPrice\',this.value)"></div>';
+  if(k.valuta !== 'EUR') h += '<div><label>Cambio quando hai comprato (1 ' + escapeHtml(k.valuta) + ' in €)</label><input type="number" step="any" min="0" inputmode="decimal" class="num-in" value="' + Number(cambioAcquisto(o, k.valuta).toPrecision(5)) + '" onchange="invCambia(' + id + ',\'cambio\',this.value)"></div>';
+  if(!k.auto) h += '<div><label>Prezzo di adesso (' + escapeHtml(k.valuta === 'EUR' ? '€' : k.valuta) + ')</label><input type="number" step="any" min="0" inputmode="decimal" class="num-in" value="' + (Number(o.currentPrice) || 0) + '" onchange="invCambia(' + id + ',\'currentPrice\',this.value)"></div>';
+  h += '</div>';
+  if(x.tipo !== 'deposito') h += '<details class="inv-altro"><summary>Ho comprato ancora</summary><div class="form-grid"><div><label>Quantità comprata</label><input type="number" step="any" min="0" inputmode="decimal" class="num-in" id="inv-piu-q"></div><div><label>Prezzo pagato (' + escapeHtml(k.valuta === 'EUR' ? '€' : k.valuta) + ')</label><input type="number" step="any" min="0" inputmode="decimal" class="num-in" id="inv-piu-p"></div><div><button type="button" class="btn primary" style="width:100%" onclick="invAncora(' + id + ')">Aggiungi e ricalcola la media</button></div></div></details>';
+  if(x.tipo !== 'crypto' && x.tipo !== 'opzione'){
+    h += '<details class="inv-altro"><summary>' + (x.tipo === 'deposito' || x.tipo === 'obbligazione' ? 'Aggiungi interessi ricevuti' : 'Aggiungi un dividendo') + '</summary><div class="form-grid"><div><label>Importo netto (€)</label><input type="number" step="0.01" min="0" inputmode="decimal" class="num-in" id="inv-div-i"></div><div><label>Data</label><input type="date" id="inv-div-d" value="' + todayStr() + '"></div><div><label class="inv-spunta"><input type="checkbox" id="inv-div-tx" checked> Segna anche come entrata sul conto</label></div><div><button type="button" class="btn primary" style="width:100%" onclick="invDividendo(' + id + ')">Aggiungi</button></div></div>'
+      + (o.dividendi || []).slice().sort(function(a, b){ return b.d.localeCompare(a.d); }).slice(0, 8).map(function(d){ return '<div class="inv-div"><span>' + fmtDate(d.d) + '</span><span>' + fmt(d.importo) + '</span><button type="button" class="ns-btn del-row" onclick="invTogliDiv(' + id + ',\'' + d.id + '\')">Elimina</button></div>'; }).join('') + '</details>';
+  }
+  return h + '<div class="az" style="padding:6px 0 4px"><button type="button" class="btn" data-conferma onclick="invElimina(' + id + ')">Elimina</button></div></div></div>';
+}
+function siglaCoin(n){ var s = String(n || '').toUpperCase().replace(/[^A-Z0-9 ]/g, '').trim().split(' ')[0]; return ALIAS_COIN[s] || s; }
+
 function renderInvestimenti(){
-  var c = computeAll();
-  var rate = Number(CFG.crypto.usdtEurRate) || 1;
-  var html = '';
-
-  html += '<div class="kpi-grid">';
-  html += kpiCard('Investito totale (EUR)', fmt(c.cryptoInvestito));
-  html += kpiCard('Valore attuale (EUR)', fmt(c.cryptoValore));
-  html += kpiCard('P&amp;L crypto (EUR)', fmt(c.cryptoPL), c.cryptoPL>=0?'pos':'neg');
-  html += kpiCard('P&amp;L crypto (%)', fmtPct(c.cryptoPLPercent), c.cryptoPL>=0?'pos':'neg');
-  if(c.cryptoRecuperoPct !== null){
-    html += kpiCard('Serve per pareggiare', fmtPct(c.cryptoRecuperoPct), '');
-  }
-  html += '</div>';
-
-  html += '<div class="card"><div class="card-title">Note sulla strategia</div><textarea id="crypto-nota" rows="3" placeholder="Scrivi qui come vuoi gestire questi investimenti (per esempio quando vendere e chi rimborsare prima)." style="width:100%; resize:vertical; padding:12px 14px; line-height:1.5">' + escapeHtml(CFG.crypto.nota || '') + '</textarea></div>';
-
-  html += '<div class="card">';
-  html += '<div class="card-title">Di chi sono questi soldi</div>';
-  html += '<div class="form-grid" style="margin-bottom:12px;">';
-  html += '<div><label>Nome (prima quota)</label><input type="text" id="nome-socio" value="' + escapeHtml(nomeSocio()) + '"></div>';
-  html += '<div><label>Quota di ' + escapeHtml(nomeSocio()) + ' (\u20ac investiti)</label><input type="number" step="any" class="num-in" id="quota-socio" value="' + CFG.crypto.quotaSocioEUR + '"></div>';
-  html += '<div><label>Nome (seconda quota)</label><input type="text" id="nome-socio2" value="' + escapeHtml(nomeSocio2()) + '"></div>';
-  html += '<div><label>Quota di ' + escapeHtml(nomeSocio2()) + ' (\u20ac investiti)</label><input type="number" step="any" class="num-in" id="quota-socio2" value="' + CFG.crypto.quotaSocio2EUR + '"></div>';
-  html += '<div><span class="kpi-label">Quota mia (\u20ac investiti)</span><div class="kpi-val">' + fmt(c.quotaMiaInvestita) + '</div></div>';
-  html += '</div>';
-  html += '<table><thead><tr><th></th><th>% del totale</th><th>Investito (EUR)</th><th>Valore attuale (EUR)</th></tr></thead><tbody>';
-  html += '<tr><td style="font-weight:600;">Mia</td><td class="num">' + fmtPct(c.pctMia) + '</td><td class="num">' + fmt(c.quotaMiaInvestita) + '</td><td class="num" style="font-weight:600; color:var(--teal);">' + fmt(c.cryptoValoreMia) + '</td></tr>';
-  html += '<tr><td style="font-weight:600;">' + escapeHtml(nomeSocio()) + '</td><td class="num">' + fmtPct(c.pctSocio) + '</td><td class="num">' + fmt(CFG.crypto.quotaSocioEUR) + '</td><td class="num">' + fmt(c.cryptoValoreSocio) + '</td></tr>';
-  html += '<tr><td style="font-weight:600;">' + escapeHtml(nomeSocio2()) + '</td><td class="num">' + fmtPct(c.pctSocio2) + '</td><td class="num">' + fmt(CFG.crypto.quotaSocio2EUR) + '</td><td class="num">' + fmt(c.cryptoValoreSocio2) + '</td></tr>';
-  html += '</tbody></table>';
-  html += '<div style="font-size:11px; color:var(--ink-soft); margin-top:10px;">Il valore attuale si ripartisce nelle stesse proporzioni dell\'investito: se il portafoglio sale o scende, ogni quota si aggiorna da sola. Solo la quota mia entra nel calcolo del mio patrimonio netto: le quote delle altre persone non gravano né a favore né contro il mio patrimonio.</div>';
-  html += '</div>';
-
-  html += '<div class="card">';
-  html += '<div class="card-title">Cambio USDT \u2192 EUR</div>';
-  html += '<div class="form-grid">';
-  html += '<div><label>1 USDT = quanti EUR</label><input type="number" step="0.001" class="num-in" id="usdt-rate" value="' + rate + '"></div>';
-  html += '<div><span class="kpi-label">Investito totale (USDT)</span><div class="kpi-val">' + fmtUsdt(c.cryptoInvestitoUSDT) + '</div></div>';
-  html += '<div><span class="kpi-label">Valore attuale (USDT)</span><div class="kpi-val">' + fmtUsdt(c.cryptoValoreUSDT) + '</div></div>';
-  html += '</div>';
-  html += '<div style="font-size:11px; color:var(--ink-soft); margin-top:8px;">Le altcoin sono comprate spot in coppia con USDT (es. ETH/USDT), quindi prezzo di acquisto e prezzo attuale nella tabella sotto vanno inseriti in USDT. Qui sopra il tasso serve solo per convertire i totali in euro nelle card in alto.</div>';
-  html += '</div>';
-
-  html += '<div class="grid-2">';
-  html += '<div class="card"><div class="card-title">Allocazione portfolio (EUR)</div>';
-  html += '<div style="position:relative; height:240px;"><canvas id="ft-chart-alloc" role="img" aria-label="Grafico allocazione portfolio investimenti"></canvas></div>';
-  html += '</div>';
-  html += '<div class="card"><div class="card-title">Valore attuale per proprietario</div>';
-  html += '<div style="position:relative; height:240px;"><canvas id="ft-chart-owner" role="img" aria-label="Grafico ripartizione valore attuale tra i proprietari"></canvas></div>';
-  html += '</div>';
-  html += '</div>';
-
-  html += '<div class="card">';
-  html += '<div class="card-title">Portfolio altcoin (prezzi in USDT)<button class="btn" onclick="addCoin()">+ Aggiungi coin</button></div>';
-  html += '<table><thead><tr><th class="coin-col">Coin</th><th>Quantita</th><th>Prezzo acquisto (USDT)</th><th>Investito (USDT)</th><th>Prezzo attuale (USDT)</th><th>Valore attuale (USDT)</th><th>P&amp;L (USDT)</th><th>P&amp;L %</th><th>Serve per pareggiare</th><th></th></tr></thead><tbody>';
-  CFG.crypto.coins.forEach(function(coin){
-    var qty = Number(coin.qty)||0;
-    var buyPrice = Number(coin.buyPrice)||0;
-    var invested = qty*buyPrice;
-    var value = qty*(Number(coin.currentPrice)||0);
-    var pl = value - invested;
-    var plPct = buyPrice > 0 ? (pl/invested) : null;
-    var recuperoPct = (buyPrice > 0 && pl < 0 && value > 0) ? (invested/value) - 1 : null;
-    html += '<tr>';
-    var larghezzaNome = Math.max(4, String(coin.name||'').length) + 3;
-    html += '<td class="coin-col"><input type="text" class="coin-name" value="' + escapeHtml(coin.name) + '" style="height:30px; width:' + larghezzaNome + 'ch;" title="' + escapeHtml(coin.name) + '" onchange="updateCoin(\'' + coin.id + '\',\'name\',this.value)"></td>';
-    html += '<td><input type="number" step="any" class="num-in" value="' + coin.qty + '" style="height:30px; width:90px;" onchange="updateCoin(\'' + coin.id + '\',\'qty\',this.value)"></td>';
-    html += '<td><input type="number" step="any" class="num-in" value="' + coin.buyPrice + '" style="height:30px; width:100px;" onchange="updateCoin(\'' + coin.id + '\',\'buyPrice\',this.value)"></td>';
-    html += '<td class="num">' + invested.toFixed(2) + '</td>';
-    html += '<td><input type="number" step="any" class="num-in" value="' + coin.currentPrice + '" style="height:30px; width:100px;" onchange="updateCoin(\'' + coin.id + '\',\'currentPrice\',this.value)"></td>';
-    html += '<td class="num">' + value.toFixed(2) + '</td>';
-    html += '<td class="num" style="color:' + (pl>=0?'var(--teal)':'var(--red)') + ';">' + pl.toFixed(2) + '</td>';
-    html += '<td class="num" style="color:' + (plPct===null?'var(--ink-faint)':(plPct>=0?'var(--teal)':'var(--red)')) + ';">' + (plPct===null ? 'N/D' : fmtPct(plPct)) + '</td>';
-    html += '<td class="num" style="color:var(--gold);">' + (recuperoPct===null ? '\u2014' : '+' + fmtPct(recuperoPct)) + '</td>';
-    html += '<td><span class="del-row" onclick="deleteCoin(\'' + coin.id + '\')">Elimina</span></td>';
-    html += '</tr>';
-  });
-  html += '</tbody></table>';
-  html += '<div style="font-size:11px; color:var(--ink-soft); margin-top:8px;">N/D = manca il prezzo di acquisto. "Serve per pareggiare" mostra la percentuale di risalita necessaria per tornare al prezzo di acquisto, visibile solo per le coin attualmente in perdita.</div>';
-  html += '</div>';
-
-  html += '<div class="card"><div class="card-title">BingX - trading</div>';
-  html += '<div class="form-grid">';
-  html += '<div><label>Deposito iniziale (\u20ac)</label><input type="number" step="0.01" class="num-in" id="bingx-iniziale" value="' + CFG.crypto.bingxIniziale + '"></div>';
-  html += '<div><label>Saldo attuale (\u20ac)</label><input type="number" step="0.01" class="num-in" id="bingx-attuale" value="' + CFG.crypto.bingxAttuale + '"></div>';
-  html += '<div><span class="kpi-label">P&amp;L</span><div class="kpi-val ' + (c.bingxPL>=0?'pos':'neg') + '">' + fmt(c.bingxPL) + '</div></div>';
-  html += '</div><div style="font-size:11px; color:var(--ink-soft); margin-top:8px;">Il saldo BingX e interamente tuo, non entra nella ripartizione delle quote.</div></div>';
-
-  document.getElementById('panel-investimenti').innerHTML = html;
-
-  document.getElementById('crypto-nota').addEventListener('change', function(){
-    CFG.crypto.nota = this.value; saveCfg();
-  });
-  document.getElementById('quota-socio').addEventListener('change', function(){
-    CFG.crypto.quotaSocioEUR = parseFloat(this.value) || 0; saveCfg(); renderAll();
-  });
-  document.getElementById('quota-socio2').addEventListener('change', function(){
-    CFG.crypto.quotaSocio2EUR = parseFloat(this.value) || 0; saveCfg(); renderAll();
-  });
-  document.getElementById('nome-socio').addEventListener('change', function(){
-    CFG.crypto.nomeSocio = this.value.trim() || 'Socio 1'; saveCfg(); renderAll();
-  });
-  document.getElementById('nome-socio2').addEventListener('change', function(){
-    CFG.crypto.nomeSocio2 = this.value.trim() || 'Socio 2'; saveCfg(); renderAll();
-  });
-  document.getElementById('usdt-rate').addEventListener('change', function(){
-    CFG.crypto.usdtEurRate = parseFloat(this.value) || 1; saveCfg(); renderAll();
-  });
-  document.getElementById('bingx-iniziale').addEventListener('change', function(){
-    CFG.crypto.bingxIniziale = parseFloat(this.value) || 0; saveCfg(); renderAll();
-  });
-  document.getElementById('bingx-attuale').addEventListener('change', function(){
-    CFG.crypto.bingxAttuale = parseFloat(this.value) || 0; saveCfg(); renderAll();
-  });
-
-  var allocLabels = [];
-  var allocData = [];
-  var allocColors = [COLORS.purple, COLORS.teal, COLORS.gold, COLORS.blue, COLORS.red, '#8CC7B5', '#D9A6E0', '#E0C56A'];
-  CFG.crypto.coins.forEach(function(coin){
-    var valueUSDT = (Number(coin.qty)||0)*(Number(coin.currentPrice)||0);
-    var valueEUR = valueUSDT * rate;
-    if(valueEUR > 0){ allocLabels.push(coin.name); allocData.push(cent(valueEUR)); }
-  });
-  if(CFG.crypto.bingxAttuale > 0){ allocLabels.push('BingX'); allocData.push(cent(CFG.crypto.bingxAttuale)); }
-
-  var ctxAlloc = document.getElementById('ft-chart-alloc');
-  if(chartAlloc){ chartAlloc.destroy(); }
-  if(allocData.length === 0){
-    ctxAlloc.getContext('2d').clearRect(0,0,ctxAlloc.width,ctxAlloc.height);
-  } else {
-    chartAlloc = safeChart(ctxAlloc, {
-      type: 'doughnut',
-      data: { labels: allocLabels, datasets:[{ data:allocData, backgroundColor: allocColors.slice(0, allocData.length), borderWidth:0, spacing:2, cutout:'72%' }] },
-      options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'right', labels:{ boxWidth:10, font:{size:11} } } } }
+  var c = computeAll(), pos = invPosizioni(), anima = INV.anima; INV.anima = false;
+  var h = '<div class="ns' + (anima ? ' anima' : '') + ' inv"><h2 class="ns-titolo entra">Investimenti <span>di adesso</span></h2>'
+    + '<div class="inv-su"><span class="ns-aiuto" id="inv-stato" role="status" style="margin:0"></span>' + (invServe() ? '<button type="button" class="ns-btn ns-chip ns-vetro" onclick="aggiornaPrezzi(true)">Aggiorna</button>' : '') + '</div></div>';
+  h += '<div class="kpi-grid" id="inv-kpi"></div>';
+  var senza = CFG.crypto.coins.filter(function(x){ return !x.sym && (Number(x.qty) || 0) > 0; });
+  if(senza.length) h += '<div class="card" id="inv-collega"><div class="card-title">Prezzi automatici per le tue crypto</div><p class="ns-aiuto" style="margin:0 0 10px">' + (senza.length === 1 ? 'Una moneta ha' : senza.length + ' monete hanno') + ' ancora il prezzo scritto a mano. Dimmi dove le tieni e si aggiornano da sole. Se una sta altrove, la cambi dopo toccandola.</p><div class="form-grid"><div><label>Dove sono</label><select id="inv-collega-ex">' + EXCHANGE_INV.map(function(e){ return '<option value="' + e[0] + '">' + e[1] + '</option>'; }).join('') + '</select></div><div><button type="button" class="btn primary" style="width:100%" onclick="invCollega()">Collega i prezzi</button></div></div><p class="ns-aiuto" id="inv-collega-esito" role="status"></p></div>';
+  h += INV.aggiungi ? invModulo() : '<button type="button" class="btn primary inv-nuovo" onclick="invNuovo()">+ Aggiungi investimento</button>';
+  if(pos.length){
+    var gruppi = {}; pos.forEach(function(x){ (gruppi[x.tipo] = gruppi[x.tipo] || []).push(x); });
+    Object.keys(TIPI_INV).forEach(function(t){
+      if(!gruppi[t]) return;
+      gruppi[t].sort(function(a, b){ return b.k.val - a.k.val; });
+      h += '<div class="card inv-gruppo"><div class="card-title"><span>' + TIPI_INV[t].n + '</span><span class="num" data-gruppo="' + t + '"></span></div>' + gruppi[t].map(invRiga).join('') + '</div>';
     });
-  }
-
-  var ownerLabels = ['Mia', nomeSocio(), nomeSocio2()];
-  var ownerData = [cent(c.cryptoValoreMia), cent(c.cryptoValoreSocio), cent(c.cryptoValoreSocio2)];
-  var ownerColors = [COLORS.teal, COLORS.gold, COLORS.purple];
-  var ctxOwner = document.getElementById('ft-chart-owner');
-  if(chartOwner){ chartOwner.destroy(); }
-  if(ownerData.every(function(v){ return v===0; })){
-    ctxOwner.getContext('2d').clearRect(0,0,ctxOwner.width,ctxOwner.height);
-  } else {
-    chartOwner = safeChart(ctxOwner, {
-      type: 'doughnut',
-      data: { labels: ownerLabels, datasets:[{ data:ownerData, backgroundColor: ownerColors, borderWidth:0, spacing:2, cutout:'72%' }] },
-      options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'right', labels:{ boxWidth:10, font:{size:11} } } } }
+  } else h += '<div class="card"><div class="empty">Nessun investimento. Aggiungi il primo: ti chiedo solo cosa hai, quanto ne hai e a che prezzo l\'hai comprato.</div></div>';
+  h += '<div class="grid-2"><div class="card"><div class="card-title">Come sono divisi</div><div style="position:relative; height:240px;"><canvas id="ft-chart-alloc" role="img" aria-label="Grafico di come sono divisi gli investimenti"></canvas></div></div>'
+    + '<div class="card"><div class="card-title">Valore nel tempo</div>' + ((CFG.invStoria || []).length > 1 ? '<div style="position:relative; height:240px;"><canvas id="ft-chart-invstoria" role="img" aria-label="Grafico del valore degli investimenti nel tempo"></canvas></div>' : '<div class="empty">L\'app salva il valore ogni giorno che la apri: da domani qui vedi la linea.</div>') + '</div></div>';
+  h += '<div class="card"><div class="card-title">Note sulla strategia</div><textarea id="crypto-nota" rows="3" placeholder="Scrivi qui come vuoi gestire questi investimenti (per esempio quando vendere)." style="width:100%; resize:vertical; padding:12px 14px; line-height:1.5">' + escapeHtml(CFG.crypto.nota || '') + '</textarea></div>';
+  var quote = (Number(CFG.crypto.quotaSocioEUR) || 0) + (Number(CFG.crypto.quotaSocio2EUR) || 0) > 0, trading = (Number(CFG.crypto.bingxIniziale) || 0) + (Number(CFG.crypto.bingxAttuale) || 0) > 0;
+  h += '<details class="card inv-piega"' + (quote ? ' open' : '') + '><summary class="card-title">Crypto comprate insieme ad altri</summary><div class="form-grid" style="margin-bottom:12px;">'
+    + '<div><label>Nome (prima quota)</label><input type="text" id="nome-socio" value="' + escapeHtml(nomeSocio()) + '"></div><div><label>Quota di ' + escapeHtml(nomeSocio()) + ' (€ investiti)</label><input type="number" step="any" class="num-in" id="quota-socio" value="' + CFG.crypto.quotaSocioEUR + '"></div>'
+    + '<div><label>Nome (seconda quota)</label><input type="text" id="nome-socio2" value="' + escapeHtml(nomeSocio2()) + '"></div><div><label>Quota di ' + escapeHtml(nomeSocio2()) + ' (€ investiti)</label><input type="number" step="any" class="num-in" id="quota-socio2" value="' + CFG.crypto.quotaSocio2EUR + '"></div></div>'
+    + '<table><thead><tr><th>Di chi</th><th>% del totale</th><th>Investito (EUR)</th><th>Valore attuale (EUR)</th></tr></thead><tbody id="inv-quote"></tbody></table>'
+    + '<div style="position:relative; height:220px; margin-top:14px"><canvas id="ft-chart-owner" role="img" aria-label="Grafico del valore attuale diviso tra i proprietari"></canvas></div>'
+    + '<p class="ns-aiuto">Il valore si divide nelle stesse proporzioni dell\'investito. Nel tuo patrimonio entra solo la tua quota.</p></details>';
+  h += '<details class="card inv-piega"' + (trading ? ' open' : '') + '><summary class="card-title">Conto di trading</summary><div class="form-grid"><div><label>Deposito iniziale (€)</label><input type="number" step="0.01" class="num-in" id="bingx-iniziale" value="' + CFG.crypto.bingxIniziale + '"></div><div><label>Saldo attuale (€)</label><input type="number" step="0.01" class="num-in" id="bingx-attuale" value="' + CFG.crypto.bingxAttuale + '"></div>'
+    + '<div><span class="kpi-label">Guadagno o perdita</span><div class="kpi-val ' + (c.bingxPL >= 0 ? 'pos' : 'neg') + '">' + fmt(c.bingxPL) + '</div></div></div><p class="ns-aiuto">Questo saldo è tutto tuo: non entra nelle quote e si aggiorna a mano.</p></details>';
+  h += '<details class="card inv-piega"><summary class="card-title">Cambio e totali in USDT</summary><div class="form-grid"><div><span class="kpi-label">1 USDT adesso</span><div class="kpi-val" id="inv-cambio"></div></div><div><span class="kpi-label">Crypto, investito</span><div class="kpi-val" id="inv-usdt-i"></div></div><div><span class="kpi-label">Crypto, valore</span><div class="kpi-val" id="inv-usdt-v"></div></div>'
+    + '<div><label>Cambio quando hai comprato (vale per le monete senza un cambio loro)</label><input type="number" step="0.001" class="num-in" id="usdt-rate" value="' + (Number(CFG.crypto.usdtEurRate) || 1) + '"></div></div></details>';
+  document.getElementById('panel-investimenti').innerHTML = h;
+  var su = function(id, fn){ var e = document.getElementById(id); if(e) e.addEventListener('change', function(){ fn(this.value); saveCfg(); if(id !== 'crypto-nota') renderAll(); }); };
+  su('crypto-nota', function(v){ CFG.crypto.nota = v; }); su('quota-socio', function(v){ CFG.crypto.quotaSocioEUR = parseFloat(v) || 0; }); su('quota-socio2', function(v){ CFG.crypto.quotaSocio2EUR = parseFloat(v) || 0; });
+  su('nome-socio', function(v){ CFG.crypto.nomeSocio = v.trim() || 'Socio 1'; }); su('nome-socio2', function(v){ CFG.crypto.nomeSocio2 = v.trim() || 'Socio 2'; }); su('usdt-rate', function(v){ CFG.crypto.usdtEurRate = parseFloat(v) || 1; });
+  su('bingx-iniziale', function(v){ CFG.crypto.bingxIniziale = parseFloat(v) || 0; }); su('bingx-attuale', function(v){ CFG.crypto.bingxAttuale = parseFloat(v) || 0; });
+  document.querySelectorAll('#panel-investimenti .inv-piega').forEach(function(d){ d.addEventListener('toggle', function(){ if(d.open && d.querySelector('#ft-chart-owner')) invGrafici(); }); });
+  invValori(true); invGrafici(); invGiro();
+}
+/* solo i numeri: i moduli aperti restano come sono mentre i prezzi cambiano */
+function invValori(){
+  var pan = document.getElementById('panel-investimenti');
+  if(pan && pan.querySelector('#inv-kpi')){
+    var c = computeAll(), metti = function(el, t, cls){ if(el){ el.textContent = t; if(cls !== undefined) el.className = cls; } };
+    var k = kpiCard('Investito totale', fmt(c.invInvestito)) + kpiCard('Valore attuale', fmt(c.invValore)) + kpiCard('P&amp;L in euro', fmtSegno(cent(c.invPL)), c.invPL >= 0 ? 'pos' : 'neg') + kpiCard('P&amp;L in %', pctSegno(c.invInvestito > 0 ? c.invPL / c.invInvestito : 0), c.invPL >= 0 ? 'pos' : 'neg');
+    if(c.invPL < 0 && c.invValore > 0) k += kpiCard('Serve per pareggiare', '+' + fmtPct((c.invInvestito - c.titoliDividendi) / c.invValore - 1), '');
+    if(c.titoliDividendi > 0) k += kpiCard('Dividendi e interessi', fmt(c.titoliDividendi), 'pos');
+    document.getElementById('inv-kpi').innerHTML = k;
+    var tot = {};
+    invPosizioni().forEach(function(x){
+      tot[x.tipo] = (tot[x.tipo] || 0) + x.k.val;
+      var r = pan.querySelector('[data-inv="' + x.id + '"]'); if(!r) return;
+      var q = function(n){ return r.querySelector('[data-c="' + n + '"]'); }, y = x.k, segno = y.pl >= 0 ? 'inv-su-ok' : 'inv-giu', pc = y.inv > 0 ? y.pl / y.inv : null;
+      metti(q('val'), fmt(y.val)); metti(q('pct'), pc === null ? 'manca il prezzo medio' : pctSegno(pc), 't2 ' + (pc === null ? '' : segno));
+      metti(q('inv'), fmt(y.inv)); metti(q('val2'), fmt(y.val)); metti(q('pl'), pc === null ? 'N/D' : fmtSegno(cent(y.pl)) + ' (' + pctSegno(pc) + ')', pc === null ? '' : segno);
+      metti(q('par'), pc !== null && y.pl < 0 && y.val > 0 ? '+' + fmtPct((y.inv - y.div) / y.val - 1) : pc === null ? 'N/D' : 'Sei in guadagno');
+      metti(q('pz'), fmtPrezzo(y.prezzo, y.valuta) + (y.auto ? '' : ' (a mano)')); metti(q('div'), fmt(y.div));
     });
+    Object.keys(tot).forEach(function(t){ metti(pan.querySelector('[data-gruppo="' + t + '"]'), fmt(tot[t])); });
+    var tb = document.getElementById('inv-quote');
+    if(tb) tb.innerHTML = [['Mia', c.pctMia, c.quotaMiaInvestita, c.cryptoValoreMia], [nomeSocio(), c.pctSocio, CFG.crypto.quotaSocioEUR, c.cryptoValoreSocio], [nomeSocio2(), c.pctSocio2, CFG.crypto.quotaSocio2EUR, c.cryptoValoreSocio2]].map(function(r){ return '<tr><td>' + escapeHtml(r[0]) + '</td><td class="num">' + fmtPct(r[1]) + '</td><td class="num">' + fmt(r[2]) + '</td><td class="num">' + fmt(r[3]) + '</td></tr>'; }).join('');
+    metti(document.getElementById('inv-cambio'), fmtPrezzo(eurPerUsdt(), 'EUR')); metti(document.getElementById('inv-usdt-i'), fmtUsdt(c.cryptoInvestitoUSDT)); metti(document.getElementById('inv-usdt-v'), fmtUsdt(c.cryptoValoreUSDT));
+    invStato();
+  }
+  if(arguments[0] !== true){ /* il patrimonio cambia con i prezzi: le altre sezioni si aggiornano solo se le stai guardando */
+    ['dashboard','conti','patrimonio'].forEach(function(s){ var p = document.getElementById('panel-' + s); if(p && p.classList.contains('active') && !p.contains(document.activeElement)) safeRender(s, { dashboard:renderDashboard, conti:renderConti, patrimonio:renderPatrimonio }[s]); });
   }
 }
+var chartInvStoria = null;
+function invGrafici(){
+  var c = computeAll(), et = [], da = [], col = [COLORS.purple, COLORS.teal, COLORS.gold, COLORS.blue, COLORS.red, '#8CC7B5', '#D9A6E0', '#E0C56A', '#9AA1AC'];
+  var pos = invPosizioni().filter(function(x){ return x.k.val > 0; }).sort(function(a, b){ return b.k.val - a.k.val; });
+  if(CFG.crypto.bingxAttuale > 0) pos.push({ o:{ name:'Conto di trading' }, k:{ val:Number(CFG.crypto.bingxAttuale) } });
+  if(pos.length > 8){ var resto = pos.slice(7).reduce(function(s, x){ return s + x.k.val; }, 0); pos = pos.slice(0, 7).concat([{ o:{ name:'Altri' }, k:{ val:resto } }]); }
+  pos.forEach(function(x){ et.push(x.o.name || x.o.sym); da.push(cent(x.k.val)); });
+  var torta = function(ctx, l, d, k){ return safeChart(ctx, { type:'doughnut', data:{ labels:l, datasets:[{ data:d, backgroundColor:k, borderWidth:0, spacing:2, cutout:'72%' }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'right', labels:{ boxWidth:10, font:{ size:12 } } } } } }); };
+  if(chartAlloc){ chartAlloc.destroy(); chartAlloc = null; } if(chartOwner){ chartOwner.destroy(); chartOwner = null; } if(chartInvStoria){ chartInvStoria.destroy(); chartInvStoria = null; }
+  var a = document.getElementById('ft-chart-alloc'), o = document.getElementById('ft-chart-owner'), s = document.getElementById('ft-chart-invstoria');
+  if(a && da.length) chartAlloc = torta(a, et, da, col.slice(0, da.length));
+  var od = [cent(c.cryptoValoreMia), cent(c.cryptoValoreSocio), cent(c.cryptoValoreSocio2)];
+  if(o && od.some(function(v){ return v > 0; })) chartOwner = torta(o, ['Mia', nomeSocio(), nomeSocio2()], od, [COLORS.teal, COLORS.gold, COLORS.purple]);
+  if(s) chartInvStoria = safeChart(s, { type:'line', data:{ labels:CFG.invStoria.map(function(p){ return fmtDate(p.d).slice(0, 5); }), datasets:[
+    { label:'Valore', data:CFG.invStoria.map(function(p){ return p.v; }), borderColor:COLORS.teal, backgroundColor:'rgba(111,208,164,.12)', fill:true, borderWidth:2, pointRadius:0, pointHitRadius:12, cubicInterpolationMode:'monotone' },
+    { label:'Investito', data:CFG.invStoria.map(function(p){ return p.i; }), borderColor:COLORS.gold, borderWidth:1.5, borderDash:[4, 4], pointRadius:0, pointHitRadius:12, tension:0 }] },
+    options:{ responsive:true, maintainAspectRatio:false, interaction:{ mode:'index', intersect:false }, plugins:{ legend:{ position:'bottom', labels:{ boxWidth:10, font:{ size:12 } } }, tooltip:{ callbacks:{ label:function(x){ return x.dataset.label + ': ' + fmt(x.parsed.y); } } } }, scales:{ x:{ ticks:{ maxTicksLimit:6 } }, y:{ ticks:{ maxTicksLimit:5, callback:fmtAsse } } } } });
+}
 
-function addCoin(){
-  CFG.crypto.coins.push({id:uid(), name:'Nuova coin', qty:0, buyPrice:0, currentPrice:0});
-  saveCfg(); renderAll();
+/* ---- modifiche ---- */
+function invTrova(id){ var c = CFG.crypto.coins.find(function(x){ return x.id === id; }); return c ? { o:c, tipo:'crypto' } : (function(t){ return t ? { o:t, tipo:t.tipo } : null; })((CFG.titoli || []).find(function(x){ return x.id === id; })); }
+function invPunto(){
+  var c = computeAll(), st = Array.isArray(CFG.invStoria) ? CFG.invStoria.slice() : [], u = st[st.length - 1], p = { d:todayStr(), v:cent(c.invValore), i:cent(c.invInvestito) };
+  if(u && u.d === p.d) st[st.length - 1] = p; else st.push(p);
+  CFG.invStoria = st.slice(-1100);
 }
-window.addCoin = addCoin;
-function deleteCoin(id){
-  CFG.crypto.coins = CFG.crypto.coins.filter(function(c){ return c.id !== id; });
-  saveCfg(); renderAll();
+function invSalva(agg){ invPunto(); saveCfg(); renderAll(); if(agg) aggiornaPrezzi(true); }
+function invApri(id){ INV.aperta = INV.aperta === id ? null : id; safeRender('investimenti', renderInvestimenti); }
+function invCambia(id, campo, v){
+  var x = invTrova(id); if(!x) return;
+  if(campo === 'ex'){ x.o.ex = v; if(!x.o.sym) x.o.sym = siglaCoin(x.o.name); }
+  else if(campo === 'sym'){ x.o.sym = siglaCoin(v); if(!x.o.ex) x.o.ex = 'altro'; }
+  else x.o[campo] = Math.max(0, parseFloat(String(v).replace(',', '.')) || 0);
+  invSalva(campo === 'ex' || campo === 'sym');
 }
-window.deleteCoin = deleteCoin;
-function updateCoin(id, field, value){
-  var coin = CFG.crypto.coins.find(function(c){ return c.id === id; });
-  if(!coin) return;
-  coin[field] = (field === 'name') ? value : (parseFloat(value) || 0);
-  saveCfg(); renderAll();
+function invAncora(id){
+  var x = invTrova(id), q = parseFloat(document.getElementById('inv-piu-q').value), p = parseFloat(document.getElementById('inv-piu-p').value);
+  if(!x || !(q > 0) || !(p > 0)){ alert('Scrivi la quantità comprata e il prezzo pagato.'); return; }
+  var q0 = Number(x.o.qty) || 0, p0 = Number(x.o.buyPrice) || 0;
+  var v = x.tipo === 'crypto' ? 'USDT' : x.o.valuta || 'EUR';
+  if(v !== 'EUR'){ var ca = cambioAcquisto(x.o, v), cn = cambioEur(v) || ca, tot = q0 * p0 + q * p; if(tot > 0) x.o.cambio = Number(((q0 * p0 * ca + q * p * cn) / tot).toPrecision(8)); }
+  x.o.buyPrice = Number(((q0 * p0 + q * p) / (q0 + q)).toPrecision(12)); x.o.qty = Number((q0 + q).toPrecision(15));
+  invSalva();
 }
-window.updateCoin = updateCoin;
+function invDividendo(id){
+  var x = invTrova(id), i = parseFloat(document.getElementById('inv-div-i').value), d = document.getElementById('inv-div-d').value;
+  if(!x || !(i > 0) || !d){ alert('Scrivi l\'importo ricevuto e la data.'); return; }
+  var r = { id:uid(), d:d, importo:cent(i) };
+  if(document.getElementById('inv-div-tx').checked){ r.tx = uid(); TX.push({ id:r.tx, date:d, type:'Entrata', category:x.tipo === 'deposito' || x.tipo === 'obbligazione' ? 'Interessi' : 'Dividendi', amount:r.importo, account:'Conto Corrente', note:x.o.name || '' }); saveTx(); }
+  x.o.dividendi = (x.o.dividendi || []).concat([r]); invSalva();
+}
+function invTogliDiv(id, div){
+  var x = invTrova(id); if(!x) return; var r = (x.o.dividendi || []).find(function(d){ return d.id === div; });
+  if(r && r.tx){ TX = TX.filter(function(t){ return t.id !== r.tx; }); saveTx(); }
+  x.o.dividendi = x.o.dividendi.filter(function(d){ return d.id !== div; }); invSalva();
+}
+function invElimina(id){ CFG.crypto.coins = CFG.crypto.coins.filter(function(c){ return c.id !== id; }); CFG.titoli = (CFG.titoli || []).filter(function(c){ return c.id !== id; }); INV.aperta = null; invSalva(); }
+async function listaEx(ex){
+  if(ex === 'altro') ex = 'binance';
+  if(!LISTE_EX[ex]) LISTE_EX[ex] = (await chiamaPrezzi({ azione:'lista', ex:ex })).monete;
+  return LISTE_EX[ex];
+}
+async function invCollega(){
+  var ex = document.getElementById('inv-collega-ex').value, es = document.getElementById('inv-collega-esito'), lista = null;
+  es.textContent = 'Cerco le tue monete…';
+  try{ lista = await listaEx(ex); }catch(e){ es.textContent = 'L\'exchange non risponde adesso. Riprova tra poco.'; return; }
+  var fuori = [];
+  CFG.crypto.coins.forEach(function(c){
+    if(c.sym || !((Number(c.qty) || 0) > 0)) return;
+    var s = siglaCoin(c.name), corta = s.replace(/S$/, '');
+    if(lista.indexOf(s) < 0 && lista.indexOf(corta) >= 0) s = corta;
+    c.sym = s; c.ex = ex; if(lista.indexOf(s) < 0){ c.ex = 'altro'; fuori.push(c.name); }
+  });
+  INV.avviso = fuori.length ? 'Su ' + nomeEx(ex) + ' non ho trovato ' + fuori.join(', ') + ': per ora uso il prezzo di altri exchange. Toccale per scegliere quello giusto.' : '';
+  invSalva(true); if(INV.avviso) alert(INV.avviso);
+}
+
+/* ---- aggiungi investimento, un passo alla volta ---- */
+function invNuovo(){ INV.aggiungi = { passo:1 }; safeRender('investimenti', renderInvestimenti); var m = document.getElementById('inv-modulo'); if(m) m.scrollIntoView({ block:'nearest' }); }
+function invAnnulla(){ INV.aggiungi = null; safeRender('investimenti', renderInvestimenti); }
+function invModulo(){
+  var a = INV.aggiungi, T = TIPI_INV[a.tipo], h = '<div class="card" id="inv-modulo"><div class="card-title"><span>' + ({ 1:'Che investimento è?', 2:'Dove ce l\'hai?', 3:a.tipo === 'crypto' ? 'Quale moneta?' : 'Quale?', 4:'Quanto ne hai?' })[a.passo] + '</span><button type="button" class="btn" onclick="invAnnulla()">Annulla</button></div>';
+  if(a.passo === 1) h += '<div class="inv-scelte">' + Object.keys(TIPI_INV).map(function(k){ return '<button type="button" class="ns-btn ns-vetro inv-scelta" onclick="invScegliTipo(\'' + k + '\')">' + nsPallino(TIPI_INV[k].col) + '<span>' + TIPI_INV[k].n + '</span></button>'; }).join('') + '</div>';
+  if(a.passo === 2) h += '<div class="inv-scelte">' + EXCHANGE_INV.map(function(e){ return '<button type="button" class="ns-btn ns-vetro inv-scelta" onclick="invScegliEx(\'' + e[0] + '\')"><span>' + e[1] + '</span></button>'; }).join('') + '</div>';
+  if(a.passo === 3) h += '<label class="ns-cerca ns-vetro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg><input type="search" id="inv-cerca" autocomplete="off" placeholder="' + (a.tipo === 'crypto' ? 'Scrivi la sigla, es. BTC' : 'Nome, sigla o codice ISIN') + '" oninput="invCerca()" aria-label="Cerca"></label><div id="inv-esiti" class="inv-esiti" aria-live="polite"><p class="ns-aiuto">' + (a.tipo === 'crypto' ? 'Prendo l\'elenco da ' + escapeHtml(nomeEx(a.ex)) + '…' : 'Con il codice ISIN la trovi a colpo sicuro. Scegli la borsa dove l\'hai comprato.') + '</p></div>';
+  if(a.passo === 4){
+    var v = a.tipo === 'crypto' ? null : a.valuta || 'EUR', nominale = a.tipo === 'obbligazione', dep = a.tipo === 'deposito';
+    h += (a.sym ? '<p class="ns-aiuto" style="margin:0 0 12px; font-size:15px">' + escapeHtml(a.name) + (a.ex ? ', ' + escapeHtml(nomeEx(a.ex)) : a.borsa ? ', ' + escapeHtml(a.borsa) : '') + (a.prezzo ? '. Adesso: ' + fmtPrezzo(a.prezzo, a.tipo === 'crypto' ? 'USDT' : v) : '') + '</p>' : '') + '<div class="form-grid">';
+    if(!a.sym) h += '<div><label>Nome</label><input type="text" id="inv-n-nome" value="' + escapeHtml(a.name || '') + '" placeholder="' + (dep ? 'es. Conto deposito 12 mesi' : 'es. BTP 2035') + '"></div>';
+    if(dep) h += '<div><label>Quanto hai versato (€)</label><input type="number" step="0.01" min="0" inputmode="decimal" class="num-in" id="inv-n-p"></div><div><label>Quanto vale oggi (€)</label><input type="number" step="0.01" min="0" inputmode="decimal" class="num-in" id="inv-n-ora"></div>';
+    else {
+      h += '<div><label>' + (a.tipo === 'opzione' ? 'Quanti contratti' : nominale ? 'Valore nominale (€)' : 'Quantità') + '</label><input type="number" step="any" min="0" inputmode="decimal" class="num-in" id="inv-n-q"></div>'
+        + '<div><label>Prezzo medio d\'acquisto' + (v ? ' (' + (v === 'EUR' ? '€' : v) + ')' : '') + '</label><input type="number" step="any" min="0" inputmode="decimal" class="num-in" id="inv-n-p"></div>';
+      if(a.tipo === 'crypto') h += '<div><label>Il prezzo è in</label><select id="inv-n-v"><option value="USDT">USDT o dollari</option><option value="EUR">Euro</option></select></div>';
+      if(!a.sym) h += '<div><label>Prezzo di adesso (€)</label><input type="number" step="any" min="0" inputmode="decimal" class="num-in" id="inv-n-ora"></div>';
+    }
+    h += '<div><button type="button" class="btn primary" style="width:100%" onclick="invConferma()">Aggiungi</button></div></div>'
+      + (nominale ? '<p class="ns-aiuto">Per i BTP scrivi il prezzo come lo dà la banca, su 100: per esempio 98,50.</p>' : a.tipo === 'opzione' ? '<p class="ns-aiuto">Ogni contratto conta 100 azioni. Il prezzo delle opzioni si aggiorna a mano.</p>' : '');
+  }
+  return h + '</div>';
+}
+function invPasso(){ safeRender('investimenti', renderInvestimenti); var f = document.querySelector('#inv-modulo input'); if(f) f.focus({ preventScroll:true }); }
+function invScegliTipo(t){ INV.aggiungi = { tipo:t, passo:t === 'crypto' ? 2 : TIPI_INV[t].cerca ? 3 : 4 }; invPasso(); }
+function invScegliEx(ex){ INV.aggiungi.ex = ex; INV.aggiungi.passo = 3; invPasso(); listaEx(ex).then(function(){ invCerca(); }).catch(function(){ var e = document.getElementById('inv-esiti'); if(e) e.innerHTML = '<p class="ns-aiuto">L\'elenco non risponde. Scrivi la sigla e tocca «Usa questa sigla».</p>'; LISTE_EX[ex === 'altro' ? 'binance' : ex] = []; }); }
+var invAttesa = null;
+function invCerca(){
+  var a = INV.aggiungi, i = document.getElementById('inv-cerca'), box = document.getElementById('inv-esiti'); if(!a || !i || !box) return;
+  var q = i.value.trim(), giro = ++INV.cerca; clearTimeout(invAttesa);
+  var disegna = function(l, coda){ INV.esiti = l; box.innerHTML = l.map(function(x, n){ return '<button type="button" class="ns-btn inv-esito" onclick="invScegli(' + n + ')"><span class="t1">' + escapeHtml(x.name) + '</span><span class="t2">' + escapeHtml(x.sotto) + '</span></button>'; }).join('') + (coda || ''); };
+  if(a.tipo === 'crypto'){
+    var L = LISTE_EX[a.ex === 'altro' ? 'binance' : a.ex]; if(!L) return;
+    var s = q.toUpperCase().replace(/[^A-Z0-9 ]/g, ''), al = siglaCoin(s);
+    var t = !s ? ['BTC','ETH','SOL','XRP','BNB','DOGE','ADA'].filter(function(x){ return L.indexOf(x) >= 0; }) : L.filter(function(x){ return x.indexOf(s) === 0 || x === al; }).sort(function(x, y){ return (y === al) - (x === al) || x.length - y.length || x.localeCompare(y); }).slice(0, 12);
+    var usa = s && t.indexOf(al) < 0 && /^[A-Z0-9]{1,20}$/.test(al) ? [{ name:al, sym:al, sotto:'Usa questa sigla' }] : [];
+    disegna(t.map(function(x){ return { name:x, sym:x, sotto:nomeEx(a.ex) }; }).concat(usa));
+    return;
+  }
+  var mano = '<button type="button" class="ns-btn inv-esito" onclick="invAMano()"><span class="t1">Non lo trovo</span><span class="t2">Lo inserisco a mano, con il prezzo scritto da me</span></button>';
+  if(q.length < 2){ disegna([], mano); return; }
+  box.innerHTML = '<p class="ns-aiuto">Cerco…</p>';
+  invAttesa = setTimeout(async function(){
+    try{
+      var d = await chiamaPrezzi({ azione:'cerca', q:q }); if(giro !== INV.cerca) return;
+      var tipi = TIPI_INV[a.tipo].cerca, eu = /milan|xetra|frankfurt|amsterdam|paris/i;
+      var l = d.titoli.map(function(x){ return { name:x.nome, sym:x.sym, borsa:x.borsa, sotto:x.sym + ', ' + x.borsa, p:tipi.indexOf(x.tipo) }; }).sort(function(x, y){ return ((x.p < 0) - (y.p < 0)) || (eu.test(y.borsa) - eu.test(x.borsa)); }).slice(0, 12);
+      disegna(l, (l.length ? '' : '<p class="ns-aiuto">Nessun risultato. Prova con il codice ISIN.</p>') + mano);
+    }catch(e){ if(giro === INV.cerca) disegna([], '<p class="ns-aiuto">La ricerca non risponde adesso.</p>' + mano); }
+  }, 350);
+}
+function invAMano(){ var i = document.getElementById('inv-cerca'); INV.aggiungi.name = i ? i.value.trim() : ''; INV.aggiungi.passo = 4; invPasso(); }
+async function invScegli(n){
+  var a = INV.aggiungi, x = INV.esiti[n]; if(!a || !x) return;
+  a.name = x.name; a.sym = x.sym; a.borsa = x.borsa; a.passo = 4;
+  if(a.tipo !== 'crypto'){ var box = document.getElementById('inv-esiti'); if(box) box.innerHTML = '<p class="ns-aiuto">Prendo il prezzo…</p>'; }
+  try{
+    var d = await chiamaPrezzi(a.tipo === 'crypto' ? { azione:'prezzi', crypto:[{ ex:a.ex, sym:a.sym }] } : { azione:'prezzi', titoli:[a.sym] });
+    Object.assign(PREZZI.cambi, d.cambi || {}); if(d.eurPerUsdt > 0) PREZZI.eurPerUsdt = d.eurPerUsdt;
+    if(a.tipo === 'crypto'){ var k = a.ex + ':' + a.sym; if(d.crypto[k]){ a.prezzo = d.crypto[k].p; PREZZI.crypto[k] = d.crypto[k]; } }
+    else if(d.titoli[a.sym]){ a.prezzo = d.titoli[a.sym].p; a.valuta = d.titoli[a.sym].v; PREZZI.titoli[a.sym] = d.titoli[a.sym]; }
+    else { a.sym = ''; a.valuta = 'EUR'; }
+  }catch(e){ if(a.tipo !== 'crypto'){ a.sym = ''; a.valuta = 'EUR'; } }
+  if(INV.aggiungi === a) invPasso();
+}
+function invConferma(){
+  var a = INV.aggiungi, val = function(id){ var e = document.getElementById(id); return e ? parseFloat(e.value) : NaN; }, nome = document.getElementById('inv-n-nome');
+  var q = a.tipo === 'deposito' ? 1 : val('inv-n-q'), p = val('inv-n-p'), ora = val('inv-n-ora');
+  if(nome) a.name = nome.value.trim();
+  if(!a.name){ alert('Scrivi un nome.'); return; }
+  if(!(q > 0) || !(p >= 0)){ alert(a.tipo === 'deposito' ? 'Scrivi quanto hai versato.' : 'Scrivi la quantità e il prezzo medio.'); return; }
+  if(a.tipo === 'crypto'){
+    if(document.getElementById('inv-n-v').value === 'EUR') p = Number((p / eurPerUsdt()).toPrecision(12));
+    CFG.crypto.coins.push({ id:uid(), name:a.name, sym:a.sym, ex:a.ex, qty:q, buyPrice:p, currentPrice:a.prezzo || 0, cambio:Number(eurPerUsdt().toPrecision(8)) });
+  } else {
+    var t = { id:uid(), tipo:a.tipo, name:a.name, qty:q, buyPrice:p, currentPrice:a.prezzo || (ora >= 0 ? ora : p), valuta:a.valuta || 'EUR', dividendi:[] };
+    if(t.valuta !== 'EUR' && cambioEur(t.valuta)) t.cambio = Number(cambioEur(t.valuta).toPrecision(8));
+    if(a.sym){ t.sym = a.sym; t.borsa = a.borsa || ''; }
+    CFG.titoli = (CFG.titoli || []).concat([t]);
+  }
+  INV.aggiungi = null; invSalva(true);
+}
+Object.assign(window, { invApri:invApri, invCambia:invCambia, invAncora:invAncora, invDividendo:invDividendo, invTogliDiv:invTogliDiv, invElimina:invElimina, invCollega:invCollega, invNuovo:invNuovo, invAnnulla:invAnnulla, invScegliTipo:invScegliTipo, invScegliEx:invScegliEx, invCerca:invCerca, invScegli:invScegli, invAMano:invAMano, invConferma:invConferma, aggiornaPrezzi:aggiornaPrezzi, etfDaTitoli:etfDaTitoli });
+function etfDaTitoli(){ CFG.etfPrevisione.capitaleIniziale = cent(computeTitoli().etf); saveCfg(); renderAll(); }
 
 /* ============================================================
    FONDO EMERGENZA + OBIETTIVI
@@ -3938,7 +4665,7 @@ function renderEtf(){
   html += '<div><label>Rendimento annuo atteso (%)</label><input type="number" step="0.1" class="num-in" id="etf-rendimento" value="' + p.rendimentoAnnuo + '"></div>';
   html += '<div><label>Fino a</label><input type="date" id="etf-target" value="' + p.dataObiettivo + '"></div>';
   html += '</div>';
-  html += '<div style="margin-top:14px;"><button class="btn primary" onclick="updateEtfAssumptions()">Aggiorna simulazione</button></div>';
+  html += '<div style="margin-top:14px;"><button class="btn primary" onclick="updateEtfAssumptions()">Aggiorna simulazione</button>' + (computeTitoli().etf > 0 ? ' <button class="btn" onclick="etfDaTitoli()">Parti dai miei ETF (' + fmt(computeTitoli().etf, 0) + ')</button>' : '') + '</div>';
   html += '</div>';
 
   html += '<div class="kpi-grid">';
@@ -4377,7 +5104,7 @@ function generaRiepilogo(){
     L.push('');
 
     L.push('--- INVESTIMENTI CRYPTO ---');
-    L.push('Cambio USDT/EUR usato: ' + (CFG.crypto.usdtEurRate));
+    L.push('Cambio USDT/EUR di adesso: ' + eurPerUsdt().toFixed(4));
     L.push('Investito totale: ' + c.cryptoInvestito.toFixed(2) + ' EUR (' + c.cryptoInvestitoUSDT.toFixed(2) + ' USDT)');
     L.push('Valore attuale: ' + c.cryptoValore.toFixed(2) + ' EUR (' + c.cryptoValoreUSDT.toFixed(2) + ' USDT)');
     L.push('P&L: ' + c.cryptoPL.toFixed(2) + ' EUR (' + (c.cryptoPLPercent*100).toFixed(2) + '%)');
@@ -4391,11 +5118,16 @@ function generaRiepilogo(){
     L.push('');
     L.push('Dettaglio coin (prezzi in USDT):');
     CFG.crypto.coins.forEach(function(coin){
-      var qty = Number(coin.qty)||0, bp = Number(coin.buyPrice)||0, cp = Number(coin.currentPrice)||0;
+      var qty = Number(coin.qty)||0, bp = Number(coin.buyPrice)||0, cp = prezzoCoin(coin);
       var inv = qty*bp, val = qty*cp, pl = val-inv;
       var pct = bp > 0 ? ((pl/inv)*100).toFixed(2)+'%' : 'N/D';
       L.push('  ' + coin.name + ': qty ' + qty + ', acquisto ' + bp + ', attuale ' + cp + ', investito ' + inv.toFixed(2) + ', valore ' + val.toFixed(2) + ', P&L ' + pl.toFixed(2) + ' (' + pct + ')');
     });
+    if((CFG.titoli || []).length){
+      L.push('');
+      L.push('--- ALTRI INVESTIMENTI ---');
+      CFG.titoli.forEach(function(t){ var k = calcTitolo(t); L.push('  ' + t.name + ' (' + TIPI_INV[t.tipo].n + '): qty ' + t.qty + ', acquisto ' + t.buyPrice + ' ' + k.valuta + ', attuale ' + k.prezzo + ', investito ' + k.inv.toFixed(2) + ', valore ' + k.val.toFixed(2) + ', dividendi ' + k.div.toFixed(2) + ', P&L ' + k.pl.toFixed(2) + ' EUR'); });
+    }
     L.push('');
 
     L.push('--- FONDO EMERGENZA ---');
