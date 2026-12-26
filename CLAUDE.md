@@ -18,7 +18,7 @@ leggi la voce giusta prima di modificare una parte (cerca il nome della sezione 
 - Nessun passaggio di build: tutto è in `index.html` (HTML, CSS e JS insieme). Librerie incluse in `lib/`
   (Supabase JS 2.117.2, Chart.js 4.4.1), per non dipendere da CDN.
 - Quando cambi i file del "guscio" (index.html, icone, lib), **aumenta `VERSIONE` in `sw.js`**
-  (oggi `tracker-v33`), altrimenti il telefono può continuare a mostrare la versione vecchia.
+  (oggi `tracker-v34`), altrimenti il telefono può continuare a mostrare la versione vecchia.
 - Prima di un push controlla l'app a larghezza telefono (circa 390 px) e il funzionamento offline.
 - Aggiornamenti (16/11/2026): il service worker chiede sempre la pagina alla rete con `cache: 'no-cache'` (GitHub Pages la terrebbe in cache 10 minuti)
   e controlla nuove versioni all'apertura, al ritorno sulla scheda e ogni 30 minuti; quando una nuova versione prende il controllo compare l'avviso
@@ -31,7 +31,9 @@ leggi la voce giusta prima di modificare una parte (cerca il nome della sezione 
 ## Dati e sincronizzazione
 - Supabase, progetto `EllecciStudio-tracker-finanziario` (regione Frankfurt), organizzazione "Ellecci Studio".
 - Tabella `tracker_data`: **una riga per utente** (`user_id`, `transactions` JSON, `settings` JSON,
-  `updated_at`), protetta da login (email + password) e Row Level Security. Nessuna cifratura lato client.
+  `updated_at`), protetta da login (email + password) e Row Level Security. L'account di Luigi non è cifrato; quelli di chi entra con un invito
+  sono **cifrati sul dispositivo** (26/12/2026): né Luigi né Claude possono leggerli. Vedi «Account cifrati, inviti e recupero» in `docs/STRUTTURA.md`.
+- **Funzione Edge `conto`**: iscrizione con invito, recupero, cancellazione. Le iscrizioni pubbliche su Supabase restano chiuse. Prove con account finti: mai in questo repository, che è pubblico.
 - `unisci()` fonde le modifiche locali con la versione del server: aggiunte, modifiche e cancellazioni
   locali vincono, il resto arriva dal server. Ogni transazione ha un `id`: non cambiarne il formato.
 - Copia locale in `localStorage` (`ellecci_tracker_cache_<user_id>`) per aprire l'app senza rete;
